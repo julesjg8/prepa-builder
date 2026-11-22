@@ -10,7 +10,9 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<style>[hidden]{display:none!important}body{margin:0}</style>
+<style>[hidden]{display:none!important}body{margin:0}.gt-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:16px;margin-top:12px}.gt-st{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}.gt-st figcaption{font-size:13px;color:var(--text-2)}.gt-st figcaption b{color:var(--text)}.gt-shot{position:relative;max-width:220px;width:100%;margin:0 auto}.gt-shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}.gt-tap{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:rgba(235,104,52,.35);border:2px solid var(--accent);pointer-events:none}.gt-dessin{position:absolute;left:8px;bottom:8px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.55);border-radius:4px;padding:2px 6px}.gt-ph{position:relative;width:100%;max-width:200px;aspect-ratio:9/16;margin:0 auto;border-radius:22px;border:5px solid #2a2a28;background:#111214;color:#e9e9e6;display:flex;flex-direction:column;overflow:hidden;font-size:10px}.gt-ph-top{padding:10px 10px 6px;font-weight:700;font-size:11px;border-bottom:1px solid #26272a;display:flex;justify-content:space-between}.gt-ph-ic{color:#4fa3ff}.gt-ph-body{flex:1;padding:8px;display:flex;flex-direction:column;gap:5px;min-height:0}.gt-ph-step{padding:5px 7px;border-radius:6px;background:#1b1c1f;border-left:3px solid #7fb3f0;display:flex;flex-direction:column;font-weight:600}.gt-ph-step small{font-weight:400;color:#a8a8a3;font-size:9px}.gt-ph-step.r{border-left-color:#e0583a}.gt-ph-sheet{margin-top:auto;background:#1e1f23;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}.gt-ph-row{padding:6px 7px;border-radius:6px;outline:1.5px solid var(--accent);background:#2a1a12}.gt-wt{position:relative;width:150px;height:150px;margin:25px auto;border-radius:50%;border:9px solid #2a2a28;background:#0b0b0c;display:grid;place-items:center}.gt-wt-face{display:flex;flex-direction:column;align-items:center;gap:4px;color:#e9e9e6;font-size:10px;text-align:center}.gt-wt-face b{font-size:12px}.gt-wt-k{color:#8f8f8a;font-size:9px}.gt-wt-o{color:#fff;background:#1f6fd1;border-radius:10px;padding:2px 8px;font-size:9px}.gt-wt-b{position:absolute;font-size:8px;font-weight:700;color:var(--text-2)}.gt-wt-b.up{left:-44px;top:34px}.gt-wt-b.st{right:-46px;top:34px;color:var(--accent-ink)}.gt-q{margin-top:14px;font-size:13px}.gt-q summary{cursor:pointer;list-style:none;font-weight:600;color:var(--accent-ink)}.gt-q summary::-webkit-details-marker{display:none}.gt-q summary::after{content:" ▾"}.gt-q[open] summary::after{content:" ▴"}.gt-exp{margin-top:6px;display:flex;flex-direction:column;gap:6px;color:var(--text-2)}.gt-exp b{color:var(--text)}
+.cal-s[data-calmv]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.picking .cal-d:not(.drop):not(.out){opacity:.45}.cal-d.drop{outline:2px dashed var(--accent);outline-offset:-2px;cursor:pointer}.cal-s.picked{box-shadow:0 0 0 2px var(--accent)}.cal-pick{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:var(--accent-soft);font-size:13px}.cal-pick b{color:var(--text)}
+</style>
 <title>Prépa Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -727,6 +729,7 @@ const toVal = (s, d) => Math.round((d - monday(s.origDate)) / DAY);
 const pushNext = (P, s) => { const w = weekOfS(s), w2 = PL.weeks[w.index + 1]; if (!w2) return false;
 const sl = MK.slot(mvItems(w2, P), dayIn(w, s.date), s.type !== 'easy', 0); if (!sl) return false;
 P.moves[s.id] = toVal(s, addDays(w2.monday, sl.day)); return true; };
+const canMoveCal = (s, P) => !!MK && !!PL && s.type !== 'race' && !P.fb[s.id] && s.date >= today && !!weekOfS(s);
 let pendingMove = null;
 const proposeMove = (P, s, to, box) => { const w = weekOfS(s), items = mvItems(w, P), minDay = Math.max(0, dayIn(w, today));
 const r = MK.place(items, s.id, to, minDay);
@@ -861,12 +864,34 @@ return `<section class="card plus">
 ${c.nutri ? `<div class="nutri">${NUTRI(D).map(([h, t]) => `<div><b>${h}</b><p>${t}</p></div>`).join('')}<p class="note">Conseils généraux, pas un avis médical. En cas de régime particulier, demande à un professionnel.</p></div>` : ''}
 <details class="howto" id="watchTuto"><summary>⌚ Créer une séance sur sa montre</summary>
 <p class="note">Depuis le téléphone, sans ordinateur. Garde la séance ouverte dans l'onglet Semaine à côté pour recopier les étapes.</p>
-<p><b>Garmin</b> (app Garmin Connect)</p><ol>
-<li><b>Plus</b> (en bas à droite) › <b>Entraînement et planification</b> › <b>Entraînements</b> › <b>Créer un entraînement</b> › <b>Course à pied</b>.</li>
-<li>Pour chaque étape : touche-la, choisis la <b>Durée</b> (temps ou distance) et l'<b>Objectif d'intensité</b> › <b>Allure</b>, puis entre la fourchette de l'app.</li>
-<li>Pour un fractionné : <b>Ajouter une répétition</b>, mets dedans l'effort et la récup, puis le nombre de fois.</li>
-<li><b>Enregistrer</b>, puis l'icône d'envoi › ta montre. Elle la reçoit à la prochaine synchro.</li>
-<li>Sur la montre : <b>Course</b> › menu › <b>Entraînements</b> › ta séance › <b>Faire l'entraînement</b>.</li></ol>
+<p><b>Garmin</b> (app Garmin Connect)</p>
+<div class="gt-steps">
+    <figure class="gt-st"><div class="gt-shot"><img src="tuto-img/g1-accueil.jpg" alt="" loading="lazy" decoding="async"><i class="gt-tap" style="left:90%;top:88%"></i></div>
+      <figcaption><b>1.</b> Ouvre l'app <b>Garmin Connect</b>. Touche <b>Plus</b>, en bas à droite.</figcaption></figure>
+    <figure class="gt-st"><div class="gt-shot"><img src="tuto-img/g2-plus.jpg" alt="" loading="lazy" decoding="async"><i class="gt-tap" style="left:40%;top:70%"></i></div>
+      <figcaption><b>2.</b> Touche <b>Entraînement et planification</b>.</figcaption></figure>
+    <figure class="gt-st"><div class="gt-shot"><img src="tuto-img/g3-planif.jpg" alt="" loading="lazy" decoding="async"><i class="gt-tap" style="left:25%;top:22%"></i></div>
+      <figcaption><b>3.</b> Touche <b>Entraînements</b>.</figcaption></figure>
+    <figure class="gt-st"><div class="gt-shot"><img src="tuto-img/g4-entrainements.jpg" alt="" loading="lazy" decoding="async"><i class="gt-tap" style="left:94%;top:48%"></i></div>
+      <figcaption><b>4.</b> Touche <b>Créer un entraînement</b> (le +).</figcaption></figure>
+    <figure class="gt-st"><div class="gt-shot"><img src="tuto-img/g5-activite.jpg" alt="" loading="lazy" decoding="async"><i class="gt-tap" style="left:25%;top:54%"></i></div>
+      <figcaption><b>5.</b> Choisis <b>Course à pied</b>.</figcaption></figure>
+    <figure class="gt-st"><div class="gt-shot"><img src="tuto-img/g6-editeur.jpg" alt="" loading="lazy" decoding="async"><i class="gt-tap" style="left:22%;top:50%"></i></div>
+      <figcaption><b>6.</b> Garmin a déjà mis 3 étapes. Touche une étape pour régler sa <b>durée</b> (par défaut « Appui sur touche Lap » : mets plutôt 15 min) et sa <b>cible</b> : choisis <b>Allure</b> et recopie la fourchette affichée dans Prépa.</figcaption></figure>
+    <figure class="gt-st"><div class="gt-shot"><img src="tuto-img/g6-editeur.jpg" alt="" loading="lazy" decoding="async"><i class="gt-tap" style="left:74%;top:93%"></i></div>
+      <figcaption><b>7.</b> Pour un fractionné, touche <b>Ajouter répét.</b> Mets dedans l'effort (8 min) et la récup (2 min), puis le nombre de fois (3). <b>Ajouter étape</b> sert pour une étape simple en plus.</figcaption></figure>
+    <figure class="gt-st"><div class="gt-shot"><img src="tuto-img/g6-editeur.jpg" alt="" loading="lazy" decoding="async"><i class="gt-tap" style="left:86%;top:8%"></i></div>
+      <figcaption><b>8.</b> Touche <b>Enregistrer</b>, en haut à droite, et donne le nom de la séance (par exemple « Seuil 3 × 8 min »).</figcaption></figure>
+    <figure class="gt-st"><div class="gt-ph"><div class="gt-ph-top">Seuil 3 × 8 min <span class="gt-ph-ic">⤴</span></div><div class="gt-ph-body"><div class="gt-ph-step">Échauffement<small>15:00</small></div><div class="gt-ph-step r">Course à pied<small>3 × 8:00</small></div><div class="gt-ph-sheet"><b>Envoyer vers l'appareil</b><span class="gt-ph-row">⌚ Ma montre</span></div></div><i class="gt-tap" style="left:88%;top:4%"></i><span class="gt-dessin">Dessin</span></div>
+      <figcaption><b>9.</b> Ouvre la séance enregistrée, touche l'<b>icône d'envoi</b> en haut à droite, puis choisis ta montre. Elle la reçoit à la prochaine synchro.</figcaption></figure>
+    <figure class="gt-st"><div class="gt-wt"><div class="gt-wt-face"><span class="gt-wt-k">Entraînements</span><b>Seuil 3 × 8 min</b><span class="gt-wt-o">Faire l'entraînement</span></div><span class="gt-wt-b up">MENU</span><span class="gt-wt-b st">START</span></div>
+      <figcaption><b>10.</b> Sur la montre : <b>START</b>, choisis <b>Course</b>, maintiens <b>MENU</b>, puis <b>Entraînement › Entraînements</b> › ta séance › <b>Faire l'entraînement</b>. Appuie sur <b>START</b> pour partir : la montre te guide étape par étape.</figcaption></figure>
+  </div>
+  <details class="gt-q"><summary>Ça ne marche pas ?</summary><div class="gt-exp">
+    <span><b>La séance n'arrive pas sur la montre</b> : ouvre l'app Garmin Connect, la montre près de toi, et attends la synchro (ou tire l'écran vers le bas pour la forcer).</span>
+    <span><b>Les noms ne sont pas exactement les mêmes</b> : ils changent un peu selon la version de l'app et le modèle de montre. Sur certaines montres, le menu s'appelle <b>Mes entraînements</b>.</span>
+    <span><b>Le bouton s'appelle autrement</b> : sur certaines montres, c'est <b>GPS</b> au lieu de START.</span>
+  </div></details>
 <p><b>Apple Watch</b> (app Exercice, watchOS 9 ou plus)</p><ol>
 <li>Sur la montre : <b>Course extérieure</b> › <b>•••</b> › <b>Créer un entraînement</b> › <b>Personnalisé</b>.</li>
 <li>Ajoute l'échauffement, puis les blocs <b>Travail</b> / <b>Récupération</b> avec une alerte d'allure, puis le retour au calme.</li></ol>
@@ -915,7 +940,7 @@ const m = months[monthIdx], byDay = new Map(); all.forEach((s) => { const k = ke
 let cells = ''; const end = new Date(m.getFullYear(), m.getMonth() + 1, 0);
 for (let d = monday(m); d <= end || d.getDay() !== 1; d = addDays(d, 1)) {
 const inM = d.getMonth() === m.getMonth(), k = key(d);
-cells += `<div class="cal-d${inM ? '' : ' out'}${k === key(today) ? ' today' : ''}${k === key(plan.raceDate) ? ' race' : ''}"><span class="n">${d.getDate()}</span>${inM ? (byDay.get(k) || []).map((s) => `<button type="button" class="cal-s ${P.fb[s.id] && P.fb[s.id] !== 'ratee' ? 'done' : ''}" style="--c:${typeVar(s.type)}" data-goto="${s.id}" title="${esc(s.title)}">${P.fb[s.id] && P.fb[s.id] !== 'ratee' ? '✓ ' : ''}<em>${TYPE[s.type].replace('Sortie longue', 'SL')} </em>${Math.round(s.km)} km</button>`).join('') : ''}</div>`;
+cells += `<div class="cal-d${inM ? '' : ' out'}${k === key(today) ? ' today' : ''}${k === key(plan.raceDate) ? ' race' : ''}" data-day="${k}"><span class="n">${d.getDate()}</span>${inM ? (byDay.get(k) || []).map((s) => `<button type="button" class="cal-s ${P.fb[s.id] && P.fb[s.id] !== 'ratee' ? 'done' : ''}" style="--c:${typeVar(s.type)}" data-goto="${s.id}"${canMoveCal(s, P) ? ' draggable="true" data-calmv="1"' : ''} title="${esc(s.title)}">${P.fb[s.id] && P.fb[s.id] !== 'ratee' ? '✓ ' : ''}<em>${TYPE[s.type].replace('Sortie longue', 'SL')} </em>${Math.round(s.km)} km</button>`).join('') : ''}</div>`;
 }
 let list = '', lastWk = '';
 all.filter((s) => s.date.getMonth() === m.getMonth() && s.date.getFullYear() === m.getFullYear()).forEach((s) => {
@@ -928,6 +953,9 @@ body = `<section class="card">
 <div class="cal-head"><button type="button" class="icon-btn" data-mo="${monthIdx - 1}" ${monthIdx ? '' : 'disabled'} aria-label="Mois précédent">‹</button><h2>${m.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}</h2><button type="button" class="icon-btn" data-mo="${monthIdx + 1}" ${monthIdx < months.length - 1 ? '' : 'disabled'} aria-label="Mois suivant">›</button></div>
 <div class="cal-grid">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((x) => `<span class="cal-wd">${x}</span>`).join('')}${cells}</div>
 <div class="legend">${['easy', 'quality', 'long', 'test'].map((t) => `<span><span class="dot" style="--c:${typeVar(t)}"></span>${TYPE[t]}</span>`).join('')}<span>✓ faite</span></div>
+<div class="cal-pick" hidden><span></span><button type="button" class="btn sm" data-calcancel="1">Annuler</button></div>
+<div class="mv-out cal-out" hidden></div>
+<p class="note">Pour déplacer une séance : appui long sur iPhone (ou ctrl-clic, ou glisser-déposer sur ordinateur), puis touche le nouveau jour.</p>
 <div class="cal-list">${list || '<p class="note">Aucune séance ce mois-ci.</p>'}</div>
 </section>`;
 } else if (sub === 'prog') {
@@ -1033,6 +1061,35 @@ ${standalone ? '' : `<button type="button" class="install" data-go="tuto"><span 
 }
 function render() { if (view === 'home' || !plans[cur] && view === 'plan') renderHome(); else if (view === 'plan') renderPlan(); else renderSetup(view === 'edit'); }
 
+// Déplacer depuis le calendrier : appui long (iPhone), ctrl-clic ou glisser-déposer (ordinateur), puis le nouveau jour.
+let calPick = null, calSkipClick = false, calTimer = null;
+const calSess = (id) => PL && PL.weeks.flatMap((w) => w.sessions).find((x) => x.id === id);
+const calStart = (btn) => { const P = plans[cur], s = calSess(btn.dataset.goto); if (!s || !canMoveCal(s, P)) return;
+calPick = s; const w = weekOfS(s), min = Math.max(0, dayIn(w, today)), at = dayIn(w, s.date);
+const ok = new Set(Array.from({ length: 7 }, (_, k) => k).filter((k) => k >= min && k !== at).map((k) => key(addDays(w.monday, k))));
+app.querySelectorAll('.cal-d').forEach((c) => c.classList.toggle('drop', ok.has(c.dataset.day)));
+app.querySelectorAll('.cal-s.picked').forEach((b) => b.classList.remove('picked')); btn.classList.add('picked'); btn.closest('.card').classList.add('picking');
+const bar = app.querySelector('.cal-pick'); bar.querySelector('span').innerHTML = `Déplacer <b>${esc(s.title)}</b> : touche le nouveau jour (même semaine).`; bar.hidden = false;
+app.querySelector('.cal-out').hidden = true; pendingMove = null; };
+const calStop = () => { calPick = null; app.querySelectorAll('.cal-d.drop').forEach((c) => c.classList.remove('drop')); app.querySelectorAll('.cal-s.picked').forEach((b) => b.classList.remove('picked'));
+app.querySelectorAll('.picking').forEach((c) => c.classList.remove('picking')); const bar = app.querySelector('.cal-pick'); if (bar) bar.hidden = true; };
+const calDrop = (cell) => { const s = calPick; if (!s || !cell.classList.contains('drop')) return false; const P = plans[cur]; P.moves = P.moves || {};
+const to = dayIn(weekOfS(s), new Date(cell.dataset.day + 'T00:00:00')); calStop(); const out = app.querySelector('.cal-out');
+proposeMove(P, s, to, out); if (out.isConnected && !out.hidden) out.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return true; };
+app.addEventListener('click', (e) => { const t = e.target;
+if (calSkipClick) { calSkipClick = false; e.preventDefault(); e.stopPropagation(); return; }
+if (t.closest('[data-calcancel]')) { calStop(); e.stopPropagation(); return; }
+const cs = t.closest('.cal-s[data-calmv]');
+if (cs && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.stopPropagation(); calStart(cs); return; }
+if (calPick) { const cell = t.closest('.cal-d'); if (cell) { e.preventDefault(); e.stopPropagation(); if (!calDrop(cell)) calStop(); } } }, true);
+app.addEventListener('contextmenu', (e) => { if (e.ctrlKey && e.target.closest('.cal-s[data-calmv]')) e.preventDefault(); });
+app.addEventListener('touchstart', (e) => { calSkipClick = false; const cs = e.target.closest('.cal-s[data-calmv]'); if (!cs) return; clearTimeout(calTimer);
+calTimer = setTimeout(() => { calSkipClick = true; calStart(cs); if (navigator.vibrate) navigator.vibrate(15); }, 450); }, { passive: true });
+['touchend', 'touchmove', 'touchcancel'].forEach((ev) => app.addEventListener(ev, () => clearTimeout(calTimer), { passive: true }));
+app.addEventListener('dragstart', (e) => { const cs = e.target.closest && e.target.closest('.cal-s[data-calmv]'); if (!cs) return; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', cs.dataset.goto); calStart(cs); });
+app.addEventListener('dragover', (e) => { if (calPick && e.target.closest && e.target.closest('.cal-d.drop')) e.preventDefault(); });
+app.addEventListener('drop', (e) => { const cell = e.target.closest && e.target.closest('.cal-d.drop'); if (!cell) return; e.preventDefault(); calDrop(cell); });
+app.addEventListener('dragend', () => { if (calPick) setTimeout(() => { const o = app.querySelector('.cal-out'); if (calPick && (!o || o.hidden)) calStop(); }, 50); });
 app.addEventListener('click', (e) => {
 const t = e.target.closest('button');
 if (!t) return;
