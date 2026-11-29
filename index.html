@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Crée ton plan d'entraînement course à pied (10 km, semi, marathon) avec allures et auto-régulation.">
+<meta name="description" content="Crée ton plan d'entraînement course à pied, du 5 km au marathon ou la distance de ton choix, avec allures et auto-régulation.">
 <meta name="theme-color" content="#d9541c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Prépa Builder">
@@ -11,18 +11,18 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>[hidden]{display:none!important}body{margin:0}.gt-grp{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 2px 8px}.gt-guide{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}.gt-guide+.gt-guide{margin-top:8px}.gt-gh{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none}.gt-gh::-webkit-details-marker{display:none}.gt-gi{flex:none;width:38px;height:38px;border-radius:11px;background:var(--accent-soft);display:grid;place-items:center;font-size:19px}.gt-gt{flex:1;min-width:0;display:flex;flex-direction:column}.gt-gt b{font-size:15px;color:var(--text)}.gt-gt small{font-size:12px;color:var(--muted)}.gt-gh::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}.gt-guide[open] .gt-gh::after{transform:rotate(-135deg);margin-top:4px}.gt-gb{padding:0 14px 14px;display:flex;flex-direction:column;gap:12px;font-size:14px;color:var(--text-2)}
-.gt-stp{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column}.gt-stp li{position:relative;padding:0 0 14px 36px}.gt-stp li:last-child{padding-bottom:0}.gt-stp li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:12px;line-height:24px;text-align:center}.gt-stp li:not(:last-child)::after{content:"";position:absolute;left:11px;top:26px;bottom:3px;width:2px;background:var(--accent-line, rgba(235,104,52,.4))}.gt-stp b{color:var(--text)}.gt-stp .btn{display:flex;margin-top:8px;width:max-content}.gt-note{font-size:13px;background:var(--surface-2);border-radius:10px;padding:9px 11px}.gt-note b{color:var(--text)}
+.gt-stp{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column}.gt-stp li{position:relative;padding:0 0 14px 36px}.gt-stp li:last-child{padding-bottom:0}.gt-stp li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:12px;line-height:24px;text-align:center}.gt-stp li:not(:last-child)::after{content:"";position:absolute;left:11px;top:26px;bottom:3px;width:2px;background:var(--accent-line, rgba(235,104,52,.4))}.gt-stp b{color:var(--text)}.gt-stp .btn{display:flex;margin-top:8px;width:max-content}
 .gt-seg{display:flex;background:var(--surface-2);border-radius:10px;padding:3px;gap:3px}.gt-seg button{flex:1;border:0;background:none;font:inherit;font-size:13px;font-weight:600;padding:6px;border-radius:8px;color:var(--text-2);cursor:pointer}.gt-seg .on{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .gt-car{display:flex;flex-direction:column;gap:10px}.gt-car-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.gt-car-top b{color:var(--text)}.gt-prog{height:4px;background:var(--track, rgba(127,127,127,.2));border-radius:2px;overflow:hidden}.gt-prog i{display:block;height:100%;background:var(--accent);transition:width .25s}.gt-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.gt-track::-webkit-scrollbar{display:none}.gt-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}.gt-slide p{margin:0;font-size:14px;text-align:center;max-width:36ch;color:var(--text-2)}.gt-slide p b{color:var(--text)}
 .gt-shot{position:relative;width:min(72%,260px);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#111214;border:1px solid var(--border);isolation:isolate}.gt-shot img{display:block;width:100%}.gt-hl{position:absolute;border-radius:10px;border:2.5px solid var(--accent);box-shadow:0 0 0 999px rgba(0,0,0,.25),0 0 14px 2px rgba(235,104,52,.7);pointer-events:none;animation:gtglow 1.8s ease-in-out infinite}.gt-hl span{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:var(--accent);color:#fff;font-weight:700;font-size:11px;line-height:1;padding:5px 8px;border-radius:999px}.gt-hl.r span{left:auto;right:0;transform:none}.gt-hl.l span{left:0;transform:none}.gt-hl.up span{top:auto;bottom:calc(100% + 6px)}@keyframes gtglow{50%{box-shadow:0 0 0 999px rgba(0,0,0,.25),0 0 22px 5px rgba(235,104,52,.9)}}
 .gt-car-nav{display:flex;gap:8px}.gt-car-nav .btn{flex:1;margin:0}.gt-car-nav .btn[disabled]{opacity:.4}.gt-hint{font-size:13px;background:var(--surface-2);border-radius:10px;padding:9px 11px}.gt-hint summary{cursor:pointer;font-weight:600;color:var(--text)}.gt-hint>div{margin-top:6px;display:flex;flex-direction:column;gap:5px}.gt-hint b{color:var(--text)}
-.gt-draw{display:grid;place-items:center}.gt-dessin{position:absolute;left:8px;bottom:8px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:rgba(255,255,255,.18);border-radius:4px;padding:2px 6px}.gt-ph{width:100%;height:100%;color:#e9e9e6;display:flex;flex-direction:column;font-size:11px}.gt-ph-top{padding:12px;font-weight:700;font-size:12px;border-bottom:1px solid #26272a;display:flex;justify-content:space-between}.gt-ph-ic{color:#4fa3ff;font-size:15px}.gt-ph-body{flex:1;padding:10px;display:flex;flex-direction:column;gap:6px}.gt-ph-step{padding:6px 8px;border-radius:6px;background:#1b1c1f;border-left:3px solid #7fb3f0;display:flex;flex-direction:column;font-weight:600}.gt-ph-step small{font-weight:400;color:#a8a8a3;font-size:10px}.gt-ph-step.r{border-left-color:#e0583a}.gt-ph-sheet{margin-top:auto;background:#1e1f23;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}.gt-ph-row{padding:7px 8px;border-radius:6px;background:#2a2b30}
+.gt-draw{display:grid;place-items:center}.gt-dessin{position:absolute;left:8px;bottom:8px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:rgba(255,255,255,.18);border-radius:4px;padding:2px 6px}
 .gt-wt{position:relative;width:150px;height:150px;border-radius:50%;border:9px solid #2a2a28;background:#0b0b0c;display:grid;place-items:center}.gt-wt-face{display:flex;flex-direction:column;align-items:center;gap:4px;color:#e9e9e6;font-size:10px;text-align:center}.gt-wt-face b{font-size:12px}.gt-wt-k{color:#8f8f8a;font-size:9px}.gt-wt-o{color:#fff;background:#1f6fd1;border-radius:10px;padding:2px 8px;font-size:9px}.gt-wt-b{position:absolute;font-size:9px;font-weight:700;color:#a8a8a3}.gt-wt-b.up{left:-46px;top:30px}.gt-wt-b.st{right:-52px;top:30px;color:#fff;background:var(--accent);border-radius:999px;padding:3px 7px;box-shadow:0 0 12px rgba(235,104,52,.8)}@media (prefers-reduced-motion:reduce){.gt-hl{animation:none}}
 .cal-s[data-calmv]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.picking .cal-d:not(.drop):not(.out){opacity:.45}.cal-d.drop{outline:2px dashed var(--accent);outline-offset:-2px;cursor:pointer}.cal-s.picked{box-shadow:0 0 0 2px var(--accent)}.cal-pick{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:var(--accent-soft);font-size:13px}.cal-pick b{color:var(--text)}
 </style>
 <title>Prépa Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 /* Layout: one column app, sticky header, segmented views. Orange = effort, one color per session type. */
 :root{
@@ -104,8 +104,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .choice span{display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:9px;font-size:14px;font-weight:600;color:var(--text-2);text-align:center;padding:0 6px}
 .choice input:checked + span{background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--border),var(--shadow)}
 .choice input:focus-visible + span{outline:2px solid var(--accent)}
+.stp{display:contents}.form.steps .stp:not(.on){display:none}.stp-t{display:none;font:600 13px var(--f-display);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.form.steps .stp-t{display:block}
+.stp-bar{display:flex;gap:6px;margin-top:16px}.stp-bar i{flex:1;height:4px;border-radius:2px;background:var(--surface-2)}.stp-bar i.on{background:var(--accent)}
 .form-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
 .err{color:var(--bad);font-size:13px;font-weight:600}
+.home.back h1{font-size:24px;margin-top:0}.saved-h{font-size:15px;margin:18px 0 0}
+.btn.danger{color:var(--bad);border-color:currentColor}.share-l{width:100%;margin-top:8px;font:inherit;font-size:13px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
 .saved{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .saved-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
 .saved-row div{flex:1;min-width:0}.saved-row b{display:block;font-size:14px}.saved-row span{font-size:12px;color:var(--muted)}
@@ -118,6 +122,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .kv span{font-size:12px;color:var(--muted)}
 .verdict{background:var(--surface-2);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;align-self:start}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;align-self:flex-start}
+.pill.acc{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}.wk-head h2 .pill{vertical-align:middle;margin-left:4px}.nw{white-space:nowrap}
 .pill.good{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
 .pill.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
 .pill.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
@@ -157,7 +162,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sessions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:14px}
 .session{background:var(--surface-2);border:1px solid var(--border);border-top:3px solid var(--c);border-radius:13px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .session.today{box-shadow:0 0 0 2px var(--accent) inset}
-.s-day{font-size:12px;color:var(--muted);text-transform:capitalize}
+.s-day{font-size:12px;color:var(--muted)}
 .s-type{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
 .s-title{font-weight:650;font-size:15px}
@@ -177,7 +182,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .fb button.on[data-v="dur"]{background:var(--warn);border-color:var(--warn);color:#14171a}
 .fb button.on[data-v="ratee"]{background:var(--bad);border-color:var(--bad);color:#fff}
 /* Calendar */
-.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.cal-head h2{text-transform:capitalize;font-size:18px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.cal-head h2{font-size:18px}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:12px}
 .cal-wd{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding-bottom:4px}
 .cal-d{min-height:62px;border-radius:8px;background:var(--surface-2);padding:3px;display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -191,7 +196,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cal-sep{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;font-weight:600;color:var(--muted)}.cal-sep::after{content:"";flex:1;height:1px;background:var(--grid)}
 .cal-list > .cal-sep:first-child{margin-top:0}
 .cal-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);border-left:4px solid var(--c);background:var(--surface-2);text-align:left;cursor:pointer}
-.cal-row .d{flex:none;width:54px;font-size:12px;font-weight:600;color:var(--text-2);text-transform:capitalize}
+.cal-row .d{flex:none;min-width:54px;white-space:nowrap;font-size:12px;font-weight:600;color:var(--text-2)}
 .cal-row .r{display:flex;flex-direction:column;min-width:0}.cal-row b{font-size:14px;font-weight:600}.cal-row small{font-size:12px;color:var(--text-2)}
 /* Programme */
 .tl{display:flex;gap:2px;height:30px;margin-top:14px}
@@ -431,7 +436,7 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
     el.addEventListener('click', function (e) {
       var b = e.target.closest('[data-crs]'); if (!b) return;
       var c = get(); if (!c) return;
-      if (b.dataset.crs === 'del') { if (!confirm('Supprimer le parcours de ce téléphone ?')) return; try { localStorage.removeItem(opts.key); } catch (err) { /* ignore */ } render(); return; }
+      if (b.dataset.crs === 'del') { if (!b.dataset.ok) { b.dataset.ok = '1'; b.textContent = 'Confirmer la suppression ?'; return; } try { localStorage.removeItem(opts.key); } catch (err) { /* ignore */ } render(); return; }
       var txt = toGpx(c), name = fileName(c);
       if (b.dataset.crs === 'share') {
         var file = typeof File === 'function' ? new File([txt], name, { type: 'application/gpx+xml' }) : null;
@@ -786,6 +791,14 @@ const save = () => { const keep = {}; mine().forEach((k) => { keep[k] = plans[k]
 store.set('pb.plans', keep); store.set('pb.cur', lastMine && keep[lastMine] ? lastMine : mine()[0] || null); };
 let sheet = null, view = 'home', sub = 'week', weekIdx = null, monthIdx = null, openSteps = new Set();
 const app = document.getElementById('app');
+const dropMovesFrom = (P, day) => Object.keys(P.moves || {}).forEach((id) => { if (id.slice(0, 10) >= day) delete P.moves[id]; });
+const goTo = (v) => { view = v; render(); window.scrollTo(0, 0); };
+const allS = (plan) => plan.weeks.flatMap((w) => w.sessions);
+const curWeek = (plan) => Math.min(plan.weeks.length - 1, Math.max(0, Math.floor((monday(today) - plan.weeks[0].monday) / DAY / 7)));
+const startOf = (c, plan) => (c.startDay ? parse(c.startDay) : plan.weeks[0].monday);
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const dShort = (d) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+const dDay = (d) => cap(d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }));
 
 // ---------- rendering ----------
 const typeVar = (t) => `var(--t-${t === 'race' ? 'race' : t})`;
@@ -847,7 +860,7 @@ return `<p class="fuel"><b>Ravitaillement</b> · ${n} gel${n > 1 ? 's' : ''} ou 
 const sessionCard = (s, P) => {
 const v = P.fb[s.id], open = openSteps.has(s.id), isToday = key(s.date) === key(today);
 return `<div class="session ${isToday ? 'today' : ''}" style="--c:${typeVar(s.type)}">
-<span class="s-day">${s.date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' })}${isToday ? ' · aujourd\'hui' : ''}</span>
+<span class="s-day">${cap(s.date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' }))}${isToday ? ' · aujourd\'hui' : ''}</span>
 <span class="s-type"><span class="dot"></span>${TYPE[s.type]} · <span class="tnum">≈ ${fmt1(s.km)} km · ${fmtHM(s.sec)}</span></span>
 <span class="s-title">${esc(s.title)}</span>
 <p class="s-desc">${esc(s.desc)}</p>
@@ -861,28 +874,32 @@ ${s.type === 'race' ? '' : `<div class="fb"><span class="q">${v ? 'Ton ressenti'
 
 function renderSetup(edit) {
 const P = edit ? plans[cur] : null, c = P ? P.cfg : { name: '', dist: 'semi', raceDate: key(sundayIn(14)), goal: NaN, ref10k: NaN, refDist: '10k', refTime: NaN, weekKm: 25, runs: 3, longDay: 6, startLong: 10 };
-const now0 = edit ? schedAt(c, addDays(monday(today), 7)) : null, saved = Object.entries(plans), cDays = edit ? now0.days : runDays(c), startDef = today.getDay() >= 1 && today.getDay() <= 4 ? 'now' : 'next';
+const now0 = edit ? schedAt(c, addDays(monday(today), 7)) : null, cDays = edit ? now0.days : runDays(c), startDef = today.getDay() >= 1 && today.getDay() <= 4 ? 'now' : 'next';
 app.innerHTML = `
 <section class="card">
 <div class="eyebrow">${edit ? 'Modifier le plan' : 'Nouveau plan'}</div>
 <h1 style="font-size:26px;margin-top:6px">${edit ? esc(c.name || 'Mon plan') : 'Ta course, ton niveau, ton plan'}</h1>
 <p class="sub" style="margin-top:6px">Quelques questions. Le plan se calcule tout seul, puis s'ajuste chaque semaine à tes ressentis.</p>
-<form id="setup" class="form" novalidate>
+${edit ? '' : '<div class="stp-bar" aria-hidden="true"><i></i><i></i><i></i></div>'}<form id="setup" class="form${edit ? '' : ' steps'}" novalidate>
+<div class="stp" data-stp="0"><span class="stp-t full">Ta course</span>
 <div class="field full"><span class="lbl">Distance</span><div class="choice dist">${Object.entries(DIST).map(([k, d]) => `<label><input type="radio" name="dist" value="${k}" ${c.dist === k ? 'checked' : ''}><span>${k === 'semi' ? 'Semi' : d.label}</span></label>`).join('')}<label><input type="radio" name="dist" value="autre" ${c.dist === 'autre' ? 'checked' : ''}><span>Autre</span></label></div>
 <div class="dist-km" ${c.dist === 'autre' ? '' : 'hidden'}><input id="f-km-d" name="distKm" type="text" inputmode="decimal" autocomplete="off" placeholder="18" aria-label="Distance en km" value="${c.dist === 'autre' ? kmTxt(c.km) : ''}"><span>km</span></div><small>Autre : de 3 à 50 km, par exemple 7 ou 18.</small></div>
 <div class="field full"><span class="lbl">As-tu déjà couru cette distance ?</span><div class="choice"><label><input type="radio" name="first" value="0" ${c.first ? '' : 'checked'}><span>Oui</span></label><label><input type="radio" name="first" value="1" ${c.first ? 'checked' : ''}><span>Non, ce sera la première</span></label></div><small>Pour une première, la sortie longue monte plus doucement et reste sous la distance de la course</small></div>
 <div class="field"><label for="f-date">Date de la course</label><span class="date-box"><input id="f-date" name="raceDate" type="date" value="${c.raceDate}" required><span class="date-ic" aria-hidden="true">📅</span></span><small>Entre 6 et 30 semaines</small></div>
 <div class="field"><label for="f-goal">Temps visé</label><input id="f-goal" name="goal" type="text" autocomplete="off" placeholder="1:55:00" value="${isFinite(c.goal) && !c.noGoal ? fmtDur(c.goal) : ''}" ${c.noGoal ? 'disabled' : ''}><label class="chk"><input type="checkbox" name="noGoal" ${c.noGoal ? 'checked' : ''}><span>Je ne vise pas de chrono</span></label></div>
+</div><div class="stp" data-stp="1"><span class="stp-t full">Ton niveau</span>
 <div class="field full"><span class="lbl">Ton meilleur chrono récent</span><div class="choice">${Object.entries(REF).map(([k, r]) => `<label><input type="radio" name="refDist" value="${k}" ${(c.refDist || '10k') === k ? 'checked' : ''}><span>${r[1]}</span></label>`).join('')}</div>
 <input id="f-ref" name="refTime" type="text" autocomplete="off" aria-label="Temps réalisé" placeholder="52:30" value="${isFinite(c.refTime ?? c.ref10k) ? fmtDur(c.refTime ?? c.ref10k) : ''}"><small>Une course ou un test couru à fond dans les 2 derniers mois, sur la distance de ton choix. Pas de chrono ? Mets ton estimation honnête. Il sert à calculer toutes tes allures.</small></div>
 <div class="field"><label for="f-km">Tes km par semaine en ce moment</label><input id="f-km" name="weekKm" type="number" inputmode="numeric" min="5" max="150" value="${c.weekKm || 25}"><small>Moyenne des 4 dernières semaines</small></div>
 <div class="field"><label for="f-long">Ta plus longue sortie récente (km)</label><input id="f-long" name="startLong" type="number" inputmode="numeric" min="3" max="35" step="0.5" value="${c.startLong}"></div>
+</div><div class="stp" data-stp="2"><span class="stp-t full">Ton calendrier</span>
 <div class="field full"><span class="lbl">Mes jours de course</span><div class="daypick" id="f-days">${DOWS.map((d, i) => `<label><input type="checkbox" name="day" value="${i}" ${cDays.includes(i) ? 'checked' : ''}><span aria-label="${d}">${d[0]}</span></label>`).join('')}</div><small>De 2 à 6 jours. Touche un jour pour l'ajouter ou l'enlever.</small></div>
 <div class="field full"><span class="lbl">Jour de la sortie longue</span><div class="choice" id="f-long-day"></div><small id="f-days-sum"></small></div>
 ${edit ? '' : `<div class="field full"><span class="lbl">Quand veux-tu commencer ?</span><div class="startpick"><label><input type="radio" name="startMode" value="now" ${startDef === 'now' ? 'checked' : ''}><span>Cette semaine, dès aujourd'hui</span></label><label><input type="radio" name="startMode" value="next" ${startDef === 'next' ? 'checked' : ''}><span>Lundi prochain (${addDays(monday(today), 7).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })})</span></label><label><input type="radio" name="startMode" value="date"><span>À partir du</span><input type="date" name="startDate" aria-label="Date de départ" min="${key(today)}" value="${key(addDays(monday(today), 7))}"></label></div><small>En milieu de semaine, la 1re semaine reste légère : pas de séance de qualité et un jour de repos entre deux sorties. Le vrai plan démarre le lundi suivant.</small></div>`}
 <div class="field full"><label for="f-name">Nom du plan</label><input id="f-name" name="pname" type="text" placeholder="Semi de Paris" value="${esc(c.name || '')}"></div>
+</div>
 </form>
-<div class="form-foot"><button type="submit" form="setup" class="btn primary">${edit ? 'Recalculer le plan' : 'Générer mon plan'}</button>${edit ? '<button type="button" class="btn" data-go="plan">Annuler</button>' : '<button type="button" class="btn" data-go="home">Retour</button>'}<span class="err" id="err" role="alert"></span></div>
+<div class="form-foot"><button type="submit" form="setup" class="btn primary" id="f-go">${edit ? 'Recalculer le plan' : 'Suivant'}</button>${edit ? '<button type="button" class="btn" data-go="plan">Annuler</button>' : '<button type="button" class="btn" id="f-back">Retour</button>'}<span class="err" id="err" role="alert"></span></div>
 ${edit ? '<p class="note" style="margin-top:10px">Tes ressentis déjà notés sont conservés.</p>' : ''}
 <details class="how"><summary>Comment le plan est construit</summary>
 <ul>
@@ -894,7 +911,7 @@ ${edit ? '<p class="note" style="margin-top:10px">Tes ressentis déjà notés so
 <li>Tes plans restent sur ce téléphone ou cet ordinateur, personne d'autre ne les voit.</li>
 </ul></details>
 </section>
-${saved.length ? `<section class="card"><h2 style="font-size:17px">Mes plans</h2><div class="saved">${saved.map(([id, p]) => `<div class="saved-row"><div><b>${esc(p.cfg.name || distOf(p.cfg).label)}${p.example ? ' · exemple' : ''}</b><span>${distOf(p.cfg).label} · ${parse(p.cfg.raceDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })} · ${p.cfg.noGoal ? 'sans chrono' : `objectif ${fmtDur(p.cfg.goal)}`}</span></div><button type="button" class="btn sm" data-open="${id}">Ouvrir</button><button type="button" class="btn sm" data-del="${id}" aria-label="Supprimer ce plan">Suppr.</button></div>`).join('')}</div></section>` : ''}`;
+`;
 const sf = document.getElementById('setup');
 sf.refTime.placeholder = REF[sf.refDist.value][2];
 let longSel = edit ? now0.longDow : c.longDay;
@@ -913,30 +930,40 @@ if (e.target.name === 'dist') { const box = sf.querySelector('.dist-km'); box.hi
 if (e.target.name === 'startDate') sf.querySelector('input[name=startMode][value=date]').checked = true;
 if (e.target.name === 'refDist') sf.refTime.placeholder = REF[e.target.value][2];
 if (e.target.name === 'noGoal') { sf.goal.disabled = e.target.checked; if (e.target.checked) sf.goal.value = ''; } });
+// Nouveau plan en 3 étapes : « Suivant » vérifie les étapes déjà vues, « Générer » renvoie à l'étape de la première erreur.
+let stp = 0;
+const goStep = (n) => { if (edit) return; stp = n; sf.querySelectorAll('.stp').forEach((x) => x.classList.toggle('on', +x.dataset.stp === n)); app.querySelectorAll('.stp-bar i').forEach((x, i) => x.classList.toggle('on', i <= n));
+document.getElementById('f-go').textContent = n < 2 ? 'Suivant' : 'Générer mon plan'; window.scrollTo(0, 0); };
+goStep(0);
+if (!edit) document.getElementById('f-back').addEventListener('click', () => { document.getElementById('err').textContent = ''; if (stp) goStep(stp - 1); else { goTo('home'); } });
 document.getElementById('setup').addEventListener('submit', (e) => {
 e.preventDefault();
-const f = e.target, err = document.getElementById('err');
+const f = e.target, err = document.getElementById('err'), upTo = edit ? 2 : stp, errs = [], E = (m, st) => errs.push([m, st]);
 const cfg = { name: f.pname.value.trim(), dist: f.dist.value, raceDate: f.raceDate.value, goal: parseTime(f.goal.value), noGoal: f.noGoal.checked, first: f.first.value === '1', refDist: f.refDist.value, refTime: parseTime(f.refTime.value), weekKm: Math.round(Number(f.weekKm.value) || 0), days: pickedDays(), longDay: longSel, startLong: Math.round((Number(String(f.startLong.value).replace(',', '.')) || 8) * 2) / 2, km: f.dist.value === 'autre' ? Number(String(f.distKm.value).replace(',', '.')) : undefined, v: P ? P.cfg.v : 2 };
 cfg.runs = cfg.days.length;
 if (P) { cfg.start = P.cfg.start; cfg.startDay = P.cfg.startDay; cfg.nutri = P.cfg.nutri;
 // Jours inchangés : on garde l'historique des changements de jours. Sinon, les nouveaux jours valent pour tout le plan.
 if (cfg.days.join() === now0.days.join() && cfg.longDay === now0.longDow) { cfg.days = P.cfg.days; cfg.longDay = P.cfg.longDay; cfg.runs = P.cfg.runs; if (P.cfg.sched) cfg.sched = P.cfg.sched; } }
 else { const m = f.startMode.value, sd = m === 'now' ? today : m === 'next' ? addDays(monday(today), 7) : f.startDate.value ? parse(f.startDate.value) : null;
-if (!sd || sd < today) return void (err.textContent = 'Choisis une date de départ, aujourd\'hui ou plus tard.');
-cfg.start = key(monday(sd)); cfg.startDay = key(sd); }
-if (cfg.days.length < 2 || cfg.days.length > 6) return void (err.textContent = 'Choisis entre 2 et 6 jours de course.');
+if (!sd || sd < today) E('Choisis une date de départ, aujourd\'hui ou plus tard.', 2);
+else { cfg.start = key(monday(sd)); cfg.startDay = key(sd); } }
+if (cfg.days.length < 2 || cfg.days.length > 6) E('Choisis entre 2 et 6 jours de course.', 2);
 cfg.ref10k = to10k(cfg.refTime, cfg.refDist);
 if (cfg.noGoal && isFinite(cfg.ref10k)) cfg.goal = Math.round(predict(cfg.ref10k, distOf(cfg).km) * 1.04);
 const weeks = cfg.raceDate ? Math.round((monday(parse(cfg.raceDate)) - monday(parse(cfg.start))) / DAY / 7) + 1 : 0;
 const D = distOf(cfg);
-if (cfg.dist === 'autre' && !(cfg.km >= 3 && cfg.km <= 50)) return void (err.textContent = 'Distance libre : entre 3 et 50 km.');
-if (!cfg.raceDate || weeks < 6 || weeks > 30) return void (err.textContent = `La course doit tomber entre 6 et 30 semaines après le début du plan (là : ${weeks || 0}).`);
-if (!isFinite(cfg.refTime) || cfg.ref10k < 1800 || cfg.ref10k > 5400) return void (err.textContent = `Chrono illisible ou hors limites pour un ${REF[cfg.refDist][1]}. Exemple : ${REF[cfg.refDist][2]}.`);
-if (cfg.weekKm < 5 || cfg.weekKm > 150) return void (err.textContent = 'Indique ton volume actuel, entre 5 et 150 km par semaine.');
-if (!isFinite(cfg.goal) || cfg.goal / D.km < 150 || cfg.goal / D.km > 600) return void (err.textContent = `Temps visé illisible ou irréaliste pour un ${D.label.toLowerCase()}. Exemple : ${fmtDur(Math.round(predict(3150, D.km) / 60) * 60)}.`);
-if (cfg.startLong < 3 || cfg.startLong > 35) return void (err.textContent = 'Plus longue sortie : entre 3 et 35 km.');
+if (cfg.dist === 'autre' && !(cfg.km >= 3 && cfg.km <= 50)) E('Distance libre : entre 3 et 50 km.', 0);
+if (cfg.start && (!cfg.raceDate || weeks < 6 || weeks > 30)) E(`La course doit tomber entre 6 et 30 semaines après le début du plan (là : ${weeks || 0}).`, 0);
+if (!isFinite(cfg.refTime) || cfg.ref10k < 1800 || cfg.ref10k > 5400) E(`Chrono illisible ou hors limites pour un ${REF[cfg.refDist][1]}. Exemple : ${REF[cfg.refDist][2]}.`, 1);
+if (cfg.weekKm < 5 || cfg.weekKm > 150) E('Indique ton volume actuel, entre 5 et 150 km par semaine.', 1);
+if (!isFinite(cfg.goal) || cfg.goal / D.km < 150 || cfg.goal / D.km > 600) E(`Temps visé illisible ou irréaliste pour un ${D.label.toLowerCase()}. Exemple : ${fmtDur(Math.round(predict(3150, D.km) / 60) * 60)}.`, cfg.noGoal ? 1 : 0);
+if (cfg.startLong < 3 || cfg.startLong > 35) E('Plus longue sortie : entre 3 et 35 km.', 1);
+const bad = errs.filter(([, st]) => st <= upTo).sort((a, b) => a[1] - b[1])[0];
+if (bad) { goStep(bad[1]); err.textContent = bad[0]; return; }
+err.textContent = '';
+if (upTo < 2) return goStep(upTo + 1);
 if (P) { P.cfg = cfg; } else { cur = 'p' + Date.now().toString(36); plans[cur] = { cfg, fb: {} }; }
-save(); view = 'plan'; sub = 'week'; weekIdx = monthIdx = null; render(); window.scrollTo(0, 0);
+save(); sub = 'week'; weekIdx = monthIdx = null; goTo('plan');
 });
 }
 
@@ -946,7 +973,7 @@ const icsEsc = (x) => String(x).replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1'
 const icsFold = (l) => { const out = []; while (l.length > 70) { out.push(l.slice(0, 70)); l = ' ' + l.slice(70); } out.push(l); return out.join('\r\n'); };
 const icsDay = (d) => key(d).replace(/-/g, '');
 const plainSteps = (steps) => steps.map((x) => (x.repeat ? `${x.repeat} x [ ${x.steps.map((y) => `${y.name} ${durTxt(y.dur)}${y.target ? ' ' + tgtTxt(y.target) : ''}`).join(' / ')} ]` : `${x.name} ${durTxt(x.dur)}${x.target ? ' ' + tgtTxt(x.target) : ''}`)).join('\n');
-const downloadIcs = () => { const P = plans[cur], all = PL.weeks.flatMap((w) => w.sessions), now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+const downloadIcs = () => { const P = plans[cur], all = allS(PL), now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
 const ev = all.filter((s) => s.date >= today && !P.fb[s.id]).map((s) => ['BEGIN:VEVENT', `UID:${s.id}-${cur}@prepa-builder`, `DTSTAMP:${now}`, `SEQUENCE:${Math.floor(Date.now() / 1000)}`,
 `DTSTART;VALUE=DATE:${icsDay(s.date)}`, `DTEND;VALUE=DATE:${icsDay(addDays(s.date, 1))}`, `SUMMARY:${icsEsc(`${s.type === 'race' ? '🏁' : '🏃'} ${s.title}`)}`,
 `DESCRIPTION:${icsEsc(`${s.desc}${s.steps.length ? '\n\n' + plainSteps(s.steps) : ''}`)}`, 'TRANSP:TRANSPARENT', 'END:VEVENT'].map(icsFold).join('\r\n'));
@@ -963,7 +990,7 @@ try { const c = b64d(m[1]); return c && (DIST[c.dist] || c.dist === 'autre' && c
 let imp = null; // null, { open: true, msg }, ou { c } = plan lu, en attente de confirmation
 const importShared = (c) => { imp = c ? { c } : { open: true, msg: 'Lien de plan illisible. Copie le lien en entier, il contient « #p= ».' }; view = 'home'; render();
 const b = app.querySelector('.imp'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
-const addImported = (c) => { imp = null; cur = 'p' + Date.now().toString(36); plans[cur] = { cfg: { ...c, name: String(c.name || '').slice(0, 60) }, fb: {} }; save(); view = 'plan'; sub = 'week'; weekIdx = monthIdx = null; render(); window.scrollTo(0, 0); };
+const addImported = (c) => { imp = null; cur = 'p' + Date.now().toString(36); plans[cur] = { cfg: { ...c, name: String(c.name || '').slice(0, 60) }, fb: {} }; save(); sub = 'week'; weekIdx = monthIdx = null; goTo('plan'); };
 const impHtml = () => !imp ? '' : imp.c ? `<div class="imp" role="status"><span>Ajouter le plan <b>« ${esc(imp.c.name || 'partagé')} »</b> (${distOf(imp.c).label}, le ${parse(imp.c.raceDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}) sur cet appareil ?</span><div class="mv-acts"><button type="button" class="btn sm primary" data-imp="add">Ajouter</button><button type="button" class="btn sm" data-imp="cancel">Annuler</button></div></div>`
 : `<div class="imp"><label for="impL" class="note">Colle le lien du plan partagé</label><div class="imp-row"><input id="impL" type="url" autocomplete="off" placeholder="https://…#p=…"><button type="button" class="btn sm primary" data-imp="go">Importer</button></div>${imp.msg ? `<p class="err" role="alert">${esc(imp.msg)}</p>` : ''}</div>`;
 const REC = [['5k', '5 km', 5], ['10k', '10 km', 10], ['semi', 'Semi', 21.0975], ['marathon', 'Marathon', 42.195]];
@@ -989,6 +1016,7 @@ ${c.nutri ? `<div class="nutri">${NUTRI(D).map(([h, t]) => `<div><b>${h}</b><p>$
 </section>
 <section class="card" id="course"></section>
 <div class="tool card"><div><b>⚙️ Tout modifier</b><p class="note">Distance, volume, plus longue sortie, nom : rouvre le formulaire complet. Le plan entier est recalculé, tes ressentis restent.</p></div><button type="button" class="btn sm" data-go="edit">Ouvrir</button></div>
+<div class="tool card"><div><b>🗑️ Supprimer ce plan</b><p class="note">Efface ce plan et tes ressentis de cet appareil. Impossible de revenir en arrière.</p></div><button type="button" class="btn sm" data-del="${cur}">Supprimer</button></div>
 <details class="card records"><summary><h2>Mes records</h2><span class="sub">${nRec ? `${nRec} distance${nRec > 1 ? 's' : ''}` : 'aucun pour l\'instant'} · toucher pour voir</span></summary>
 <div class="rec-list">${rows || '<p class="note">Aucun record noté.</p>'}</div>
 <div class="rec-add"><select id="recK" aria-label="Distance">${REC.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><input id="recT" type="text" placeholder="45:30" inputmode="numeric" autocomplete="off" aria-label="Temps"><input id="recD" type="date" value="${key(today)}" aria-label="Date"><button type="button" class="btn sm" data-recadd="1">Noter</button></div>
@@ -1060,12 +1088,12 @@ function renderPlan() {
 const P = plans[cur], c = P.cfg, plan = buildPlan(c, P.fb), D = plan.D;
 applyMoves(plan, P.moves || {}); PL = plan;
 const offer = P.example ? null : shiftOffer(P, plan);
-const ci = Math.min(plan.weeks.length - 1, Math.max(0, Math.floor((monday(today) - plan.weeks[0].monday) / DAY / 7)));
+const ci = curWeek(plan);
 if (weekIdx == null) weekIdx = ci;
-const W = plan.weeks[weekIdx], curW = plan.weeks[ci];
+const W = plan.weeks[weekIdx], curW = plan.weeks[ci], d0 = startOf(c, plan);
 const days = Math.round((plan.raceDate - today) / DAY);
 const verdict = verdictOf(c, D);
-const all = plan.weeks.flatMap((w) => w.sessions);
+const all = allS(plan);
 const next = all.find((s) => s.date >= today && !P.fb[s.id] && s.type !== 'race') || all.find((s) => s.type === 'race');
 const phaseVar = (k) => `var(--ph-${k})`;
 let body = '';
@@ -1074,7 +1102,7 @@ const reg = W.forced ? ['force', `Semaine allégée automatiquement : ${W.why}.`
 const done = W.sessions.filter((s) => P.fb[s.id] && P.fb[s.id] !== 'ratee').reduce((a, s) => a + s.km, 0);
 body = `<section class="card">
 <div class="wk-head"><button type="button" class="icon-btn" data-wk="${weekIdx - 1}" ${weekIdx ? '' : 'disabled'} aria-label="Semaine précédente">‹</button>
-<div><h2>Semaine ${weekIdx + 1} sur ${plan.weeks.length}${weekIdx === ci ? ' · en cours' : ''}</h2><div class="sub">du ${W.monday.getDate()} au ${addDays(W.monday, 6).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} · ${PHASE[W.phase]} · ${W.km} km prévus</div></div>
+<div><h2>Semaine ${weekIdx + 1}/${plan.weeks.length}${weekIdx === ci ? (today < d0 ? ` <span class="pill acc">démarre ${(d0 - today) / DAY < 7 ? d0.toLocaleDateString('fr-FR', { weekday: 'long' }) : 'le ' + dShort(d0)}</span>` : ' <span class="pill good">en cours</span>') : ''}</h2><div class="sub">${dShort(W.monday)} → ${dShort(addDays(W.monday, 6))} · <span class="nw">${PHASE[W.phase]} · ${W.km} km</span></div></div>
 <button type="button" class="icon-btn" data-wk="${weekIdx + 1}" ${weekIdx < plan.weeks.length - 1 ? '' : 'disabled'} aria-label="Semaine suivante">›</button></div>
 <div class="bar"><i style="width:${Math.min(100, (done / Math.max(1, W.km)) * 100)}%"></i></div>
 ${reg ? `<div class="regul ${reg[0]}"><b>Auto-régulation</b> · ${reg[1]}</div>` : ''}
@@ -1085,7 +1113,7 @@ ${W.removed && W.removed.length ? `<div class="mv-removed">${W.removed.map((s) =
 } else if (sub === 'cal') {
 const first = new Date(plan.weeks[0].monday.getFullYear(), plan.weeks[0].monday.getMonth(), 1), last = new Date(plan.raceDate.getFullYear(), plan.raceDate.getMonth(), 1);
 const months = []; for (let m = new Date(first); m <= last; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) months.push(m);
-if (monthIdx == null) monthIdx = Math.max(0, months.findIndex((m) => m.getMonth() === today.getMonth() && m.getFullYear() === today.getFullYear()));
+if (monthIdx == null) { const t = next ? next.date : today; monthIdx = Math.max(0, months.findIndex((m) => m.getMonth() === t.getMonth() && m.getFullYear() === t.getFullYear())); }
 const m = months[monthIdx], byDay = new Map(); all.forEach((s) => { const k = key(s.date); byDay.set(k, [...(byDay.get(k) || []), s]); });
 let cells = ''; const end = new Date(m.getFullYear(), m.getMonth() + 1, 0);
 for (let d = monday(m); d <= end || d.getDay() !== 1; d = addDays(d, 1)) {
@@ -1097,10 +1125,10 @@ all.filter((s) => s.date.getMonth() === m.getMonth() && s.date.getFullYear() ===
 const wk = key(monday(s.date));
 if (wk !== lastWk) { const wi = plan.weeks.find((w) => key(w.monday) === wk); list += `<div class="cal-sep">Semaine ${wi.index + 1} · du ${dm(wi.monday)}</div>`; lastWk = wk; }
 const v = P.fb[s.id];
-list += `<button type="button" class="cal-row" style="--c:${typeVar(s.type)}" data-goto="${s.id}"><span class="d">${s.date.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' })}</span><span class="r"><b>${esc(s.title)}</b><small>${v ? (v === 'ratee' ? '✗ Ratée' : `✓ Faite · ressenti ${FB.find((f) => f[0] === v)[1].toLowerCase()}`) : `≈ ${fmt1(s.km)} km · ${fmtHM(s.sec)}`}</small></span></button>`;
+list += `<button type="button" class="cal-row" style="--c:${typeVar(s.type)}" data-goto="${s.id}"><span class="d">${cap(s.date.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' }))}</span><span class="r"><b>${esc(s.title)}</b><small>${v ? (v === 'ratee' ? '✗ Ratée' : `✓ Faite · ressenti ${FB.find((f) => f[0] === v)[1].toLowerCase()}`) : `≈ ${fmt1(s.km)} km · ${fmtHM(s.sec)}`}</small></span></button>`;
 });
 body = `<section class="card">
-<div class="cal-head"><button type="button" class="icon-btn" data-mo="${monthIdx - 1}" ${monthIdx ? '' : 'disabled'} aria-label="Mois précédent">‹</button><h2>${m.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}</h2><button type="button" class="icon-btn" data-mo="${monthIdx + 1}" ${monthIdx < months.length - 1 ? '' : 'disabled'} aria-label="Mois suivant">›</button></div>
+<div class="cal-head"><button type="button" class="icon-btn" data-mo="${monthIdx - 1}" ${monthIdx ? '' : 'disabled'} aria-label="Mois précédent">‹</button><h2>${cap(m.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }))}</h2><button type="button" class="icon-btn" data-mo="${monthIdx + 1}" ${monthIdx < months.length - 1 ? '' : 'disabled'} aria-label="Mois suivant">›</button></div>
 <div class="cal-grid">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((x) => `<span class="cal-wd">${x}</span>`).join('')}${cells}</div>
 <div class="legend">${['easy', 'quality', 'long', 'test'].map((t) => `<span><span class="dot" style="--c:${typeVar(t)}"></span>${TYPE[t]}</span>`).join('')}<span>✓ faite</span></div>
 <div class="cal-pick" hidden><span></span><button type="button" class="btn sm" data-calcancel="1">Annuler</button></div>
@@ -1136,7 +1164,7 @@ ${P.example ? `<div class="example"><span><b>Plan d'exemple.</b> Un semi fictif,
 <div class="phase-pill" style="--ph:${phaseVar(curW.phase)}"><i></i>Phase <b>${PHASE[curW.phase]}</b> · semaine ${ci + 1}</div>
 </div>
 <div class="verdict"><span class="note">Ton objectif</span><span class="pill ${verdict[0]}">${verdict[1]}</span><p style="font-size:14px">${verdict[2]}</p>
-${next ? `<span class="note" style="margin-top:6px">Prochaine séance</span><button type="button" class="cal-row" style="--c:${typeVar(next.type)}" data-goto="${next.id}"><span class="d">${next.date.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' })}</span><span class="r"><b>${esc(next.title)}</b><small>≈ ${fmt1(next.km)} km · ${fmtHM(next.sec)}</small></span></button>` : ''}
+${next ? `<span class="note" style="margin-top:6px">Prochaine séance</span><button type="button" class="cal-row" style="--c:${typeVar(next.type)}" data-goto="${next.id}"><span class="d">${dDay(next.date)}</span><span class="r"><b>${esc(next.title)}</b><small>≈ ${fmt1(next.km)} km · ${fmtHM(next.sec)}</small></span></button>` : ''}
 ${P.example ? `<button type="button" class="btn sm" data-go="edit" style="align-self:flex-start;margin-top:4px">Modifier le plan</button>` : `<div class="hero-acts"><button type="button" class="btn sm" data-sheet="days" aria-expanded="${sheet === 'days'}">Changer mes jours</button><button type="button" class="btn sm" data-sheet="goal" aria-expanded="${sheet === 'goal'}">Modifier mon objectif</button></div>`}</div>
 </section>
 ${sheet === 'days' ? daysSheet(P) : sheet === 'goal' ? goalSheet(P, D) : ''}
@@ -1201,33 +1229,33 @@ function renderHome() {
 const saved = mine(), id = saved.includes(lastMine) ? lastMine : saved[0];
 let resume = '';
 if (id) { const P = plans[id], c = P.cfg, plan = buildPlan(c, P.fb); applyMoves(plan, P.moves || {});
-const ci = Math.min(plan.weeks.length - 1, Math.max(0, Math.floor((monday(today) - plan.weeks[0].monday) / DAY / 7)));
-const nx = plan.weeks.flatMap((w) => w.sessions).find((s) => s.date >= today && !P.fb[s.id]);
-const d0 = c.startDay ? parse(c.startDay) : plan.weeks[0].monday, started = today >= d0;
-resume = `<button type="button" class="resume" data-open="${id}"><span class="note">Reprendre</span><b>${esc(c.name || distOf(c).label)} · ${started ? `semaine ${ci + 1} sur ${plan.weeks.length}` : `démarre le ${d0.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`}</b>${nx ? `<span class="note">Prochaine séance : ${nx.date.toLocaleDateString('fr-FR', { weekday: 'long' })}${key(nx.date) === key(today) ? ' (aujourd\'hui)' : ''}, ${esc(nx.title)}</span>` : ''}<span class="go">›</span></button>`; }
+const ci = curWeek(plan);
+const nx = allS(plan).find((s) => s.date >= today && !P.fb[s.id]);
+const d0 = startOf(c, plan), started = today >= d0;
+resume = `<button type="button" class="resume" data-open="${id}"><span class="note">Reprendre</span><b>${esc(c.name || distOf(c).label)} · ${started ? `semaine ${ci + 1} sur ${plan.weeks.length}` : `démarre le ${d0.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`}</b>${nx ? `<span class="note">${key(nx.date) === key(today) ? 'Aujourd\'hui' : 'Prochaine séance : ' + dDay(nx.date).toLowerCase()}, ${esc(nx.title)}</span>` : ''}<span class="go">›</span></button>`; }
 app.innerHTML = `
-<section class="card home">
-<div class="eyebrow">Course à pied · du 5 km au marathon</div>
+<section class="card home${saved.length ? ' back' : ''}">
+${saved.length ? `<h1>Bonjour 👋</h1>${resume}${saved.length > 1 ? `<h2 class="saved-h">Mes autres plans</h2><div class="saved">${saved.filter((x) => x !== id).map((id) => { const p = plans[id]; return `<div class="saved-row"><div><b>${esc(p.cfg.name || distOf(p.cfg).label)}${p.example ? ' · exemple' : ''}</b><span>${distOf(p.cfg).label} · ${parse(p.cfg.raceDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })} · ${p.cfg.noGoal ? 'sans chrono' : `objectif ${fmtDur(p.cfg.goal)}`}</span></div><button type="button" class="btn sm" data-open="${id}">Ouvrir</button><button type="button" class="btn sm" data-del="${id}" aria-label="Supprimer ce plan">Suppr.</button></div>`; }).join('')}</div>` : ''}
+<div class="home-cta"><button type="button" class="btn lg" data-go="new">Créer un nouveau plan</button></div>
+<p class="note">Plan sur mesure du 5 km au marathon, gratuit, sans compte. Tes plans restent sur cet appareil. On t'a envoyé un plan ? <button type="button" class="linkbtn" data-go="import" aria-expanded="${!!imp}">Importer un lien</button></p>` : `<div class="eyebrow">Course à pied · du 5 km au marathon</div>
 <h1>Ton plan d'entraînement sur mesure, en 2 minutes</h1>
 <p class="home-sub">Réponds à quelques questions sur ta course et ton niveau : le plan se construit semaine par semaine, avec des allures calculées pour toi, et s'ajuste ensuite à tes ressentis.</p>
-${resume}
-<div class="home-cta"><button type="button" class="btn ${saved.length ? '' : 'primary '}lg" data-go="new">${saved.length ? 'Créer un nouveau plan' : 'Créer mon plan d\'entraînement'}</button>
-${saved.length ? (saved.length > 1 ? `<button type="button" class="btn" data-go="list">Mes plans (${saved.length})</button>` : '') : '<button type="button" class="btn" data-go="example">Voir un exemple</button>'}</div>
-<p class="note">Gratuit, sans compte. Ton plan reste enregistré sur cet appareil. On t'a envoyé un plan ? <button type="button" class="linkbtn" data-go="import" aria-expanded="${!!imp}">Importer un lien</button></p>
+<div class="home-cta"><button type="button" class="btn primary lg" data-go="new">Créer mon plan d'entraînement</button><button type="button" class="btn" data-go="example">Voir un exemple</button></div>
+<p class="note">Gratuit, sans compte. Ton plan reste enregistré sur cet appareil. On t'a envoyé un plan ? <button type="button" class="linkbtn" data-go="import" aria-expanded="${!!imp}">Importer un lien</button></p>`}
 ${impHtml()}
 </section>
 ${standalone ? '' : `<button type="button" class="install" data-go="tuto"><span class="ii">${PLUS}</span><span><b>${isIOS ? 'Installe-la sur ton iPhone' : 'Installer sur l\'écran d\'accueil'}</b><span>Tuto en 5 étapes : l'app s'ouvre comme une vraie, et ton plan reste enregistré.</span></span><span class="go">›</span></button>`}
-<section class="home-feats">
+${saved.length ? '' : `<section class="home-feats">
 <div class="feat"><span class="ic" style="--c:var(--t-quality)">1</span><b>Tes allures</b><span>Calculées à partir d'un chrono récent : footing, seuil, fractionné, allure course.</span></div>
 <div class="feat"><span class="ic" style="--c:var(--t-long)">2</span><b>Ton calendrier</b><span>De 2 à 6 sorties par semaine, les jours de ton choix, jusqu'au jour J.</span></div>
 <div class="feat"><span class="ic" style="--c:var(--t-easy)">3</span><b>Un plan qui s'adapte</b><span>Note chaque séance (facile, dur, ratée…) : la semaine suivante s'allège ou se durcit.</span></div>
-</section>`;
+</section>`}`;
 }
 function render() { if (view === 'home' || !plans[cur] && view === 'plan') renderHome(); else if (view === 'plan') renderPlan(); else renderSetup(view === 'edit'); }
 
 // Déplacer depuis le calendrier : appui long (iPhone), ctrl-clic ou glisser-déposer (ordinateur), puis le nouveau jour.
 let calPick = null, calSkipClick = false, calTimer = null;
-const calSess = (id) => PL && PL.weeks.flatMap((w) => w.sessions).find((x) => x.id === id);
+const calSess = (id) => PL && allS(PL).find((x) => x.id === id);
 const calStart = (btn) => { const P = plans[cur], s = calSess(btn.dataset.goto); if (!s || !canMoveCal(s, P)) return;
 calPick = s; const w = weekOfS(s), min = Math.max(0, dayIn(w, today)), at = dayIn(w, s.date);
 const ok = new Set(Array.from({ length: 7 }, (_, k) => k).filter((k) => k >= min && k !== at).map((k) => key(addDays(w.monday, k))));
@@ -1254,6 +1282,8 @@ app.addEventListener('dragstart', (e) => { const cs = e.target.closest && e.targ
 app.addEventListener('dragover', (e) => { if (calPick && e.target.closest && e.target.closest('.cal-d.drop')) e.preventDefault(); });
 app.addEventListener('drop', (e) => { const cell = e.target.closest && e.target.closest('.cal-d.drop'); if (!cell) return; e.preventDefault(); calDrop(cell); });
 app.addEventListener('dragend', () => { if (calPick) setTimeout(() => { const o = app.querySelector('.cal-out'); if (calPick && (!o || o.hidden)) calStop(); }, 50); });
+const NOROOM = 'Pas de place la semaine prochaine : tous les jours sont déjà pris.';
+const showLink = (t, url) => { t.insertAdjacentHTML('afterend', `<input class="share-l" readonly value="${esc(url)}" aria-label="Lien du plan">`); const i = t.nextElementSibling; i.focus(); i.select(); t.textContent = 'Copie ce lien :'; };
 app.addEventListener('click', (e) => {
 const t = e.target.closest('button');
 if (!t) return;
@@ -1266,12 +1296,12 @@ if (d.mvact === 'cancel') { box.hidden = true; pendingMove = null; return; }
 const pb = p.r.noRoom[0] || p.r.tooClose[0];
 if (d.mvact === 'ok' || d.mvact === 'keep') p.commit();
 else if (d.mvact === 'remove') { p.commit(pb.item); P.moves[pb.item.id] = 'x'; }
-else if (d.mvact === 'next') { p.commit(pb.item); if (!pushNext(P, pb.item.s)) { alert('Pas de place la semaine prochaine.'); return; } }
+else if (d.mvact === 'next') { p.commit(pb.item); if (!pushNext(P, pb.item.s)) { box.innerHTML = `<p>${NOROOM}</p>`; return; } }
 pendingMove = null; save(); render(); return; }
-const s = PL && PL.weeks.flatMap((w) => w.sessions).find((x) => x.id === (d.mv || d.mvreset || d.mvnext || d.mvdel)); if (!s) return;
+const s = PL && allS(PL).find((x) => x.id === (d.mv || d.mvreset || d.mvnext || d.mvdel)); if (!s) return;
 if (d.mvreset) { delete P.moves[s.id]; save(); render(); return; }
-if (d.mvdel) { if (!confirm(`Supprimer « ${s.title} » de ton plan ? Tu pourras la rétablir.`)) return; P.moves[s.id] = 'x'; save(); render(); return; }
-if (d.mvnext) { if (!pushNext(P, s)) { alert('Pas de place la semaine prochaine.'); return; } save(); render(); return; }
+if (d.mvdel) { if (!t.dataset.confirm) { t.dataset.confirm = '1'; t.textContent = 'Confirmer la suppression ?'; t.classList.add('danger'); return; } P.moves[s.id] = 'x'; save(); render(); return; }
+if (d.mvnext) { if (!pushNext(P, s)) { const o = t.closest('.move').querySelector('.mv-out'); o.innerHTML = `<p>${NOROOM}</p>`; o.hidden = false; return; } save(); render(); return; }
 proposeMove(P, s, Number(d.to), t.closest('.move').querySelector('.mv-out')); return; }
 if (d.sheet) { sheet = d.sheet === 'close' || sheet === d.sheet ? null : d.sheet; render(); const b = document.getElementById('sheet'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
 if (d.sapply) { const P = plans[cur], box = document.getElementById('sheet'), err = box.querySelector('#s-err');
@@ -1279,10 +1309,10 @@ if (d.sapply === 'days') { const ds = Array.from(box.querySelectorAll('[name=sda
 if (ds.length < 2 || ds.length > 6) { err.textContent = 'Choisis entre 2 et 6 jours de course.'; return; }
 const now = box.querySelector('[name=sfrom]:checked').value === 'now', dow = dowOf(today);
 // Dès aujourd'hui : coupe la semaine en cours (demain si une séance du jour est déjà notée).
-const cut = now ? dow + (PL.weeks.flatMap((w) => w.sessions).some((x) => key(x.date) === key(today) && P.fb[x.id]) ? 1 : 0) : 0;
+const cut = now ? dow + (allS(PL).some((x) => key(x.date) === key(today) && P.fb[x.id]) ? 1 : 0) : 0;
 const fromD = now && cut < 7 ? monday(today) : nextMonday(), from = key(fromD), fromDay = key(addDays(fromD, now && cut < 7 ? cut : 0));
 P.cfg.sched = [...(P.cfg.sched || []).filter((x) => x.from < from), { from, days: ds, longDay: L, ...(now && cut && cut < 7 ? { cut } : {}) }];
-Object.keys(P.moves || {}).forEach((id) => { if (id.slice(0, 10) >= fromDay) delete P.moves[id]; }); }
+dropMovesFrom(P, fromDay); }
 else { const r = readGoal(P); if (r.err) { err.textContent = r.err; return; }
 const until = key(monday(today)), { hist, ...old } = P.cfg;
 P.cfg = { ...r.cfg, hist: [...(hist || []).filter((h) => h.until < until), { until, cfg: old }] };
@@ -1291,14 +1321,14 @@ sheet = null; save(); render(); return; }
 if (d.shift) { const P = plans[cur], o = shiftOffer(P, PL); if (!o) return;
 if (d.shift === 'no') P.shiftNo = [...(P.shiftNo || []), o.k];
 else { const from = key(o.nextMon); P.cfg.sched = [...(P.cfg.sched || []).filter((x) => x.from < from), { from, days: o.days, longDay: o.longDay }];
-Object.keys(P.moves || {}).forEach((id) => { if (id.slice(0, 10) >= from) delete P.moves[id]; }); }
+dropMovesFrom(P, from); }
 save(); render(); return; }
 if (d.ics) { downloadIcs(); return; }
 if (d.nutri) { const P = plans[cur]; P.cfg.nutri = !P.cfg.nutri; save(); render(); return; }
 if (d.share) { const c = { ...plans[cur].cfg }, url = shareUrl(c), title = `Plan ${distOf(c).label}${c.name ? ' · ' + c.name : ''}`;
 if (navigator.share) navigator.share({ title, text: 'Mon plan d\'entraînement Prépa Builder', url }).catch(() => {});
-else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { t.textContent = 'Lien copié ✓'; }, () => prompt('Copie ce lien :', url));
-else prompt('Copie ce lien :', url); return; }
+else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { t.textContent = 'Lien copié ✓'; }, () => showLink(t, url));
+else showLink(t, url); return; }
 if (d.recadd) { const k = document.getElementById('recK').value, tt = parseTime(document.getElementById('recT').value), dd = document.getElementById('recD').value, m = app.querySelector('.rec-msg');
 if (!isFinite(tt) || tt < 600 || !/^\d{4}-\d{2}-\d{2}$/.test(dd)) { m.textContent = 'Format attendu : 45:30 ou 1:52:10.'; m.classList.add('err'); return; }
 const r = store.get('pb.records', {}); r[k] = { t: tt, d: dd }; store.set('pb.records', r); render(); const det = app.querySelector('.records'); if (det) det.open = true; return; }
@@ -1314,22 +1344,22 @@ if (d.wkgo != null) { weekIdx = Number(d.wkgo); sub = 'week'; render(); window.s
 if (d.steps) { openSteps.has(d.steps) ? openSteps.delete(d.steps) : openSteps.add(d.steps); render(); return; }
 if (d.fb) { const P = plans[cur]; P.fb[d.fb] === d.v ? delete P.fb[d.fb] : (P.fb[d.fb] = d.v); save(); render(); return; }
 if (d.goto) { const plan = app._plan, w = plan.weeks.find((x) => x.sessions.some((s) => s.id === d.goto)); weekIdx = w.index; sub = 'week'; openSteps.add(d.goto); render(); window.scrollTo(0, 0); return; }
-if (d.go === 'list') { view = 'new'; render(); const l = app.querySelector('.saved'); if (l) l.scrollIntoView({ block: 'start' }); return; }
-if (d.go === 'new') { view = 'new'; render(); window.scrollTo(0, 0); return; }
-if (d.go === 'edit') { view = 'edit'; render(); window.scrollTo(0, 0); return; }
+if (d.go === 'new') { goTo('new'); return; }
+if (d.go === 'edit') { goTo('edit'); return; }
 if (d.go === 'plan') { view = 'plan'; render(); return; }
 if (d.go === 'tuto') { openTuto(); return; }
-if (d.go === 'home') { view = 'home'; render(); window.scrollTo(0, 0); return; }
-if (d.go === 'example') { makeExample(); save(); view = 'plan'; sub = 'week'; weekIdx = monthIdx = null; render(); window.scrollTo(0, 0); return; }
-if (d.open) { sheet = null; cur = d.open; save(); view = 'plan'; sub = 'week'; weekIdx = monthIdx = null; render(); window.scrollTo(0, 0); return; }
-if (d.del) { if (t.dataset.confirm) { delete plans[d.del]; if (cur === d.del) cur = mine()[0] || null; save(); if (!cur) view = 'home'; render(); } else { t.dataset.confirm = '1'; t.textContent = 'Confirmer ?'; } }
+if (d.go === 'home') { goTo('home'); return; }
+if (d.go === 'example') { makeExample(); save(); sub = 'week'; weekIdx = monthIdx = null; goTo('plan'); return; }
+if (d.open) { sheet = null; cur = d.open; save(); sub = 'week'; weekIdx = monthIdx = null; goTo('plan'); return; }
+if (d.del) { if (t.dataset.confirm) { delete plans[d.del]; if (cur === d.del) { cur = mine()[0] || null; view = 'home'; } save(); render(); } else { t.dataset.confirm = '1'; t.textContent = 'Confirmer ?'; t.classList.add('danger'); } }
 });
 app.addEventListener('input', (e) => { if (e.target.closest('#sheet')) sheetUi(); });
 app.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'impL') { e.preventDefault(); app.querySelector('[data-imp="go"]').click(); } });
 app.addEventListener('change', (e) => { if (e.target.closest('#sheet')) sheetUi(); });
-document.getElementById('homeBtn').addEventListener('click', () => { view = 'home'; render(); window.scrollTo(0, 0); });
-document.getElementById('newBtn').addEventListener('click', () => { view = 'new'; render(); window.scrollTo(0, 0); });
+document.getElementById('homeBtn').addEventListener('click', () => { goTo('home'); });
+document.getElementById('newBtn').addEventListener('click', () => { goTo('new'); });
 render();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (/^#p=/.test(location.hash)) { const c = readShared(location.hash); history.replaceState(null, '', location.pathname + location.search); setTimeout(() => importShared(c), 300); }
 })();
 // Tuto montre : carrousel (Précédent / Suivant, glisser) et choix Garmin / Apple Watch.
