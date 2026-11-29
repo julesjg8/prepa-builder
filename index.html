@@ -83,6 +83,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .field input:disabled{opacity:.45}
 .chk{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14px;color:var(--text-2);cursor:pointer}
 .field .chk input{width:20px;height:20px;min-height:0;padding:0;margin:0;border-radius:4px;accent-color:var(--accent);flex:none}
+.choice.dist span{padding:0 2px;font-size:13px}
+.dist-km{display:flex;align-items:center;gap:8px;margin-top:8px}
+.dist-km input{max-width:110px}
+.dist-km span{font-weight:600;color:var(--text-2)}
+.daypick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.daypick label{position:relative;cursor:pointer}
+.daypick input{position:absolute;opacity:0;pointer-events:none}
+.daypick span{display:grid;place-items:center;height:42px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-weight:700;color:var(--muted)}
+.daypick input:checked + span{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.daypick input:focus-visible + span{outline:2px solid var(--accent)}
+.startpick{display:flex;flex-direction:column;gap:6px}
+.startpick label{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:14px;cursor:pointer}
+.startpick label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.startpick input[type=radio]{accent-color:var(--accent);width:18px;height:18px;margin:0;flex:none}
+.startpick input[type=date]{margin-left:auto;width:auto;min-height:32px;padding:2px 6px;font-size:13px}
 .choice{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
 .choice label{flex:1;position:relative;cursor:pointer}
 .choice input{position:absolute;opacity:0;pointer-events:none}
@@ -108,6 +123,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pill.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
 .phase-pill{display:inline-flex;gap:6px;align-items:center;margin-top:14px;font-size:13px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--text)}
 .phase-pill i{width:8px;height:8px;border-radius:50%;background:var(--ph)}
+.shift{border-color:var(--accent);display:flex;flex-direction:column;gap:10px}
+.daypick.ro span{height:34px;font-size:13px}
+.daypick.ro span.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.daypick.ro span.lg{position:relative;background:color-mix(in srgb,var(--t-long) 18%,transparent);border-color:var(--t-long);color:var(--t-long)}
+.daypick.ro span.lg::after{content:"★";position:absolute;top:0;right:3px;font-size:9px}
+.resume{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;width:100%;margin:16px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--text);text-align:left;font:inherit;cursor:pointer}
+.resume > *{grid-column:1}
+.resume b{font-size:16px}
+.resume .go{grid-column:2;grid-row:1 / span 3;font-size:22px;color:var(--accent-ink)}
 .example{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-radius:12px;border:1px dashed var(--accent);background:var(--accent-soft);font-size:13px}
 .example b{color:var(--accent-ink)}
 /* Segmented */
@@ -510,10 +534,23 @@ const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? 
 
 // ---------- the plan engine (adapted from the marathon prep app) ----------
 const DIST = {
+'5k': { km: 5, label: '5 km', peakLong: 10, taper: 1 },
 '10k': { km: 10, label: '10 km', peakLong: 14, taper: 1 },
 semi: { km: 21.0975, label: 'Semi-marathon', peakLong: 20, taper: 2 },
 marathon: { km: 42.195, label: 'Marathon', peakLong: 32, taper: 3 }
 };
+// Distance libre (cfg.dist = 'autre', cfg.km) : sortie longue max et affûtage entre les distances connues les plus proches.
+// lib = bibliothèque de séances de fin de prépa (la distance connue la plus proche).
+const ANCH = [[5, 10], [10, 14], [21.0975, 20], [42.195, 32]];
+const libOf = (km) => (km < 7 ? '5k' : km < 14.5 ? '10k' : km < 29.8 ? 'semi' : 'marathon');
+const kmTxt = (km) => (Math.round(km * 10) / 10).toLocaleString('fr-FR');
+const distOf = (cfg) => { const base = DIST[cfg.dist];
+if (base) return { ...base, lib: cfg.dist };
+const km = Math.min(50, Math.max(3, Number(cfg.km) || 10));
+let peakLong = 32;
+if (km <= 5) peakLong = Math.max(8, Math.round(10 - (5 - km) * 0.8));
+else for (let i = 1; i < ANCH.length; i++) if (km <= ANCH[i][0]) { const [a, pa] = ANCH[i - 1], [b, pb] = ANCH[i]; peakLong = Math.round(pa + ((km - a) / (b - a)) * (pb - pa)); break; }
+return { km, label: kmTxt(km) + ' km', peakLong, taper: km < 15 ? 1 : km <= 30 ? 2 : 3, lib: libOf(km) }; };
 const DOWS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 const TYPE = { easy: 'Footing', quality: 'Qualité', long: 'Sortie longue', test: 'Test', race: 'Course' };
 const PHASE = { base: 'Base', build: 'Développement', peak: 'Spécifique', taper: 'Affûtage' };
@@ -541,8 +578,21 @@ if (s.dur.type === 'distance') { km += s.dur.m / 1000; sec += (s.dur.m / 1000) *
 return { km, sec };
 }
 
+// Jours de course : cfg.days (0 = lundi) et cfg.longDay. Plans d'avant la 1.8 : déduits du nombre de sorties.
+const SLOTS = { 2: [3, []], 3: [2, [4]], 4: [2, [3, 5]], 5: [2, [1, 3, 5]], 6: [2, [1, 3, 4, 5]] };
+const runDays = (cfg) => { if (Array.isArray(cfg.days) && cfg.days.length >= 2) return [...new Set(cfg.days)].sort((a, b) => a - b);
+const [qOff, eOffs] = SLOTS[cfg.runs] || SLOTS[3]; return [cfg.longDay, (cfg.longDay + qOff) % 7, ...eOffs.map((o) => (cfg.longDay + o) % 7)].sort((a, b) => a - b); };
+const longOf = (cfg, days) => (days.includes(cfg.longDay) ? cfg.longDay : days[days.length - 1]);
+// Séance de qualité : le jour le plus proche de 2 à 3 jours après la sortie longue.
+// Jours en vigueur pour une semaine : cfg.sched = [{ from: lundi AAAA-MM-JJ, days, longDay }] (changements de jours pour la suite du plan).
+const schedAt = (cfg, mon) => { let c = { days: runDays(cfg), longDay: cfg.longDay };
+(cfg.sched || []).forEach((x) => { if (parse(x.from) <= mon) c = { days: [...x.days].sort((a, b) => a - b), longDay: x.longDay }; });
+const longDow = longOf(c, c.days), qDow = qualityDay(c.days, longDow);
+return { days: c.days, longDow, qDow, eDows: c.days.filter((d) => d !== longDow && d !== qDow).sort((a, b) => (a - longDow + 7) % 7 - (b - longDow + 7) % 7) }; };
+const qualityDay = (days, longDow) => days.filter((d) => d !== longDow).map((d) => [d, (d - longDow + 7) % 7]).sort((a, b) => Math.abs(a[1] - 2.5) - Math.abs(b[1] - 2.5) || a[1] - b[1])[0][0];
+
 function buildPlan(cfg, fb) {
-const D = DIST[cfg.dist], P = paceSet(cfg.ref10k), rp = cfg.goal / D.km;
+const D = distOf(cfg), P = paceSet(cfg.ref10k), rp = cfg.goal / D.km, short = D.lib === '5k' || D.lib === '10k';
 const raceDate = parse(cfg.raceDate), first = monday(parse(cfg.start));
 const n = Math.round((monday(raceDate) - first) / DAY / 7) + 1;
 const rem = Math.max(0, n - D.taper), nb = Math.round(rem * 0.4), nbu = Math.round(rem * 0.35);
@@ -579,6 +629,7 @@ Q('Fractionné 5 × 1200 m', 'Un cran plus long, même allure.', [rep(5, run('12
 Q('Seuil 3 × 12 min', 'La plus grosse séance au seuil du plan.', [rep(3, thr(T(12)), 150)])
 ],
 peak: {
+'5k': [Q('Allure course 8 × 500 m', 'L\'allure du 5 km, récupération 1 min 30.', [rep(8, raceS(M(500)), 90)]), Q('VMA 12 × 300 m', 'Vif et relâché, un peu plus vite que la course.', [rep(12, run('300 m', M(300), P.vma), 60)]), Q('Allure course 4 × 1000 m', 'Des blocs plus longs à l\'allure course.', [rep(4, raceS(M(1000)), 120)])],
 marathon: [Q('Allure course 3 × 3 km', 'Mémorise l\'allure du jour J.', [rep(3, raceS(M(3000)), 180)]), Q('Seuil 2 × 15 min', 'Rappel de vitesse.', [rep(2, thr(T(15)), 180)]), Q('Allure course 2 × 5 km', 'Deux longs blocs à l\'allure du jour J.', [rep(2, raceS(M(5000)), 180)])],
 semi: [Q('Allure course 4 × 2 km', 'L\'allure du semi, récupération courte.', [rep(4, raceS(M(2000)), 90)]), Q('Seuil 3 × 10 min', 'Un cran plus vite que l\'allure course.', [rep(3, thr(T(10)), 120)]), Q('Allure course 2 × 5 km', 'Le gros morceau : 10 km à l\'allure du jour J.', [rep(2, raceS(M(5000)), 150)])],
 '10k': [Q('Allure course 6 × 1000 m', 'L\'allure du 10 km, récupération 1 min 30.', [rep(6, raceS(M(1000)), 90)]), Q('VMA 12 × 400 m', 'Un peu plus vite que la course.', [rep(12, run('400 m', M(400), P.vma), 60)]), Q('Allure course 3 × 2 km', 'Des blocs plus longs à l\'allure course.', [rep(3, raceS(M(2000)), 120)])]
@@ -597,30 +648,32 @@ const light = () => Q('Fartlek 6 × 2 min', 'Semaine allégée : du rythme, peu 
 const test10k = () => ({ type: 'test', title: 'Test 10 km', steps: [...wu(15), step('Test 10 km', 'active', M(10000), null, P.p10, 'à fond, effort régulier'), cd(10)], desc: 'À fond mais régulier. Entre le chrono dans « Modifier le plan » pour recaler tes allures.' });
 const longRun = (km, phase, odd, recovery, wtr) => {
 const W = (k) => step('Échauffement', 'warmup', M(k * 1000), range(easyR), P.easy), C = step('Retour au calme', 'cooldown', M(1000), range(easyR), P.easy);
-const easyLong = { type: 'long', title: `Sortie longue ${km} km · 100 % facile`, steps: [W(2), run('Endurance', M((km - 3) * 1000), longR), C], desc: 'Tout en endurance, sans bloc rapide. Si ça devient dur, ralentis.' };
+const easyLong = { type: 'long', title: `Sortie longue ${kmTxt(km)} km · 100 % facile`, steps: km < 5 ? [run('Endurance', M(km * 1000), longR)] : [W(2), run('Endurance', M((km - 3) * 1000), longR), C], desc: 'Tout en endurance, sans bloc rapide. Si ça devient dur, ralentis.' };
 if ((phase === 'base' || phase === 'build') && odd && !recovery) return easyLong;
 let reps = 1, bk = 3, kind = 'sout';
-if (phase === 'peak' || phase === 'taper') { kind = cfg.dist === '10k' ? 'sout' : 'race'; reps = cfg.dist === 'marathon' ? (odd ? 3 : 2) : 2; bk = cfg.dist === 'marathon' ? (odd ? 5 : 6) : 3; if (wtr <= 2) { reps = 2; bk = 2; } }
+if (phase === 'peak' || phase === 'taper') { kind = short ? 'sout' : 'race'; reps = D.lib === 'marathon' ? (odd ? 3 : 2) : 2; bk = D.lib === 'marathon' ? (odd ? 5 : 6) : 3; if (wtr <= 2) { reps = 2; bk = 2; } }
 else if (!recovery && km >= 14) { reps = phase === 'build' ? 3 : 1; bk = phase === 'build' ? 3 : 4; }
 while (reps > 1 && 4 + reps * (bk + 1) + 1 > km) reps--;
 if (4 + bk + 1 > km) return easyLong;
 const block = kind === 'race' ? raceS(M(bk * 1000)) : run('Allure soutenue', M(bk * 1000), soutR);
 const steady = reps > 1 ? km - 3 - reps * (bk + 1) : km - 3 - bk;
 const label = kind === 'race' ? 'allure course' : 'soutenus';
-return { type: 'long', title: reps > 1 ? `Sortie longue ${km} km · ${reps} × ${bk} km ${label}` : `Sortie longue ${km} km · ${bk} km ${label} pour finir`,
+return { type: 'long', title: reps > 1 ? `Sortie longue ${kmTxt(km)} km · ${reps} × ${bk} km ${label}` : `Sortie longue ${kmTxt(km)} km · ${bk} km ${label} pour finir`,
 steps: [W(2), run('Endurance', M(steady * 1000), longR), reps > 1 ? { repeat: reps, steps: [block, step('Récup footing', 'rest', M(1000), range(longR), P.long)] } : block, C],
 desc: kind === 'race' ? 'Blocs à l\'allure de course. Teste ton ravitaillement comme le jour J.' : 'Blocs un cran au-dessus de l\'endurance : finis avec de la marge.' };
 };
-// Days after the long run for the quality session and the easy runs, by number of runs per week
-const SLOTS = { 2: [3, []], 3: [2, [4]], 4: [2, [3, 5]], 5: [2, [1, 3, 5]], 6: [2, [1, 3, 4, 5]] };
-const longDow = cfg.longDay, [qOff, eOffs] = SLOTS[cfg.runs] || SLOTS[3], qDow = (longDow + qOff) % 7;
 const wk = cfg.weekKm || 25, EASY_MIN = wk < 15 ? [35, 30, 30, 30] : wk < 25 ? [40, 35, 30, 30] : wk < 40 ? [45, 40, 35, 30] : [55, 50, 45, 40];
-const maxLong = Math.max(10, Math.min(cfg.first ? Math.round(D.peakLong * 0.9) : D.peakLong, Math.floor((3.25 * 3600) / P.long)));
-let lastLong = Math.max(6, cfg.startLong) - 2, prog = 0, tested = false, prevCap = false;
+// Sortie longue : jamais plus de 10 % au-dessus de la plus longue des semaines d'avant (Frandsen et al. 2025, BJSM),
+// et pour une première, plafond à 90 % de la distance : la distance complète, c'est le jour J.
+const cap3h = Math.floor((3.25 * 3600) / P.long);
+const v2 = cfg.v >= 2; // plans d'avant la 1.8 : ancienne progression, pour ne pas changer un plan en cours
+const maxLong = !v2 ? Math.max(10, Math.min(cfg.first ? Math.round(D.peakLong * 0.9) : D.peakLong, cap3h)) : cfg.first ? Math.max(Math.min(cfg.startLong, D.peakLong), Math.min(Math.round(D.peakLong * 0.9), Math.floor(D.km * 1.8) / 2, cap3h)) : Math.max(Math.min(10, D.peakLong), Math.min(D.peakLong, cap3h));
+const baseInc = short ? 1 : 2, step10 = (x) => Math.max(0.5, Math.floor(x * 0.2) / 2);
+let lastLong = v2 ? cfg.startLong : Math.max(6, cfg.startLong) - 2, firstLong = v2, prog = 0, tested = false, prevCap = false;
 const used = { base: 0, build: 0, peak: 0 };
 const weeks = [];
 for (let w = 0; w < n; w++) {
-const mon = addDays(first, w * 7), wtr = n - 1 - w, phase = phaseOf(w);
+const mon = addDays(first, w * 7), wtr = n - 1 - w, phase = phaseOf(w), { longDow, qDow, eDows } = schedAt(cfg, mon);
 // Auto-regulation from last week's feedback
 let lv = 0, forced = false, why = '';
 const prev = weeks[w - 1];
@@ -640,27 +693,30 @@ const lvEff = recovery || wtr < D.taper ? 0 : lv;
 let longKm;
 if (wtr >= D.taper) {
 const cap = Math.min(maxLong, phase === 'base' ? Math.round(D.peakLong * 0.7) : phase === 'build' ? Math.round(D.peakLong * 0.87) : D.peakLong);
-const inc = Math.max(1, (cfg.dist === '10k' ? 1 : 2) - (cfg.first && cfg.dist !== 'marathon' ? 1 : 0)) + lvEff;
-if (recovery) { longKm = Math.max(6, Math.round(lastLong * 0.75)); prevCap = false; }
-else if (lastLong + inc > cap) { longKm = prevCap ? cap - 3 : cap; prevCap = !prevCap; }
-else { longKm = lastLong + inc; lastLong = longKm; prevCap = longKm === cap; }
+const inc = !v2 ? Math.max(1, baseInc - (cfg.first && D.lib !== 'marathon' ? 1 : 0)) + lvEff : firstLong ? 0 : Math.min(step10(lastLong), Math.max(0.5, baseInc - (cfg.first && D.lib !== 'marathon' ? 1 : 0) + lvEff));
+if (recovery) { longKm = v2 ? Math.round(lastLong * 0.75 * 2) / 2 : Math.max(6, Math.round(lastLong * 0.75)); prevCap = false; }
+else if (lastLong + inc > cap) { longKm = prevCap ? cap - (v2 ? Math.min(3, Math.max(0.5, Math.round(cap * 0.3) / 2)) : 3) : cap; prevCap = !prevCap; firstLong = false; }
+else { longKm = lastLong + inc; lastLong = longKm; prevCap = longKm === cap; firstLong = false; }
 if (forced) prog += 3 - (prog % 4);
 prog++;
-} else longKm = Math.max(6, Math.round(maxLong * (wtr === 0 ? 0 : wtr === 1 ? 0.6 : 0.75)));
+} else { const f = wtr === 0 ? 0 : wtr === 1 ? 0.6 : 0.75; longKm = v2 ? Math.max(Math.min(6, maxLong), Math.round(maxLong * f * 2) / 2) : Math.max(6, Math.round(maxLong * f)); }
+// 1re semaine commencée en cours de route (plans 1.8+) : pas de qualité, sortie longue facile et plus courte, 1 jour de repos entre deux sorties.
+const partial = w === 0 && cfg.v >= 2 && cfg.startDay && parse(cfg.startDay) > mon && wtr > 0;
 let q, test = false;
-if (wtr === 0) q = { title: 'Activation pré-course', desc: 'Juste pour réveiller les jambes.', steps: [step('Échauffement', 'warmup', T(20), range(easyR), P.easy), rep(4, raceS(T(1)), 60), cd(5)] };
-else if (wtr < D.taper) q = Q('Rappel allure course', 'Volume réduit, on garde les sensations.', [rep(2, raceS(M(cfg.dist === '10k' ? 1000 : 2000)), 120)]);
-else if (recovery && !tested && phase === 'build' && cfg.dist !== '10k') { q = test10k(); test = tested = true; }
+if (partial) q = easy(30);
+else if (wtr === 0) q = { title: 'Activation pré-course', desc: 'Juste pour réveiller les jambes.', steps: [step('Échauffement', 'warmup', T(20), range(easyR), P.easy), rep(4, raceS(T(1)), 60), cd(5)] };
+else if (wtr < D.taper) q = Q('Rappel allure course', 'Volume réduit, on garde les sensations.', [rep(2, raceS(M(short ? 1000 : 2000)), 120)]);
+else if (recovery && !tested && phase === 'build' && !short) { q = test10k(); test = tested = true; }
 else if (recovery) q = light();
-else { const list = phase === 'peak' ? lib.peak[cfg.dist] : lib[phase], soft = cfg.first && phase === 'base' && lvEff >= 0;
+else { const list = phase === 'peak' ? lib.peak[D.lib] : lib[phase], soft = cfg.first && phase === 'base' && lvEff >= 0;
 q = tune(list[used[phase]++ % list.length], lvEff - (soft ? 1 : 0));
 if (soft && lvEff === 0) q = { ...q, desc: q.desc.replace(' Séance allégée d\'un cran.', ' Version allégée : c\'est ta première sur cette distance.') }; }
 const sessions = [];
 const push = (dow, s) => sessions.push({ ...s, date: addDays(mon, dow) });
 push(qDow, { type: q.type || 'quality', ...q });
 if (wtr > 0) {
-eOffs.forEach((off, i) => push((longDow + off) % 7, easy(EASY_MIN[i] - (recovery ? 10 : 0))));
-push(longDow, longRun(longKm, phase, prog % 2 === 1, recovery, wtr));
+eDows.forEach((d, i) => push(d, easy(EASY_MIN[i] - (recovery ? 10 : 0))));
+push(longDow, partial ? longRun(Math.max(Math.min(4, longKm), Math.round(Math.min(longKm, cfg.startLong) * 0.8 * 2) / 2), 'base', true, false, wtr) : longRun(longKm, phase, prog % 2 === 1, recovery, wtr));
 } else {
 sessions.push({ ...easy(30), date: addDays(raceDate, -2) });
 sessions.push({ type: 'race', title: `JOUR J · ${D.label}`, date: raceDate, fixedKm: D.km, fixedSec: cfg.goal, desc: `${cfg.noGoal ? `Objectif : terminer en forme. Repère : environ ${fmtDur(cfg.goal)}, soit ${fmtPace(rp)}/km.` : `Objectif ${fmtDur(cfg.goal)}, soit ${fmtPace(rp)}/km.`} ${cfg.first ? 'C\'est ta première : pars 10 s/km plus lent les 3 premiers km, bois à chaque ravitaillement et garde des forces pour la fin.' : 'Pars 5 s/km plus lent les 2 premiers km.'}`,
@@ -669,7 +725,10 @@ sessions.forEach((s) => { if (s.type === 'quality' && s.date >= raceDate) s.date
 }
 sessions.forEach((s) => { const e = estimate(s.steps); s.km = s.fixedKm || Math.round(e.km * 10) / 10; s.sec = s.fixedSec || e.sec; s.id = key(s.date) + '-' + s.type; });
 sessions.sort((a, b) => a.date - b.date);
-if (w === 0 && cfg.startDay) { const from = parse(cfg.startDay); for (let i = sessions.length - 1; i >= 0; i--) if (sessions[i].date < from && sessions[i].type !== 'race') sessions.splice(i, 1); }
+if (w === 0 && cfg.startDay) { const from = parse(cfg.startDay); for (let i = sessions.length - 1; i >= 0; i--) if (sessions[i].date < from && sessions[i].type !== 'race') sessions.splice(i, 1);
+if (partial) { const kept = sessions.filter((s) => s.type === 'long'), gapOk = (s) => kept.every((k) => Math.abs(k.date - s.date) >= 2 * DAY);
+sessions.filter((s) => s.type !== 'long').forEach((s) => { if (gapOk(s)) kept.push(s); });
+sessions.splice(0, sessions.length, ...kept.sort((a, b) => a.date - b.date)); } }
 weeks.push({ index: w, monday: mon, wtr, phase, recovery, forced, level: lvEff, why: lvEff || forced ? why : '', test, longKm, km: Math.round(sessions.reduce((a, s) => a + s.km, 0)), sessions });
 }
 return { weeks, P, rp, D, raceDate, maxLong, phases: ['base', 'build', 'peak', 'taper'].map((k) => ({ k, n: weeks.filter((w) => w.phase === k).length })).filter((p) => p.n) };
@@ -682,7 +741,7 @@ let cur = store.get('pb.cur', null);
 const sundayIn = (weeks) => addDays(monday(today), weeks * 7 + 6);
 if (!plans) plans = {};
 const makeExample = () => {
-const cfg = { name: 'Semi de printemps', dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, start: key(addDays(monday(today), -14)) };
+const cfg = { name: 'Semi de printemps', dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, v: 2, start: key(addDays(monday(today), -14)) };
 const fb = {};
 const p0 = buildPlan(cfg, {});
 const pattern = ['bien', 'facile', 'facile', 'bien', 'dur', 'bien'];
@@ -691,9 +750,14 @@ p0.weeks.forEach((w) => w.sessions.forEach((s) => { if (s.date < today && i < 12
 plans.exemple = { cfg, fb, example: true };
 cur = 'exemple';
 };
-if (!plans[cur]) cur = Object.keys(plans)[0] || null;
-const save = () => { store.set('pb.plans', plans); store.set('pb.cur', cur); };
-let view = cur ? 'plan' : 'home', sub = 'week', weekIdx = null, monthIdx = null, openSteps = new Set();
+// L'exemple reste en mémoire le temps de la visite : il n'est jamais enregistré comme un plan à soi.
+Object.keys(plans).forEach((k) => { if (plans[k].example) delete plans[k]; });
+const mine = () => Object.keys(plans).filter((k) => !plans[k].example);
+if (!plans[cur]) cur = mine()[0] || null;
+let lastMine = cur;
+const save = () => { const keep = {}; mine().forEach((k) => { keep[k] = plans[k]; }); if (cur && plans[cur] && !plans[cur].example) lastMine = cur;
+store.set('pb.plans', keep); store.set('pb.cur', lastMine && keep[lastMine] ? lastMine : mine()[0] || null); };
+let view = 'home', sub = 'week', weekIdx = null, monthIdx = null, openSteps = new Set();
 const app = document.getElementById('app');
 
 // ---------- rendering ----------
@@ -770,56 +834,80 @@ ${s.type === 'race' ? '' : `<div class="fb"><span class="q">${v ? 'Ton ressenti'
 
 function renderSetup(edit) {
 const P = edit ? plans[cur] : null, c = P ? P.cfg : { name: '', dist: 'semi', raceDate: key(sundayIn(14)), goal: NaN, ref10k: NaN, refDist: '10k', refTime: NaN, weekKm: 25, runs: 3, longDay: 6, startLong: 10 };
-const saved = Object.entries(plans);
+const now0 = edit ? schedAt(c, addDays(monday(today), 7)) : null, saved = Object.entries(plans), cDays = edit ? now0.days : runDays(c), startDef = today.getDay() >= 1 && today.getDay() <= 4 ? 'now' : 'next';
 app.innerHTML = `
 <section class="card">
 <div class="eyebrow">${edit ? 'Modifier le plan' : 'Nouveau plan'}</div>
 <h1 style="font-size:26px;margin-top:6px">${edit ? esc(c.name || 'Mon plan') : 'Ta course, ton niveau, ton plan'}</h1>
 <p class="sub" style="margin-top:6px">Quelques questions. Le plan se calcule tout seul, puis s'ajuste chaque semaine à tes ressentis.</p>
 <form id="setup" class="form" novalidate>
-<div class="field full"><span class="lbl">Distance</span><div class="choice">${Object.entries(DIST).map(([k, d]) => `<label><input type="radio" name="dist" value="${k}" ${c.dist === k ? 'checked' : ''}><span>${d.label}</span></label>`).join('')}</div></div>
-<div class="field full"><span class="lbl">As-tu déjà couru cette distance ?</span><div class="choice"><label><input type="radio" name="first" value="0" ${c.first ? '' : 'checked'}><span>Oui</span></label><label><input type="radio" name="first" value="1" ${c.first ? 'checked' : ''}><span>Non, ce sera la première</span></label></div><small>Pour une première, la sortie longue monte plus doucement</small></div>
+<div class="field full"><span class="lbl">Distance</span><div class="choice dist">${Object.entries(DIST).map(([k, d]) => `<label><input type="radio" name="dist" value="${k}" ${c.dist === k ? 'checked' : ''}><span>${k === 'semi' ? 'Semi' : d.label}</span></label>`).join('')}<label><input type="radio" name="dist" value="autre" ${c.dist === 'autre' ? 'checked' : ''}><span>Autre</span></label></div>
+<div class="dist-km" ${c.dist === 'autre' ? '' : 'hidden'}><input id="f-km-d" name="distKm" type="text" inputmode="decimal" autocomplete="off" placeholder="18" aria-label="Distance en km" value="${c.dist === 'autre' ? kmTxt(c.km) : ''}"><span>km</span></div><small>Autre : de 3 à 50 km, par exemple 7 ou 18.</small></div>
+<div class="field full"><span class="lbl">As-tu déjà couru cette distance ?</span><div class="choice"><label><input type="radio" name="first" value="0" ${c.first ? '' : 'checked'}><span>Oui</span></label><label><input type="radio" name="first" value="1" ${c.first ? 'checked' : ''}><span>Non, ce sera la première</span></label></div><small>Pour une première, la sortie longue monte plus doucement et reste sous la distance de la course</small></div>
 <div class="field"><label for="f-date">Date de la course</label><span class="date-box"><input id="f-date" name="raceDate" type="date" value="${c.raceDate}" required><span class="date-ic" aria-hidden="true">📅</span></span><small>Entre 6 et 30 semaines</small></div>
 <div class="field"><label for="f-goal">Temps visé</label><input id="f-goal" name="goal" type="text" autocomplete="off" placeholder="1:55:00" value="${isFinite(c.goal) && !c.noGoal ? fmtDur(c.goal) : ''}" ${c.noGoal ? 'disabled' : ''}><label class="chk"><input type="checkbox" name="noGoal" ${c.noGoal ? 'checked' : ''}><span>Je ne vise pas de chrono</span></label></div>
 <div class="field full"><span class="lbl">Ton meilleur chrono récent</span><div class="choice">${Object.entries(REF).map(([k, r]) => `<label><input type="radio" name="refDist" value="${k}" ${(c.refDist || '10k') === k ? 'checked' : ''}><span>${r[1]}</span></label>`).join('')}</div>
 <input id="f-ref" name="refTime" type="text" autocomplete="off" aria-label="Temps réalisé" placeholder="52:30" value="${isFinite(c.refTime ?? c.ref10k) ? fmtDur(c.refTime ?? c.ref10k) : ''}"><small>Une course ou un test couru à fond dans les 2 derniers mois, sur la distance de ton choix. Pas de chrono ? Mets ton estimation honnête. Il sert à calculer toutes tes allures.</small></div>
 <div class="field"><label for="f-km">Tes km par semaine en ce moment</label><input id="f-km" name="weekKm" type="number" inputmode="numeric" min="5" max="150" value="${c.weekKm || 25}"><small>Moyenne des 4 dernières semaines</small></div>
-<div class="field"><label for="f-long">Ta plus longue sortie récente (km)</label><input id="f-long" name="startLong" type="number" inputmode="numeric" min="5" max="30" value="${c.startLong}"></div>
-<div class="field"><span class="lbl">Sorties par semaine</span><div class="choice">${[2, 3, 4, 5, 6].map((r) => `<label><input type="radio" name="runs" value="${r}" ${c.runs === r ? 'checked' : ''}><span>${r}</span></label>`).join('')}</div><small>1 séance de qualité et 1 sortie longue, le reste en footing</small></div>
-<div class="field"><label for="f-day">Jour de la sortie longue</label><select id="f-day" name="longDay">${DOWS.map((d, i) => `<option value="${i}" ${c.longDay === i ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
-${!edit && [0, 5, 6].includes(today.getDay()) ? `<div class="field full"><label class="chk"><input type="checkbox" name="startNow"><span>Commencer dès cette semaine</span></label><small>Sinon le plan démarre lundi. Cette semaine, seules les séances des jours restants sont gardées.</small></div>` : ''}
+<div class="field"><label for="f-long">Ta plus longue sortie récente (km)</label><input id="f-long" name="startLong" type="number" inputmode="numeric" min="3" max="35" step="0.5" value="${c.startLong}"></div>
+<div class="field full"><span class="lbl">Mes jours de course</span><div class="daypick" id="f-days">${DOWS.map((d, i) => `<label><input type="checkbox" name="day" value="${i}" ${cDays.includes(i) ? 'checked' : ''}><span aria-label="${d}">${d[0]}</span></label>`).join('')}</div><small>De 2 à 6 jours. Touche un jour pour l'ajouter ou l'enlever.</small></div>
+<div class="field full"><span class="lbl">Jour de la sortie longue</span><div class="choice" id="f-long-day"></div><small id="f-days-sum"></small></div>
+${edit ? '' : `<div class="field full"><span class="lbl">Quand veux-tu commencer ?</span><div class="startpick"><label><input type="radio" name="startMode" value="now" ${startDef === 'now' ? 'checked' : ''}><span>Cette semaine, dès aujourd'hui</span></label><label><input type="radio" name="startMode" value="next" ${startDef === 'next' ? 'checked' : ''}><span>Lundi prochain (${addDays(monday(today), 7).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })})</span></label><label><input type="radio" name="startMode" value="date"><span>À partir du</span><input type="date" name="startDate" aria-label="Date de départ" min="${key(today)}" value="${key(addDays(monday(today), 7))}"></label></div><small>En milieu de semaine, la 1re semaine reste légère : pas de séance de qualité et un jour de repos entre deux sorties. Le vrai plan démarre le lundi suivant.</small></div>`}
 <div class="field full"><label for="f-name">Nom du plan</label><input id="f-name" name="pname" type="text" placeholder="Semi de Paris" value="${esc(c.name || '')}"></div>
 </form>
-<div class="form-foot"><button type="submit" form="setup" class="btn primary">${edit ? 'Recalculer le plan' : 'Générer mon plan'}</button>${saved.length ? '<button type="button" class="btn" data-go="plan">Annuler</button>' : '<button type="button" class="btn" data-go="home">Retour</button>'}<span class="err" id="err" role="alert"></span></div>
+<div class="form-foot"><button type="submit" form="setup" class="btn primary">${edit ? 'Recalculer le plan' : 'Générer mon plan'}</button>${edit ? '<button type="button" class="btn" data-go="plan">Annuler</button>' : '<button type="button" class="btn" data-go="home">Retour</button>'}<span class="err" id="err" role="alert"></span></div>
 ${edit ? '<p class="note" style="margin-top:10px">Tes ressentis déjà notés sont conservés.</p>' : ''}
 <details class="how"><summary>Comment le plan est construit</summary>
 <ul>
 <li><b>Ton niveau</b> vient de ton chrono récent. Il est converti en temps équivalents sur les autres distances (formule de Riegel), puis en allures : footing, endurance, seuil, fractionné, VMA.</li>
 <li><b>L'allure course</b> vient de ton objectif. Elle n'apparaît qu'en fin de prépa, dans les séances spécifiques.</li>
-<li><b>Chaque semaine</b> : 1 séance de qualité, 1 sortie longue, le reste en footing. La sortie longue part de ta plus longue sortie récente et monte de 2 km par semaine (1 km pour un 10 km).</li>
+<li><b>Chaque semaine</b> : 1 séance de qualité, 1 sortie longue, le reste en footing. La sortie longue part de ta plus longue sortie récente et monte de 2 km par semaine au plus (1 km jusqu'au 10 km), sans jamais dépasser 10 % de plus que la plus longue déjà faite : au-delà, le risque de blessure augmente (Frandsen et al., 2025). Pour une première, elle reste sous 90 % de la distance : la distance complète, c'est le jour J.</li>
 <li><b>Une semaine sur quatre est allégée</b> pour assimiler le travail. Les dernières semaines baissent en volume (affûtage).</li>
 <li><b>Après chaque séance</b>, note ton ressenti. Toutes faites et faciles : la semaine suivante est durcie. Deux « dur » : elle est allégée. Deux ratées : semaine de récupération.</li>
 <li>Tes plans restent sur ce téléphone ou cet ordinateur, personne d'autre ne les voit.</li>
 </ul></details>
 </section>
-${saved.length ? `<section class="card"><h2 style="font-size:17px">Mes plans</h2><div class="saved">${saved.map(([id, p]) => `<div class="saved-row"><div><b>${esc(p.cfg.name || DIST[p.cfg.dist].label)}${p.example ? ' · exemple' : ''}</b><span>${DIST[p.cfg.dist].label} · ${parse(p.cfg.raceDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })} · ${p.cfg.noGoal ? 'sans chrono' : `objectif ${fmtDur(p.cfg.goal)}`}</span></div><button type="button" class="btn sm" data-open="${id}">Ouvrir</button><button type="button" class="btn sm" data-del="${id}" aria-label="Supprimer ce plan">Suppr.</button></div>`).join('')}</div></section>` : ''}`;
+${saved.length ? `<section class="card"><h2 style="font-size:17px">Mes plans</h2><div class="saved">${saved.map(([id, p]) => `<div class="saved-row"><div><b>${esc(p.cfg.name || distOf(p.cfg).label)}${p.example ? ' · exemple' : ''}</b><span>${distOf(p.cfg).label} · ${parse(p.cfg.raceDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })} · ${p.cfg.noGoal ? 'sans chrono' : `objectif ${fmtDur(p.cfg.goal)}`}</span></div><button type="button" class="btn sm" data-open="${id}">Ouvrir</button><button type="button" class="btn sm" data-del="${id}" aria-label="Supprimer ce plan">Suppr.</button></div>`).join('')}</div></section>` : ''}`;
 const sf = document.getElementById('setup');
 sf.refTime.placeholder = REF[sf.refDist.value][2];
-sf.addEventListener('change', (e) => { if (e.target.name === 'refDist') sf.refTime.placeholder = REF[e.target.value][2];
+let longSel = edit ? now0.longDow : c.longDay;
+const pickedDays = () => Array.from(sf.querySelectorAll('input[name=day]:checked')).map((x) => Number(x.value));
+const daysUi = () => { const ds = pickedDays(), box = document.getElementById('f-long-day'), sum = document.getElementById('f-days-sum');
+if (ds.length && !ds.includes(longSel)) longSel = ds.includes(6) ? 6 : ds[ds.length - 1];
+box.innerHTML = ds.map((d) => `<label><input type="radio" name="longDay" value="${d}" ${d === longSel ? 'checked' : ''}><span>${DOWS[d].slice(0, 3)}</span></label>`).join('') || '<span class="note" style="padding:8px">Choisis d\'abord tes jours.</span>';
+if (ds.length < 2) { sum.textContent = 'Choisis au moins 2 jours.'; return; }
+if (ds.length > 6) { sum.textContent = 'Garde au moins un jour de repos : 6 jours au plus.'; return; }
+const q = qualityDay(ds, longSel), e = ds.filter((d) => d !== q && d !== longSel), lc = (d) => DOWS[d].toLowerCase();
+const close = ds.length <= 4 && ds.some((d) => ds.includes((d + 1) % 7));
+sum.textContent = `${ds.length} sorties : qualité le ${lc(q)}${e.length ? `, footing le ${e.map(lc).join(', ')}` : ''}, sortie longue le ${lc(longSel)}.${close ? ' Deux jours se suivent : si tu peux, espace-les.' : ''}`; };
+daysUi();
+sf.addEventListener('change', (e) => { if (e.target.name === 'day') daysUi(); if (e.target.name === 'longDay') { longSel = Number(e.target.value); daysUi(); }
+if (e.target.name === 'dist') { const box = sf.querySelector('.dist-km'); box.hidden = e.target.value !== 'autre'; if (!box.hidden) sf.distKm.focus(); }
+if (e.target.name === 'startDate') sf.querySelector('input[name=startMode][value=date]').checked = true;
+if (e.target.name === 'refDist') sf.refTime.placeholder = REF[e.target.value][2];
 if (e.target.name === 'noGoal') { sf.goal.disabled = e.target.checked; if (e.target.checked) sf.goal.value = ''; } });
 document.getElementById('setup').addEventListener('submit', (e) => {
 e.preventDefault();
 const f = e.target, err = document.getElementById('err');
-const cfg = { name: f.pname.value.trim(), dist: f.dist.value, raceDate: f.raceDate.value, goal: parseTime(f.goal.value), noGoal: f.noGoal.checked, first: f.first.value === '1', refDist: f.refDist.value, refTime: parseTime(f.refTime.value), weekKm: Math.round(Number(f.weekKm.value) || 0), runs: Number(f.runs.value), longDay: Number(f.longDay.value), startLong: Math.round(Number(f.startLong.value) || 8), start: P ? P.cfg.start : key([0, 5, 6].includes(today.getDay()) && !(f.startNow && f.startNow.checked) ? addDays(monday(today), 7) : monday(today)), startDay: P ? P.cfg.startDay : key(today) };
+const cfg = { name: f.pname.value.trim(), dist: f.dist.value, raceDate: f.raceDate.value, goal: parseTime(f.goal.value), noGoal: f.noGoal.checked, first: f.first.value === '1', refDist: f.refDist.value, refTime: parseTime(f.refTime.value), weekKm: Math.round(Number(f.weekKm.value) || 0), days: pickedDays(), longDay: longSel, startLong: Math.round((Number(String(f.startLong.value).replace(',', '.')) || 8) * 2) / 2, km: f.dist.value === 'autre' ? Number(String(f.distKm.value).replace(',', '.')) : undefined, v: P ? P.cfg.v : 2 };
+cfg.runs = cfg.days.length;
+if (P) { cfg.start = P.cfg.start; cfg.startDay = P.cfg.startDay; cfg.nutri = P.cfg.nutri;
+// Jours inchangés : on garde l'historique des changements de jours. Sinon, les nouveaux jours valent pour tout le plan.
+if (cfg.days.join() === now0.days.join() && cfg.longDay === now0.longDow) { cfg.days = P.cfg.days; cfg.longDay = P.cfg.longDay; cfg.runs = P.cfg.runs; if (P.cfg.sched) cfg.sched = P.cfg.sched; } }
+else { const m = f.startMode.value, sd = m === 'now' ? today : m === 'next' ? addDays(monday(today), 7) : f.startDate.value ? parse(f.startDate.value) : null;
+if (!sd || sd < today) return void (err.textContent = 'Choisis une date de départ, aujourd\'hui ou plus tard.');
+cfg.start = key(monday(sd)); cfg.startDay = key(sd); }
+if (cfg.days.length < 2 || cfg.days.length > 6) return void (err.textContent = 'Choisis entre 2 et 6 jours de course.');
 cfg.ref10k = to10k(cfg.refTime, cfg.refDist);
-if (cfg.noGoal && isFinite(cfg.ref10k)) cfg.goal = Math.round(predict(cfg.ref10k, DIST[cfg.dist].km) * 1.04);
+if (cfg.noGoal && isFinite(cfg.ref10k)) cfg.goal = Math.round(predict(cfg.ref10k, distOf(cfg).km) * 1.04);
 const weeks = cfg.raceDate ? Math.round((monday(parse(cfg.raceDate)) - monday(parse(cfg.start))) / DAY / 7) + 1 : 0;
-const D = DIST[cfg.dist];
+const D = distOf(cfg);
+if (cfg.dist === 'autre' && !(cfg.km >= 3 && cfg.km <= 50)) return void (err.textContent = 'Distance libre : entre 3 et 50 km.');
 if (!cfg.raceDate || weeks < 6 || weeks > 30) return void (err.textContent = `La course doit tomber entre 6 et 30 semaines après le début du plan (là : ${weeks || 0}).`);
 if (!isFinite(cfg.refTime) || cfg.ref10k < 1800 || cfg.ref10k > 5400) return void (err.textContent = `Chrono illisible ou hors limites pour un ${REF[cfg.refDist][1]}. Exemple : ${REF[cfg.refDist][2]}.`);
 if (cfg.weekKm < 5 || cfg.weekKm > 150) return void (err.textContent = 'Indique ton volume actuel, entre 5 et 150 km par semaine.');
-if (!isFinite(cfg.goal) || cfg.goal / D.km < 150 || cfg.goal / D.km > 600) return void (err.textContent = `Temps visé illisible ou irréaliste pour un ${D.label.toLowerCase()}. Exemple : ${cfg.dist === '10k' ? '50:00' : cfg.dist === 'semi' ? '1:55:00' : '4:00:00'}.`);
-if (cfg.startLong < 5 || cfg.startLong > 30) return void (err.textContent = 'Plus longue sortie : entre 5 et 30 km.');
+if (!isFinite(cfg.goal) || cfg.goal / D.km < 150 || cfg.goal / D.km > 600) return void (err.textContent = `Temps visé illisible ou irréaliste pour un ${D.label.toLowerCase()}. Exemple : ${fmtDur(Math.round(predict(3150, D.km) / 60) * 60)}.`);
+if (cfg.startLong < 3 || cfg.startLong > 35) return void (err.textContent = 'Plus longue sortie : entre 3 et 35 km.');
 if (P) { P.cfg = cfg; } else { cur = 'p' + Date.now().toString(36); plans[cur] = { cfg, fb: {} }; }
 save(); view = 'plan'; sub = 'week'; weekIdx = monthIdx = null; render(); window.scrollTo(0, 0);
 });
@@ -843,9 +931,9 @@ const b64d = (t) => JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, '+
 const shareUrl = (cfg) => location.origin + location.pathname + '#p=' + b64e(cfg);
 // Un lien partagé ne contient que les réglages du plan (pas les ressentis). Vérifié avant import.
 const readShared = (txt) => { const m = String(txt).match(/#p=([A-Za-z0-9_-]+)/); if (!m) return null;
-try { const c = b64d(m[1]); return c && DIST[c.dist] && /^\d{4}-\d{2}-\d{2}$/.test(c.raceDate) && /^\d{4}-\d{2}-\d{2}$/.test(c.start) && isFinite(c.goal) && isFinite(c.ref10k) ? c : null; } catch (e) { return null; } };
+try { const c = b64d(m[1]); return c && (DIST[c.dist] || c.dist === 'autre' && c.km >= 3 && c.km <= 50) && /^\d{4}-\d{2}-\d{2}$/.test(c.raceDate) && /^\d{4}-\d{2}-\d{2}$/.test(c.start) && isFinite(c.goal) && isFinite(c.ref10k) ? c : null; } catch (e) { return null; } };
 const importShared = (c) => { if (!c) { alert('Lien de plan illisible.'); return; }
-if (!confirm(`Ajouter le plan « ${c.name || 'partagé'} » (${DIST[c.dist].label}, le ${parse(c.raceDate).toLocaleDateString('fr-FR')}) sur cet appareil ?`)) return;
+if (!confirm(`Ajouter le plan « ${c.name || 'partagé'} » (${distOf(c).label}, le ${parse(c.raceDate).toLocaleDateString('fr-FR')}) sur cet appareil ?`)) return;
 cur = 'p' + Date.now().toString(36); plans[cur] = { cfg: { ...c, name: String(c.name || '').slice(0, 60) }, fb: {} }; save(); view = 'plan'; sub = 'week'; weekIdx = monthIdx = null; render(); window.scrollTo(0, 0); };
 const REC = [['5k', '5 km', 5], ['10k', '10 km', 10], ['semi', 'Semi', 21.0975], ['marathon', 'Marathon', 42.195]];
 const NUTRI = (D) => [
@@ -874,9 +962,26 @@ ${c.nutri ? `<div class="nutri">${NUTRI(D).map(([h, t]) => `<div><b>${h}</b><p>$
 <div class="rec-add"><select id="recK" aria-label="Distance">${REC.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><input id="recT" type="text" placeholder="45:30" inputmode="numeric" autocomplete="off" aria-label="Temps"><input id="recD" type="date" value="${key(today)}" aria-label="Date"><button type="button" class="btn sm" data-recadd="1">Noter</button></div>
 <p class="note rec-msg" role="status">Ton chrono de référence compte automatiquement. Un meilleur temps ailleurs ? Note-le.</p></details>`; };
 
+// Même séance déplacée 2 fois du même jour vers le même jour : proposer de changer les jours pour la suite du plan.
+const TYPE_DE = { easy: 'ton footing', quality: 'ta séance de qualité', long: 'ta sortie longue' };
+const dowOf = (d) => (d.getDay() + 6) % 7;
+const daysTxt = (days, longDow) => { const q = qualityDay(days, longDow), e = days.filter((d) => d !== q && d !== longDow), lc = (d) => DOWS[d].toLowerCase();
+return `qualité le ${lc(q)}${e.length ? `, footing le ${e.map(lc).join(', ')}` : ''}, sortie longue le ${lc(longDow)}`; };
+const shiftOffer = (P, plan) => { const nextMon = addDays(monday(today), 7); if (nextMon >= monday(plan.raceDate)) return null;
+const sc = schedAt(P.cfg, nextMon), cnt = {}, no = P.shiftNo || [];
+let hit = null;
+plan.weeks.forEach((w) => w.sessions.forEach((s) => { if (hit || !s.moved || !TYPE_DE[s.type] || +monday(s.date) !== +monday(s.origDate)) return;
+if (schedAt(P.cfg, monday(s.origDate)).days.join() !== sc.days.join()) return;
+const from = dowOf(s.origDate), to = dowOf(s.date), k = `${s.type}|${from}|${to}`;
+if (!sc.days.includes(from) || sc.days.includes(to) || no.includes(k)) return;
+if ((cnt[k] = (cnt[k] || 0) + 1) >= 2) { const days = sc.days.map((d) => (d === from ? to : d)).sort((a, b) => a - b), longDay = sc.longDow === from ? to : sc.longDow;
+hit = { k, type: s.type, from, to, days, longDay, n: cnt[k], nextMon }; } }));
+return hit; };
+
 function renderPlan() {
 const P = plans[cur], c = P.cfg, plan = buildPlan(c, P.fb), D = plan.D;
 applyMoves(plan, P.moves || {}); PL = plan;
+const offer = P.example ? null : shiftOffer(P, plan);
 const ci = Math.min(plan.weeks.length - 1, Math.max(0, Math.floor((monday(today) - plan.weeks[0].monday) / DAY / 7)));
 if (weekIdx == null) weekIdx = ci;
 const W = plan.weeks[weekIdx], curW = plan.weeks[ci];
@@ -960,6 +1065,10 @@ ${P.example ? `<div class="example"><span><b>Plan d'exemple.</b> Un semi fictif,
 ${next ? `<span class="note" style="margin-top:6px">Prochaine séance</span><button type="button" class="cal-row" style="--c:${typeVar(next.type)}" data-goto="${next.id}"><span class="d">${next.date.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' })}</span><span class="r"><b>${esc(next.title)}</b><small>≈ ${fmt1(next.km)} km · ${fmtHM(next.sec)}</small></span></button>` : ''}
 <button type="button" class="btn sm" data-go="edit" style="align-self:flex-start;margin-top:4px">Modifier le plan</button></div>
 </section>
+${offer ? `<section class="card shift"><b>Tu as décalé ${TYPE_DE[offer.type]} du ${DOWS[offer.from].toLowerCase()} au ${DOWS[offer.to].toLowerCase()} ${offer.n} fois.</b>
+<div class="daypick ro">${DOWS.map((d, i) => `<span class="${offer.days.includes(i) ? 'on' : ''}${i === offer.longDay ? ' lg' : ''}">${d[0]}</span>`).join('')}</div>
+<p class="note">Passer à ces jours pour la suite du plan, à partir du lundi ${offer.nextMon.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} : ${daysTxt(offer.days, offer.longDay)}. Les semaines passées et celle-ci ne bougent pas.</p>
+<div class="mv-acts"><button type="button" class="btn sm primary" data-shift="yes">Oui, pour la suite</button><button type="button" class="btn sm" data-shift="no">Non, juste cette fois</button></div></section>` : ''}
 <nav class="seg" role="tablist" aria-label="Vues du plan">${[['week', 'Semaine'], ['cal', 'Calendrier'], ['prog', 'Programme'], ['paces', 'Allures'], ['plus', 'Plus']].map(([k, l]) => `<button type="button" role="tab" data-sub="${k}" class="${sub === k ? 'on' : ''}" aria-selected="${sub === k}">${l}</button>`).join('')}</nav>
 ${body}`;
 app._plan = plan;
@@ -1013,20 +1122,27 @@ document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape' &&
 const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 function renderHome() {
-const saved = Object.entries(plans);
+const saved = mine(), id = saved.includes(lastMine) ? lastMine : saved[0];
+let resume = '';
+if (id) { const P = plans[id], c = P.cfg, plan = buildPlan(c, P.fb); applyMoves(plan, P.moves || {});
+const ci = Math.min(plan.weeks.length - 1, Math.max(0, Math.floor((monday(today) - plan.weeks[0].monday) / DAY / 7)));
+const nx = plan.weeks.flatMap((w) => w.sessions).find((s) => s.date >= today && !P.fb[s.id]);
+const d0 = c.startDay ? parse(c.startDay) : plan.weeks[0].monday, started = today >= d0;
+resume = `<button type="button" class="resume" data-open="${id}"><span class="note">Reprendre</span><b>${esc(c.name || distOf(c).label)} · ${started ? `semaine ${ci + 1} sur ${plan.weeks.length}` : `démarre le ${d0.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`}</b>${nx ? `<span class="note">Prochaine séance : ${nx.date.toLocaleDateString('fr-FR', { weekday: 'long' })}${key(nx.date) === key(today) ? ' (aujourd\'hui)' : ''}, ${esc(nx.title)}</span>` : ''}<span class="go">›</span></button>`; }
 app.innerHTML = `
 <section class="card home">
-<div class="eyebrow">Course à pied · 10 km, semi, marathon</div>
+<div class="eyebrow">Course à pied · du 5 km au marathon</div>
 <h1>Ton plan d'entraînement sur mesure, en 2 minutes</h1>
 <p class="home-sub">Réponds à quelques questions sur ta course et ton niveau : le plan se construit semaine par semaine, avec des allures calculées pour toi, et s'ajuste ensuite à tes ressentis.</p>
-<div class="home-cta"><button type="button" class="btn primary lg" data-go="new">Créer mon plan d'entraînement</button>
-${saved.length ? `<button type="button" class="btn" data-open="${cur}">Reprendre mon plan</button>` : '<button type="button" class="btn" data-go="example">Voir un exemple</button>'}</div>
+${resume}
+<div class="home-cta"><button type="button" class="btn ${saved.length ? '' : 'primary '}lg" data-go="new">${saved.length ? 'Créer un nouveau plan' : 'Créer mon plan d\'entraînement'}</button>
+${saved.length ? (saved.length > 1 ? `<button type="button" class="btn" data-go="list">Mes plans (${saved.length})</button>` : '') : '<button type="button" class="btn" data-go="example">Voir un exemple</button>'}</div>
 <p class="note">Gratuit, sans compte. Ton plan reste enregistré sur cet appareil. On t'a envoyé un plan ? <button type="button" class="linkbtn" data-go="import">Importer un lien</button></p>
 </section>
 ${standalone ? '' : `<button type="button" class="install" data-go="tuto"><span class="ii">${PLUS}</span><span><b>${isIOS ? 'Installe-la sur ton iPhone' : 'Installer sur l\'écran d\'accueil'}</b><span>Tuto en 5 étapes : l'app s'ouvre comme une vraie, et ton plan reste enregistré.</span></span><span class="go">›</span></button>`}
 <section class="home-feats">
 <div class="feat"><span class="ic" style="--c:var(--t-quality)">1</span><b>Tes allures</b><span>Calculées à partir d'un chrono récent : footing, seuil, fractionné, allure course.</span></div>
-<div class="feat"><span class="ic" style="--c:var(--t-long)">2</span><b>Ton calendrier</b><span>De 2 à 6 sorties par semaine, la sortie longue le jour de ton choix, jusqu'au jour J.</span></div>
+<div class="feat"><span class="ic" style="--c:var(--t-long)">2</span><b>Ton calendrier</b><span>De 2 à 6 sorties par semaine, les jours de ton choix, jusqu'au jour J.</span></div>
 <div class="feat"><span class="ic" style="--c:var(--t-easy)">3</span><b>Un plan qui s'adapte</b><span>Note chaque séance (facile, dur, ratée…) : la semaine suivante s'allège ou se durcit.</span></div>
 </section>`;
 }
@@ -1080,9 +1196,14 @@ if (d.mvreset) { delete P.moves[s.id]; save(); render(); return; }
 if (d.mvdel) { if (!confirm(`Supprimer « ${s.title} » de ton plan ? Tu pourras la rétablir.`)) return; P.moves[s.id] = 'x'; save(); render(); return; }
 if (d.mvnext) { if (!pushNext(P, s)) { alert('Pas de place la semaine prochaine.'); return; } save(); render(); return; }
 proposeMove(P, s, Number(d.to), t.closest('.move').querySelector('.mv-out')); return; }
+if (d.shift) { const P = plans[cur], o = shiftOffer(P, PL); if (!o) return;
+if (d.shift === 'no') P.shiftNo = [...(P.shiftNo || []), o.k];
+else { const from = key(o.nextMon); P.cfg.sched = [...(P.cfg.sched || []).filter((x) => x.from < from), { from, days: o.days, longDay: o.longDay }];
+Object.keys(P.moves || {}).forEach((id) => { if (id.slice(0, 10) >= from) delete P.moves[id]; }); }
+save(); render(); return; }
 if (d.ics) { downloadIcs(); return; }
 if (d.nutri) { const P = plans[cur]; P.cfg.nutri = !P.cfg.nutri; save(); render(); return; }
-if (d.share) { const c = { ...plans[cur].cfg }, url = shareUrl(c), title = `Plan ${DIST[c.dist].label}${c.name ? ' · ' + c.name : ''}`;
+if (d.share) { const c = { ...plans[cur].cfg }, url = shareUrl(c), title = `Plan ${distOf(c).label}${c.name ? ' · ' + c.name : ''}`;
 if (navigator.share) navigator.share({ title, text: 'Mon plan d\'entraînement Prépa Builder', url }).catch(() => {});
 else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { t.textContent = 'Lien copié ✓'; }, () => prompt('Copie ce lien :', url));
 else prompt('Copie ce lien :', url); return; }
@@ -1097,6 +1218,7 @@ if (d.wkgo != null) { weekIdx = Number(d.wkgo); sub = 'week'; render(); window.s
 if (d.steps) { openSteps.has(d.steps) ? openSteps.delete(d.steps) : openSteps.add(d.steps); render(); return; }
 if (d.fb) { const P = plans[cur]; P.fb[d.fb] === d.v ? delete P.fb[d.fb] : (P.fb[d.fb] = d.v); save(); render(); return; }
 if (d.goto) { const plan = app._plan, w = plan.weeks.find((x) => x.sessions.some((s) => s.id === d.goto)); weekIdx = w.index; sub = 'week'; openSteps.add(d.goto); render(); window.scrollTo(0, 0); return; }
+if (d.go === 'list') { view = 'new'; render(); const l = app.querySelector('.saved'); if (l) l.scrollIntoView({ block: 'start' }); return; }
 if (d.go === 'new') { view = 'new'; render(); window.scrollTo(0, 0); return; }
 if (d.go === 'edit') { view = 'edit'; render(); window.scrollTo(0, 0); return; }
 if (d.go === 'plan') { view = 'plan'; render(); return; }
@@ -1104,7 +1226,7 @@ if (d.go === 'tuto') { openTuto(); return; }
 if (d.go === 'home') { view = 'home'; render(); window.scrollTo(0, 0); return; }
 if (d.go === 'example') { makeExample(); save(); view = 'plan'; sub = 'week'; weekIdx = monthIdx = null; render(); window.scrollTo(0, 0); return; }
 if (d.open) { cur = d.open; save(); view = 'plan'; sub = 'week'; weekIdx = monthIdx = null; render(); window.scrollTo(0, 0); return; }
-if (d.del) { if (t.dataset.confirm) { delete plans[d.del]; if (cur === d.del) cur = Object.keys(plans)[0] || null; save(); if (!cur) view = 'home'; render(); } else { t.dataset.confirm = '1'; t.textContent = 'Confirmer ?'; } }
+if (d.del) { if (t.dataset.confirm) { delete plans[d.del]; if (cur === d.del) cur = mine()[0] || null; save(); if (!cur) view = 'home'; render(); } else { t.dataset.confirm = '1'; t.textContent = 'Confirmer ?'; } }
 });
 document.getElementById('homeBtn').addEventListener('click', () => { view = 'home'; render(); window.scrollTo(0, 0); });
 document.getElementById('newBtn').addEventListener('click', () => { view = 'new'; render(); window.scrollTo(0, 0); });
