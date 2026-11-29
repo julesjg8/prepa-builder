@@ -124,6 +124,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .phase-pill{display:inline-flex;gap:6px;align-items:center;margin-top:14px;font-size:13px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--text)}
 .phase-pill i{width:8px;height:8px;border-radius:50%;background:var(--ph)}
 .hero-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.imp{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--accent);background:var(--accent-soft);font-size:14px}
+.imp-row{display:flex;gap:8px}
+.imp-row input{flex:1;min-width:0}
+.imp .err{margin:0}
 .osheet{border-color:var(--accent);display:flex;flex-direction:column;gap:12px}
 .osheet .field{display:flex;flex-direction:column;gap:6px}
 .osheet .banner{font-size:13px;background:var(--surface-2);border-radius:10px;padding:8px 10px;color:var(--text-2)}
@@ -955,9 +959,13 @@ const shareUrl = (cfg) => location.origin + location.pathname + '#p=' + b64e(cfg
 // Un lien partagé ne contient que les réglages du plan (pas les ressentis). Vérifié avant import.
 const readShared = (txt) => { const m = String(txt).match(/#p=([A-Za-z0-9_-]+)/); if (!m) return null;
 try { const c = b64d(m[1]); return c && (DIST[c.dist] || c.dist === 'autre' && c.km >= 3 && c.km <= 50) && /^\d{4}-\d{2}-\d{2}$/.test(c.raceDate) && /^\d{4}-\d{2}-\d{2}$/.test(c.start) && isFinite(c.goal) && isFinite(c.ref10k) ? c : null; } catch (e) { return null; } };
-const importShared = (c) => { if (!c) { alert('Lien de plan illisible.'); return; }
-if (!confirm(`Ajouter le plan « ${c.name || 'partagé'} » (${distOf(c).label}, le ${parse(c.raceDate).toLocaleDateString('fr-FR')}) sur cet appareil ?`)) return;
-cur = 'p' + Date.now().toString(36); plans[cur] = { cfg: { ...c, name: String(c.name || '').slice(0, 60) }, fb: {} }; save(); view = 'plan'; sub = 'week'; weekIdx = monthIdx = null; render(); window.scrollTo(0, 0); };
+// Import d'un plan partagé : champ et confirmation dans la page (certains navigateurs bloquent les fenêtres système).
+let imp = null; // null, { open: true, msg }, ou { c } = plan lu, en attente de confirmation
+const importShared = (c) => { imp = c ? { c } : { open: true, msg: 'Lien de plan illisible. Copie le lien en entier, il contient « #p= ».' }; view = 'home'; render();
+const b = app.querySelector('.imp'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+const addImported = (c) => { imp = null; cur = 'p' + Date.now().toString(36); plans[cur] = { cfg: { ...c, name: String(c.name || '').slice(0, 60) }, fb: {} }; save(); view = 'plan'; sub = 'week'; weekIdx = monthIdx = null; render(); window.scrollTo(0, 0); };
+const impHtml = () => !imp ? '' : imp.c ? `<div class="imp" role="status"><span>Ajouter le plan <b>« ${esc(imp.c.name || 'partagé')} »</b> (${distOf(imp.c).label}, le ${parse(imp.c.raceDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}) sur cet appareil ?</span><div class="mv-acts"><button type="button" class="btn sm primary" data-imp="add">Ajouter</button><button type="button" class="btn sm" data-imp="cancel">Annuler</button></div></div>`
+: `<div class="imp"><label for="impL" class="note">Colle le lien du plan partagé</label><div class="imp-row"><input id="impL" type="url" autocomplete="off" placeholder="https://…#p=…"><button type="button" class="btn sm primary" data-imp="go">Importer</button></div>${imp.msg ? `<p class="err" role="alert">${esc(imp.msg)}</p>` : ''}</div>`;
 const REC = [['5k', '5 km', 5], ['10k', '10 km', 10], ['semi', 'Semi', 21.0975], ['marathon', 'Marathon', 42.195]];
 const NUTRI = (D) => [
 ['Au quotidien', 'Des glucides à chaque repas (pâtes, riz, pain, pommes de terre, fruits), surtout la veille et le jour d\'une séance clé. 20 à 30 g de protéines dans l\'heure après une séance : yaourt, œufs, lait, viande ou poisson.'],
@@ -1205,7 +1213,8 @@ app.innerHTML = `
 ${resume}
 <div class="home-cta"><button type="button" class="btn ${saved.length ? '' : 'primary '}lg" data-go="new">${saved.length ? 'Créer un nouveau plan' : 'Créer mon plan d\'entraînement'}</button>
 ${saved.length ? (saved.length > 1 ? `<button type="button" class="btn" data-go="list">Mes plans (${saved.length})</button>` : '') : '<button type="button" class="btn" data-go="example">Voir un exemple</button>'}</div>
-<p class="note">Gratuit, sans compte. Ton plan reste enregistré sur cet appareil. On t'a envoyé un plan ? <button type="button" class="linkbtn" data-go="import">Importer un lien</button></p>
+<p class="note">Gratuit, sans compte. Ton plan reste enregistré sur cet appareil. On t'a envoyé un plan ? <button type="button" class="linkbtn" data-go="import" aria-expanded="${!!imp}">Importer un lien</button></p>
+${impHtml()}
 </section>
 ${standalone ? '' : `<button type="button" class="install" data-go="tuto"><span class="ii">${PLUS}</span><span><b>${isIOS ? 'Installe-la sur ton iPhone' : 'Installer sur l\'écran d\'accueil'}</b><span>Tuto en 5 étapes : l'app s'ouvre comme une vraie, et ton plan reste enregistré.</span></span><span class="go">›</span></button>`}
 <section class="home-feats">
@@ -1294,7 +1303,11 @@ if (d.recadd) { const k = document.getElementById('recK').value, tt = parseTime(
 if (!isFinite(tt) || tt < 600 || !/^\d{4}-\d{2}-\d{2}$/.test(dd)) { m.textContent = 'Format attendu : 45:30 ou 1:52:10.'; m.classList.add('err'); return; }
 const r = store.get('pb.records', {}); r[k] = { t: tt, d: dd }; store.set('pb.records', r); render(); const det = app.querySelector('.records'); if (det) det.open = true; return; }
 if (d.recdel) { const r = store.get('pb.records', {}); delete r[d.recdel]; store.set('pb.records', r); render(); const det = app.querySelector('.records'); if (det) det.open = true; return; }
-if (d.go === 'import') { const l = prompt('Colle le lien du plan partagé :'); if (l) importShared(readShared(l)); return; }
+if (d.go === 'import') { imp = imp ? null : { open: true }; render(); const i = document.getElementById('impL'); if (i) i.focus(); return; }
+if (d.imp) { if (d.imp === 'cancel') { imp = null; render(); return; }
+if (d.imp === 'add') { if (imp && imp.c) addImported(imp.c); return; }
+const v = document.getElementById('impL').value.trim(); if (!v) { imp = { open: true, msg: 'Colle d\'abord le lien.' }; render(); return; }
+importShared(readShared(v)); return; }
 if (d.wk != null) { weekIdx = Number(d.wk); render(); return; }
 if (d.mo != null) { monthIdx = Number(d.mo); render(); return; }
 if (d.wkgo != null) { weekIdx = Number(d.wkgo); sub = 'week'; render(); window.scrollTo(0, 0); return; }
@@ -1312,6 +1325,7 @@ if (d.open) { sheet = null; cur = d.open; save(); view = 'plan'; sub = 'week'; w
 if (d.del) { if (t.dataset.confirm) { delete plans[d.del]; if (cur === d.del) cur = mine()[0] || null; save(); if (!cur) view = 'home'; render(); } else { t.dataset.confirm = '1'; t.textContent = 'Confirmer ?'; } }
 });
 app.addEventListener('input', (e) => { if (e.target.closest('#sheet')) sheetUi(); });
+app.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'impL') { e.preventDefault(); app.querySelector('[data-imp="go"]').click(); } });
 app.addEventListener('change', (e) => { if (e.target.closest('#sheet')) sheetUi(); });
 document.getElementById('homeBtn').addEventListener('click', () => { view = 'home'; render(); window.scrollTo(0, 0); });
 document.getElementById('newBtn').addEventListener('click', () => { view = 'new'; render(); window.scrollTo(0, 0); });
