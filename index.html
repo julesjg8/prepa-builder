@@ -175,6 +175,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .steps .t{color:var(--text-2);font-size:12px;grid-column:1 / -1}
 .fb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:10px;border-top:1px solid var(--grid)}
 .fb .q{width:100%;font-size:12px;color:var(--muted)}
+.fb-note{width:100%;margin-top:4px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:14px;resize:vertical;min-height:44px}
+.wk-back{text-align:center;margin:8px 0 2px}
 .fb button{flex:1 1 0;min-width:0;min-height:36px;border-radius:9px;border:1px solid var(--border);background:var(--surface);font-size:12px;font-weight:600;cursor:pointer;padding:0 4px}
 .fb button:disabled{opacity:.4;cursor:default}
 .fb button.on[data-v="facile"]{background:var(--good);border-color:var(--good);color:#fff}
@@ -868,7 +870,7 @@ return `<div class="session ${isToday ? 'today' : ''}" style="--c:${typeVar(s.ty
 ${open ? `<ul class="steps">${stepsHtml(s.steps)}</ul><button type="button" class="s-toggle" data-sub="plus" data-watch="1">⌚ La créer sur ma montre</button>` : ''}
 ${P.cfg.nutri ? fuelTxt(s) : ''}
 ${moveHtml(s, P)}
-${s.type === 'race' ? '' : `<div class="fb"><span class="q">${v ? 'Ton ressenti' : s.date <= today ? 'Séance faite ? Note ton ressenti' : 'À noter après la séance'}</span>${FB.map(([k, l]) => `<button type="button" data-fb="${s.id}" data-v="${k}" class="${v === k ? 'on' : ''}" aria-pressed="${v === k}" ${s.date > today ? 'disabled' : ''}>${l}</button>`).join('')}</div>`}
+${s.type === 'race' ? '' : `<div class="fb"><span class="q">${v ? 'Ton ressenti' : s.date <= today ? 'Séance faite ? Note ton ressenti' : 'À noter après la séance'}</span>${FB.map(([k, l]) => `<button type="button" data-fb="${s.id}" data-v="${k}" class="${v === k ? 'on' : ''}" aria-pressed="${v === k}" ${s.date > today ? 'disabled' : ''}>${l}</button>`).join('')}${s.date <= today ? `<textarea class="fb-note" data-note="${s.id}" rows="2" maxlength="500" placeholder="Un mot sur ta séance (facultatif)" aria-label="Ressenti écrit">${esc((P.notes || {})[s.id] || '')}</textarea>` : ''}</div>`}
 </div>`;
 };
 
@@ -1104,6 +1106,7 @@ body = `<section class="card">
 <div class="wk-head"><button type="button" class="icon-btn" data-wk="${weekIdx - 1}" ${weekIdx ? '' : 'disabled'} aria-label="Semaine précédente">‹</button>
 <div><h2>Semaine ${weekIdx + 1}/${plan.weeks.length}${weekIdx === ci ? (today < d0 ? ` <span class="pill acc">démarre ${(d0 - today) / DAY < 7 ? d0.toLocaleDateString('fr-FR', { weekday: 'long' }) : 'le ' + dShort(d0)}</span>` : ' <span class="pill good">en cours</span>') : ''}</h2><div class="sub">${dShort(W.monday)} → ${dShort(addDays(W.monday, 6))} · <span class="nw">${PHASE[W.phase]} · ${W.km} km</span></div></div>
 <button type="button" class="icon-btn" data-wk="${weekIdx + 1}" ${weekIdx < plan.weeks.length - 1 ? '' : 'disabled'} aria-label="Semaine suivante">›</button></div>
+${weekIdx !== ci ? `<div class="wk-back"><button type="button" class="btn sm" data-wk="${ci}">Revenir à cette semaine</button></div>` : ''}
 <div class="bar"><i style="width:${Math.min(100, (done / Math.max(1, W.km)) * 100)}%"></i></div>
 ${reg ? `<div class="regul ${reg[0]}"><b>Auto-régulation</b> · ${reg[1]}</div>` : ''}
 ${delWarn(P, plan, ci)}
@@ -1353,7 +1356,9 @@ if (d.go === 'example') { makeExample(); save(); sub = 'week'; weekIdx = monthId
 if (d.open) { sheet = null; cur = d.open; save(); sub = 'week'; weekIdx = monthIdx = null; goTo('plan'); return; }
 if (d.del) { if (t.dataset.confirm) { delete plans[d.del]; if (cur === d.del) { cur = mine()[0] || null; view = 'home'; } save(); render(); } else { t.dataset.confirm = '1'; t.textContent = 'Confirmer ?'; t.classList.add('danger'); } }
 });
-app.addEventListener('input', (e) => { if (e.target.closest('#sheet')) sheetUi(); });
+app.addEventListener('input', (e) => { if (e.target.closest('#sheet')) sheetUi();
+// Ressenti écrit : enregistré au fil de la frappe, sans redessiner la page (le curseur reste en place).
+const n = e.target.dataset && e.target.dataset.note; if (n && plans[cur]) { const P = plans[cur]; P.notes = P.notes || {}; const t = e.target.value.trim(); if (t) P.notes[n] = e.target.value.slice(0, 500); else delete P.notes[n]; save(); } });
 app.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'impL') { e.preventDefault(); app.querySelector('[data-imp="go"]').click(); } });
 app.addEventListener('change', (e) => { if (e.target.closest('#sheet')) sheetUi(); });
 document.getElementById('homeBtn').addEventListener('click', () => { goTo('home'); });
