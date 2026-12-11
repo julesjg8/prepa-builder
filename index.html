@@ -637,16 +637,21 @@ desc: `Allure confortable : tu dois pouvoir parler. Le temps compte, pas la vite
 
 // Objectif changé en cours de plan : cfg.hist = [{ until: lundi AAAA-MM-JJ, cfg: réglages d'avant }].
 // Les semaines avant « until » restent calculées avec les anciens réglages.
+// Prépa trop courte pour la distance (sortie longue atteinte < 85 % de celle prévue avec l'affûtage normal) :
+// seule la semaine de course sert d'affûtage, la sortie longue monte jusqu'à la semaine d'avant (règle des +10 % gardée).
+const reachOf = (p) => Math.max(0, ...p.weeks.filter((w) => !w.novice && w.wtr >= p.D.taper).map((w) => w.longKm));
+const core = (cfg, fb) => { if (cfg.v >= 2 && distOf(cfg).taper > 1) { const p0 = buildCore(cfg, {}); if (reachOf(p0) < p0.maxLong * 0.85) return buildCore({ ...cfg, shortTaper: true }, fb); }
+return buildCore(cfg, fb); };
 function buildPlan(cfg, fb) {
-const plan = buildCore(cfg, fb), hist = (cfg.hist || []).slice().sort((a, b) => (a.until < b.until ? -1 : 1));
+const plan = core(cfg, fb), hist = (cfg.hist || []).slice().sort((a, b) => (a.until < b.until ? -1 : 1));
 if (!hist.length) return plan;
-const olds = hist.map((h) => ({ until: parse(h.until), weeks: buildCore(h.cfg, fb).weeks }));
+const olds = hist.map((h) => ({ until: parse(h.until), weeks: core(h.cfg, fb).weeks }));
 plan.weeks = plan.weeks.map((w, i) => { const h = olds.find((o) => w.monday < o.until); return h && h.weeks[i] && +h.weeks[i].monday === +w.monday ? { ...h.weeks[i], index: i } : w; });
 plan.phases = ['rw', 'base', 'build', 'peak', 'taper'].map((k) => ({ k, n: plan.weeks.filter((w) => w.phase === k).length })).filter((p) => p.n);
 return plan; }
 
 function buildCore(cfg, fb) {
-const D = distOf(cfg), P = paceSet(cfg.ref10k), rp = cfg.goal / D.km, short = D.lib === '5k' || D.lib === '10k';
+const D = cfg.shortTaper ? { ...distOf(cfg), taper: 1 } : distOf(cfg), P = paceSet(cfg.ref10k), rp = cfg.goal / D.km, short = D.lib === '5k' || D.lib === '10k';
 const raceDate = parse(cfg.raceDate), first = monday(parse(cfg.start));
 const n = Math.round((monday(raceDate) - first) / DAY / 7) + 1;
 const weeks = [];
@@ -757,7 +762,7 @@ else if (hard >= 2) { lv = -1; why = 'deux séances notées « dur »'; }
 else if (done === total && easyN >= 2 && hard === 0) { lv = 1; why = 'toutes les séances faites, ressenti facile'; }
 }
 }
-const schedRec = wtr >= D.taper && prog % 4 === 3;
+const schedRec = wtr >= D.taper && prog % 4 === 3 && !(cfg.shortTaper && wtr === D.taper);
 const recovery = wtr >= D.taper && (schedRec || forced);
 const lvEff = recovery || wtr < D.taper ? 0 : lv;
 let longKm;
@@ -964,7 +969,7 @@ ${edit ? '<p class="note" style="margin-top:10px">Tes ressentis déjà notés so
 <li><b>L'allure course</b> vient de ton objectif. Elle n'apparaît qu'en fin de prépa, dans les séances spécifiques.</li>
 <li><b>Chaque semaine</b> : 1 séance de qualité, 1 sortie longue, le reste en footing. La sortie longue part de ta plus longue sortie récente et monte de 2 km par semaine au plus (1 km jusqu'au 10 km), sans jamais dépasser 10 % de plus que la plus longue déjà faite : au-delà, le risque de blessure augmente (Frandsen et al., 2025). Pour une première, elle reste sous 90 % de la distance : la distance complète, c'est le jour J.</li>
 <li><b>Si tu ne peux pas encore courir 30 min</b>, le plan commence par 9 étapes de course/marche, 3 sorties par semaine (plan Couch to 5K du NHS) : de 1 min de course / 1 min 30 de marche jusqu'à 30 min en continu. Une étape est refaite si une séance est ratée ou deux notées « dur ». Le plan normal prend ensuite le relais.</li>
-<li><b>Une semaine sur quatre est allégée</b> pour assimiler le travail. Les dernières semaines baissent en volume (affûtage).</li>
+<li><b>Une semaine sur quatre est allégée</b> pour assimiler le travail. Les dernières semaines baissent en volume (affûtage). Si la prépa est courte pour la distance, seule la semaine de course est allégée : la sortie longue continue de monter jusqu'à la semaine d'avant.</li>
 <li><b>Si la course est trop proche</b> pour ta distance, un avertissement te le dit avant de créer le plan : il compare la plus longue sortie que tu auras le temps d'atteindre à celle prévue pour cette distance.</li>
 <li><b>Après chaque séance</b>, note ton ressenti. Toutes faites et faciles : la semaine suivante est durcie. Deux « dur » : elle est allégée. Deux ratées : semaine de récupération.</li>
 <li>Tes plans restent sur ce téléphone ou cet ordinateur, personne d'autre ne les voit.</li>
