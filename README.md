@@ -26,6 +26,6 @@ Les plans sont liés à l'adresse du site. Pour que personne ne perde son suivi 
 
 ## Avant la mise en ligne commerciale
 
-- Compléter les passages surlignés en jaune dans `mentions-legales.html` et `confidentialite.html`.
+- Ajouter dans `mentions-legales.html` le numéro SIRET et une adresse e-mail de contact (obligatoires pour vendre), et l'e-mail aussi dans `confidentialite.html`.
 - Mettre à jour la politique de confidentialité avant d'ajouter comptes, paiement ou statistiques.
 - Polices hébergées dans `fonts/` (licence OFL, voir `fonts/LICENCES.txt`) : aucun appel à Google Fonts.
