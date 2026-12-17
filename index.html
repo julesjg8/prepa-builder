@@ -44,6 +44,24 @@
 --t-easy:#2fb37b;--t-quality:#ef6a30;--t-long:#3d8ef0;--t-test:#9b8af5;--t-race:#eef0f1;
 --ph-rw:#c4a46e;--ph-base:#3d8ef0;--ph-build:#8a74ea;--ph-peak:#ef6a30;--ph-taper:#2fb37b;
 --good:#2fb37b;--warn:#f0b429;--bad:#ec6b6b;--shadow:none;color-scheme:dark}
+/* Boutons secondaires teintés de la couleur de l'app (1.15) */
+:root{--btn-bg:color-mix(in srgb,var(--accent) 15%,var(--surface));--btn-bg-h:color-mix(in srgb,var(--accent) 22%,var(--surface));--btn-ink:var(--accent-ink);--bad-bg:color-mix(in srgb,var(--bad) 12%,var(--surface));--bad-ink:var(--bad)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--btn-bg:color-mix(in srgb,var(--accent) 38%,var(--surface));--btn-bg-h:color-mix(in srgb,var(--accent) 46%,var(--surface));--btn-ink:color-mix(in srgb,var(--accent-ink) 50%,#fff);--bad-bg:color-mix(in srgb,var(--bad) 28%,var(--surface));--bad-ink:color-mix(in srgb,var(--bad) 55%,#fff)}}
+:root[data-theme="dark"]{--btn-bg:color-mix(in srgb,var(--accent) 38%,var(--surface));--btn-bg-h:color-mix(in srgb,var(--accent) 46%,var(--surface));--btn-ink:color-mix(in srgb,var(--accent-ink) 50%,#fff);--bad-bg:color-mix(in srgb,var(--bad) 28%,var(--surface));--bad-ink:color-mix(in srgb,var(--bad) 55%,#fff)}
+/* Calendrier style iPhone, sur ordi */
+.dp{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:300px;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);font-family:-apple-system,BlinkMacSystemFont,var(--f-body)}
+.dp-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.dp-h b{font-size:15px}
+.dp-h button{border:0;background:none;color:#0a84ff;font-size:22px;line-height:1;width:32px;height:32px;cursor:pointer;border-radius:8px}.dp-h button:disabled{opacity:.3;cursor:default}
+.dp-g{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px}
+.dp-g i{font-style:normal;font-size:10px;font-weight:600;color:var(--muted);padding-bottom:4px}
+.dp-g button{border:0;background:none;font-size:14px;aspect-ratio:1;border-radius:50%;cursor:pointer;color:var(--text)}
+.dp-g button:hover{background:var(--surface-2)}.dp-g button.td{color:#0a84ff;font-weight:700}.dp-g button.on{background:#0a84ff;color:#fff;font-weight:700}
+.dp-g button:disabled{color:var(--muted);opacity:.4;cursor:default;background:none}
+.field{position:relative}
+.vt-top{border-color:var(--accent);background:linear-gradient(160deg,var(--accent-soft),transparent 60%),var(--surface)}
+.vt-top h2{font-size:17px}.vt-top .vt-h{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.vt-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.s-title .pill{margin-left:6px;vertical-align:middle;font-family:var(--f-body)}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--text);font:15px/1.5 var(--f-body);-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
@@ -60,12 +78,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}
 .eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--accent-ink)}
 .sub,.note{color:var(--muted);font-size:13px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 16px;border-radius:11px;border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:14px;cursor:pointer}
-.btn:hover{background:var(--surface-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 16px;border-radius:11px;border:1px solid transparent;background:var(--btn-bg);color:var(--btn-ink);font-weight:600;font-size:14px;cursor:pointer}
+.btn:hover{background:var(--btn-bg-h)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn.primary:hover{filter:brightness(1.06)}
 .btn.sm{min-height:34px;padding:4px 12px;font-size:13px}
-.icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;cursor:pointer;font-size:18px}
+.icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid transparent;background:var(--btn-bg);color:var(--btn-ink);display:grid;place-items:center;cursor:pointer;font-size:18px}
 .icon-btn:disabled{opacity:.3;cursor:default}
 /* Setup form */
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;margin-top:18px}
@@ -111,7 +129,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .err.soft{color:var(--text);font-weight:500;background:color-mix(in srgb,var(--warn) 14%,transparent);border-radius:10px;padding:9px 11px;flex-basis:100%}
 .rwbar{display:flex;height:14px;border-radius:5px;overflow:hidden;margin:8px 0 2px}.rwbar i{display:block}.rwbar .r{background:var(--t-easy)}.rwbar .w{background:#d8cdb8}.rw-leg{font-size:11px;color:var(--muted)}.rw-leg b{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 3px 0 0;vertical-align:-1px}
 .home.back h1{font-size:24px;margin-top:0}.saved-h{font-size:15px;margin:18px 0 0}
-.btn.danger{color:var(--bad);border-color:currentColor}.share-l{width:100%;margin-top:8px;font:inherit;font-size:13px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
+.btn.danger,.btn.danger:hover{background:var(--bad-bg);color:var(--bad-ink);border-color:transparent}.share-l{width:100%;margin-top:8px;font:inherit;font-size:13px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
 .saved{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .saved-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
 .saved-row div{flex:1;min-width:0}.saved-row b{display:block;font-size:14px}.saved-row span{font-size:12px;color:var(--muted)}
@@ -609,7 +627,11 @@ const vmaPaces = (P, v) => { const p = (k) => 3600 / (v * k); P.vma = { fast: p(
 // Ajustements (plans 1.13+) : cfg.adj = [{ d: date, s: secondes par km, négatif = plus vite }]. Touchent toutes les allures d'entraînement, pas l'allure course.
 const adjSec = (c) => (c.adj || []).reduce((a, x) => a + x.s, 0);
 const midR = (r) => (r.fast + r.slow) / 2;
-const pacesOf = (c, withAdj = true) => { const P = paceSet(c.ref10k); if (!(c.v >= 3)) return P; if (c.vma) vmaPaces(P, c.vma);
+// Allures d'entraînement arrondies à 5 s (1.15) ; l'allure course reste exacte (elle vient de l'objectif).
+const r5 = (x) => Math.round(x / 5) * 5;
+const round5 = (P) => { ['vma', 'interval', 'threshold'].forEach((k) => { const f = r5(P[k].fast); P[k] = { fast: f, slow: Math.max(f + 5, r5(P[k].slow)) }; }); P.easy = r5(P.easy); P.long = r5(P.long); return P; };
+const pacesOf = (c, withAdj = true) => round5(pacesRaw(c, withAdj));
+const pacesRaw = (c, withAdj) => { const P = paceSet(c.ref10k); if (!(c.v >= 3)) return P; if (c.vma) vmaPaces(P, c.vma);
 const s = withAdj ? adjSec(c) : 0; if (s) { ['vma', 'interval', 'threshold'].forEach((k) => { P[k] = { fast: P[k].fast + s, slow: P[k].slow + s }; }); P.easy += s; P.long += s; }
 return P; };
 const REF = { '5k': [5, '5 km', '25:30'], '10k': [10, '10 km', '52:30'], semi: [21.0975, 'semi', '1:56:00'], marathon: [42.195, 'marathon', '4:05:00'] };
@@ -705,7 +727,7 @@ const phaseOf = (w) => (w < nb ? 'base' : w < nb + nbu ? 'build' : w < rem ? 'pe
 const range = (r) => ({ fast: Math.round(r.fast), slow: Math.round(r.slow) });
 const mid = (r) => (r.fast + r.slow) / 2;
 const around = (p, d) => ({ fast: p - d, slow: p + d });
-const raceR = around(rp, 4), soutR = { fast: P.mp + 12, slow: P.mp + 22 }, longR = around(P.long, 12), easyR = around(P.easy, 15);
+const raceR = around(rp, 4), soutR = { fast: r5(P.mp + 12), slow: r5(P.mp + 22) }, longR = around(P.long, 10), easyR = around(P.easy, 15);
 const step = (name, kind, dur, target, est, note) => ({ name, kind, dur, target, est, note });
 const T = (min) => ({ type: 'time', s: Math.round(min * 60) });
 const M = (m) => ({ type: 'distance', m });
@@ -945,7 +967,7 @@ const at = dayIn(w, s.date), w2 = PL.weeks[w.index + 1], hasNext = w2 && key(mon
 return `<details class="move"><summary>${s.moved ? `Déplacée (prévue ${s.origDate.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric' })}) · changer` : 'Déplacer cette séance'}</summary>
 <div class="mv-days">${DOW3.map((l, k) => { const d = addDays(w.monday, k), busy = w.sessions.some((x) => x !== s && key(x.date) === key(d)), fixed = w.sessions.some((x) => x !== s && key(x.date) === key(d) && (P.fb[x.id] || x.type === 'race'));
 return `<button type="button" class="mv-d${k === at ? ' on' : ''}" data-mv="${s.id}" data-to="${k}"${d < today || k === at || fixed ? ' disabled' : ''}>${l}<small>${d.getDate()}</small>${busy ? '<i>•</i>' : ''}</button>`; }).join('')}</div>
-<div class="mv-acts">${hasNext ? `<button type="button" class="btn sm" data-mvnext="${s.id}">À la semaine prochaine</button>` : ''}<button type="button" class="btn sm" data-mvdel="${s.id}">Supprimer</button>${s.moved ? `<button type="button" class="btn sm" data-mvreset="${s.id}">Remettre au jour prévu</button>` : ''}</div>
+<div class="mv-acts">${hasNext ? `<button type="button" class="btn sm" data-mvnext="${s.id}">À la semaine prochaine</button>` : ''}<button type="button" class="btn sm danger" data-mvdel="${s.id}">Supprimer</button>${s.moved ? `<button type="button" class="btn sm" data-mvreset="${s.id}">Remettre au jour prévu</button>` : ''}</div>
 <div class="mv-out" hidden></div><p class="note">• = une séance est déjà prévue ce jour-là : les autres se décalent si besoin, pour garder 48 h entre deux séances dures.</p></details>`; };
 const toVal = (s, d) => Math.round((d - monday(s.origDate)) / DAY);
 const pushNext = (P, s) => { const w = weekOfS(s), w2 = PL.weeks[w.index + 1]; if (!w2) return false;
@@ -972,6 +994,17 @@ const sMeta = (s) => (s.rw ? fmtHM(s.sec) : `≈ ${fmt1(s.km)} km · ${fmtHM(s.s
 // Barre course/marche : vert = course, beige = marche (5 min avant et après comprises).
 const rwBar = (pat) => { const all = [300, ...pat, 300], tot = all.reduce((a, b) => a + b, 0);
 return `<div class="rwbar" aria-hidden="true">${all.map((x, i) => `<i class="${i % 2 ? 'r' : 'w'}" style="width:${(x / tot) * 100}%"></i>`).join('')}</div><span class="rw-leg"><b style="background:var(--t-easy)"></b>course · <b style="background:#d8cdb8"></b>marche</span>`; };
+// Test VMA (1.15) : pastille sur la séance, carte en haut de la semaine tant que rien n'est entré, ligne dans Allures.
+const isVT = (s) => s.type === 'test' && /^Test VMA/.test(s.title);
+const vmaPill = (s, P) => (!isVT(s) || s.date > today || P.example ? '' : P.cfg.vma ? `<span class="pill good">VMA ${fmt1(P.cfg.vma)}</span>` : '<span class="pill acc">À remplir</span>');
+const vtInput = (id, v) => `<div class="imp-row" style="margin-top:10px"><input id="vt-${id}" type="number" inputmode="numeric" min="800" max="2600" step="10" placeholder="1450" value="${v ? Math.round(v * 100) : ''}" aria-label="Distance parcourue en 6 min, en mètres"><span class="u">m</span><button type="button" class="btn sm primary" data-vt="${id}">${v ? 'Mettre à jour' : 'Calculer'}</button></div>`;
+const vmaTop = (P, all) => { if (P.example || P.cfg.vma || P.vtX || !(P.cfg.v >= 3)) return ''; const t = all.find((s) => isVT(s) && s.date <= today); if (!t) return '';
+return `<section class="card vt vt-top"><div class="vt-h"><div><h2>📝 Ton test VMA : combien de mètres en 6 min ?</h2><p class="sub" style="margin-top:4px">Regarde ta montre ou compte les tours de piste.</p></div><button type="button" class="inst-x" data-vtx="1" aria-label="Masquer">×</button></div>
+${vtInput('top')}<p class="note" role="status" style="margin-top:8px">Ta VMA = distance ÷ 100. Elle recale tes allures VMA, allure 5 km et seuil dès cette semaine. L'allure course reste celle de ton objectif.</p></section>`; };
+let vtOpen = false;
+const vmaRow = (P) => { if (P.example || !(P.cfg.v >= 3)) return ''; const v = P.cfg.vma;
+return `<div class="vt-row"><div><b style="font-size:14px">⚡ Test VMA</b><p class="note">${v ? `${Math.round(v * 100)} m · VMA ${fmt1(v)} km/h` : 'Pas encore fait'}</p></div>${vtOpen ? '' : `<button type="button" class="btn sm" data-vtopen="1">${v ? 'Modifier' : 'Entrer mon résultat'}</button>`}</div>
+${vtOpen ? `<div class="vt">${vtInput('al', v)}<p class="note" role="status" style="margin-top:8px">Distance parcourue en 6 min. Ta VMA = distance ÷ 100.</p></div>` : ''}`; };
 // Test VMA : la distance en 6 min recalcule les allures (à partir de cette semaine).
 const vmaBox = (s, P) => { if (s.type !== 'test' || !/^Test VMA/.test(s.title) || s.date > today || P.example) return '';
 const v = P.cfg.vma;
@@ -988,7 +1021,7 @@ const v = P.fb[s.id], open = openSteps.has(s.id), isToday = key(s.date) === key(
 return `<div class="session ${isToday ? 'today' : ''}" style="--c:${typeVar(s.type)}">
 <span class="s-day">${cap(s.date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' }))}${isToday ? ' · aujourd\'hui' : ''}</span>
 <span class="s-type"><span class="dot"></span>${s.rw ? 'Course/marche' : TYPE[s.type]} · <span class="tnum">${sMeta(s)}</span></span>
-<span class="s-title">${esc(s.title)}</span>${s.rw ? rwBar(s.rw) : ''}
+<span class="s-title">${esc(s.title)}${vmaPill(s, P)}</span>${s.rw ? rwBar(s.rw) : ''}
 <p class="s-desc">${esc(s.desc)}</p>
 <button type="button" class="s-toggle" data-steps="${s.id}" aria-expanded="${open}">${open ? 'Masquer les étapes ▴' : 'Voir les étapes ▾'}</button>
 ${open ? `<ul class="steps">${stepsHtml(s.steps)}</ul><button type="button" class="s-toggle" data-sub="plus" data-watch="1">⌚ La créer sur ma montre</button>` : ''}
@@ -1298,7 +1331,7 @@ let body = '';
 if (sub === 'week') {
 const reg = W.forced ? ['force', `Semaine allégée automatiquement : ${W.why}.`] : W.level > 0 ? ['up', `Programme durci d'un cran : ${W.why}.`] : W.level < 0 ? ['down', `Programme allégé d'un cran : ${W.why}.`] : W.recovery ? ['', 'Semaine allégée prévue : le corps assimile le travail des 3 semaines précédentes.'] : null;
 const done = W.sessions.filter((s) => P.fb[s.id] && P.fb[s.id] !== 'ratee').reduce((a, s) => a + s.km, 0);
-body = `<section class="card">
+body = `${vmaTop(P, all)}<section class="card">
 <div class="wk-head"><button type="button" class="icon-btn" data-wk="${weekIdx - 1}" ${weekIdx ? '' : 'disabled'} aria-label="Semaine précédente">‹</button>
 <div><h2>Semaine ${weekIdx + 1}/${plan.weeks.length}${weekIdx === ci ? (today < d0 ? ` <span class="pill acc">démarre ${(d0 - today) / DAY < 7 ? d0.toLocaleDateString('fr-FR', { weekday: 'long' }) : 'le ' + dShort(d0)}</span>` : ' <span class="pill good">en cours</span>') : ''}</h2><div class="sub">${dShort(W.monday)} → ${dShort(addDays(W.monday, 6))} · <span class="nw">${W.novice ? `Course/marche · étape ${W.stage + 1}/9` : `${PHASE[W.phase]} · ${W.km} km`}</span></div></div>
 <button type="button" class="icon-btn" data-wk="${weekIdx + 1}" ${weekIdx < plan.weeks.length - 1 ? '' : 'disabled'} aria-label="Semaine suivante">›</button></div>
@@ -1351,9 +1384,9 @@ body = plusHtml(P, plan, all);
 } else if (curW.novice) {
 body = `<section class="card"><h2 style="font-size:18px">Tes allures d'entraînement</h2><p class="sub" style="margin-top:8px">Pas d'allure à viser pour l'instant : cours à une allure où tu peux parler. Tes allures s'afficheront à la fin de la phase course/marche.</p></section>`;
 } else {
-const Pc = plan.P, rows = [['easy', 'Footing', `${fmtPace(Pc.easy - 15)}-${fmtPace(Pc.easy + 15)}`, 'Aisance respiratoire, tu peux parler'], ['long', 'Endurance (sortie longue)', `${fmtPace(Pc.long - 12)}-${fmtPace(Pc.long + 12)}`, 'Un peu plus vite que le footing'], ['quality', 'Seuil', `${fmtPace(Pc.threshold.fast)}-${fmtPace(Pc.threshold.slow)}`, 'Soutenu, tenable environ 1 h'], ['quality', 'Fractionné (allure 5 km)', `${fmtPace(Pc.interval.fast)}-${fmtPace(Pc.interval.slow)}`, 'Dur, répétitions de 3 à 5 min'], ['test', 'VMA', `${fmtPace(Pc.vma.fast)}-${fmtPace(Pc.vma.slow)}`, 'Très vite, répétitions courtes'], ['race', `Allure course (${D.label.toLowerCase()})`, fmtPace(plan.rp), c.noGoal ? `Repère : ${fmtDur(c.goal)}` : `Objectif ${fmtDur(c.goal)}`]];
+const Pc = plan.P, rows = [['easy', 'Footing', `${fmtPace(Pc.easy - 15)}-${fmtPace(Pc.easy + 15)}`, 'Aisance respiratoire, tu peux parler'], ['long', 'Endurance (sortie longue)', `${fmtPace(Pc.long - 10)}-${fmtPace(Pc.long + 10)}`, 'Un peu plus vite que le footing'], ['quality', 'Seuil', `${fmtPace(Pc.threshold.fast)}-${fmtPace(Pc.threshold.slow)}`, 'Soutenu, tenable environ 1 h'], ['quality', 'Fractionné (allure 5 km)', `${fmtPace(Pc.interval.fast)}-${fmtPace(Pc.interval.slow)}`, 'Dur, répétitions de 3 à 5 min'], ['test', 'VMA', `${fmtPace(Pc.vma.fast)}-${fmtPace(Pc.vma.slow)}`, 'Très vite, répétitions courtes'], ['race', `Allure course (${D.label.toLowerCase()})`, fmtPace(plan.rp), c.noGoal ? `Repère : ${fmtDur(c.goal)}` : `Objectif ${fmtDur(c.goal)}`]];
 body = `<section class="card"><h2 style="font-size:18px">Tes allures d'entraînement</h2><p class="sub">${c.novice ? 'Estimées pour quelqu\'un qui vient de finir la phase course/marche (environ 1 h 15 sur 10 km). Si tu as fait une course ou un test, mets ton chrono dans Paramètres › Mon objectif.' : `${c.vma && c.v >= 3 ? `VMA, allure 5 km et seuil calculées à partir de ton test VMA (${fmt1(c.vma)} km/h), le reste à partir de ton ${REF[c.refDist || '10k'][1]} en ${fmtDur(c.refTime ?? c.ref10k)}.` : `Calculées à partir de ton ${REF[c.refDist || '10k'][1]} en ${fmtDur(c.refTime ?? c.ref10k)}.`}`} Refais un chrono et mets-le à jour dans « Modifier mon objectif » pour les recaler.</p>${pacesNote(c, plan)}
-<div class="paces">${rows.map(([t, l, v, n]) => `<div class="pace" style="--c:${typeVar(t)}"><span>${l}</span><b class="tnum">${v}</b><small>/km · ${n}</small></div>`).join('')}</div></section>`;
+<div class="paces">${rows.map(([t, l, v, n]) => `<div class="pace" style="--c:${typeVar(t)}"><span>${l}</span><b class="tnum">${v}</b><small>/km · ${n}</small></div>`).join('')}</div>${vmaRow(P)}</section>`;
 }
 app.innerHTML = `
 ${P.example ? `<div class="example"><span><b>Plan d'exemple.</b> Un semi fictif, avec quelques ressentis déjà notés pour montrer l'auto-régulation.</span><button type="button" class="btn sm primary" data-go="new">Créer le mien</button></div>` : ''}
@@ -1466,6 +1499,30 @@ const v = (fill, on, ink, dark) => `--accent:${fill};--accent-ink:${ink};--on-ac
 const L = v(c[1], c[2], c[3], false), Dk = v(c[4], c[5], c[6], true);
 el.textContent = `:root{${L}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${Dk}}}:root[data-theme="dark"]{${Dk}}`; };
 paintAccent();
+// Calendrier style iPhone sur ordi (1.15) : sur téléphone, on garde le calendrier natif.
+const dpFine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+let dpEl = null, dpIn = null, dpM = null;
+const dpClose = () => { if (dpEl) dpEl.remove(); dpEl = dpIn = null; };
+const dpDraw = () => { const v = dpIn.value ? parse(dpIn.value) : null, mn = dpIn.min ? parse(dpIn.min) : null, mx = dpIn.max ? parse(dpIn.max) : null;
+const y = dpM.getFullYear(), m = dpM.getMonth(), first = new Date(y, m, 1), n = new Date(y, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
+let g = ''; for (let i = 0; i < lead; i++) g += '<span></span>';
+for (let d = 1; d <= n; d++) { const dt = new Date(y, m, d), k = key(dt), off = (mn && dt < mn) || (mx && dt > mx);
+g += `<button type="button" data-dpd="${k}" class="${v && key(v) === k ? 'on' : ''} ${k === key(today) ? 'td' : ''}" ${off ? 'disabled' : ''}>${d}</button>`; }
+const prevOk = !mn || new Date(y, m, 0) >= mn, nextOk = !mx || new Date(y, m + 1, 1) <= mx;
+dpEl.innerHTML = `<div class="dp-h"><b>${first.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}</b><span><button type="button" data-dpm="-1" aria-label="Mois précédent" ${prevOk ? '' : 'disabled'}>‹</button><button type="button" data-dpm="1" aria-label="Mois suivant" ${nextOk ? '' : 'disabled'}>›</button></span></div>
+<div class="dp-g">${['LUN.', 'MAR.', 'MER.', 'JEU.', 'VEN.', 'SAM.', 'DIM.'].map((x) => `<i>${x}</i>`).join('')}${g}</div>`; };
+const dpOpen = (inp) => { dpClose(); dpIn = inp; const v = inp.value ? parse(inp.value) : today; dpM = new Date(v.getFullYear(), v.getMonth(), 1);
+dpEl = document.createElement('div'); dpEl.className = 'dp'; dpEl.setAttribute('role', 'dialog'); dpEl.setAttribute('aria-label', 'Choisir une date');
+inp.closest('.date-box').after(dpEl); dpDraw(); };
+if (dpFine) {
+const isDp = (t) => t && t.matches && t.matches('.date-box input[type=date]');
+document.addEventListener('mousedown', (e) => { if (isDp(e.target)) { e.preventDefault(); if (dpIn === e.target) dpClose(); else dpOpen(e.target); } else if (dpEl && !dpEl.contains(e.target)) dpClose(); });
+document.addEventListener('click', (e) => { if (isDp(e.target)) { e.preventDefault(); return; }
+const b = e.target.closest && e.target.closest('.dp button'); if (!b || !dpEl) return; e.stopPropagation();
+if (b.dataset.dpm) { dpM = new Date(dpM.getFullYear(), dpM.getMonth() + Number(b.dataset.dpm), 1); dpDraw(); return; }
+if (b.dataset.dpd) { const i = dpIn; i.value = b.dataset.dpd; dpClose(); i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); } }, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dpEl) dpClose(); });
+}
 const instBanner = (P) => (standalone || P.example || instHidden || store.get('pb.instX', 0) >= 2 ? '' : `<div class="install-row"><button type="button" class="install" data-go="tuto"><span class="ii">${PLUS}</span><span><b>Ajoute l'app à ton écran d'accueil</b><span>Ton plan s'ouvre d'un geste, comme une vraie app, même sans réseau. Tuto en 5 étapes.</span></span></button><button type="button" class="inst-x" data-instx="1" aria-label="Masquer">×</button></div>`);
 function renderSettings() {
 const P = setFrom === 'plan' ? plans[cur] : null, k = colorKey();
@@ -1475,11 +1532,11 @@ planPart = `<h2 class="set-h">Ce plan · ${esc(c.name || D.label)}</h2>
 ${sheet === 'goal' ? goalSheet(P, D) : ''}
 <section class="card set">
 <div class="tool"><div><b>🎯 Mon objectif</b><p class="note">${c.noGoal ? 'Terminer en forme' : fmtDur(c.goal)} · <span class="pill ${v[0]}">${v[1]}</span></p></div><button type="button" class="btn sm" data-sheet="goal" aria-expanded="${sheet === 'goal'}">Modifier</button></div>
-<div class="tool"><div><b>🍝 Conseils nutritionnels</b><p class="note">${c.nutri ? 'Activés : le ravitaillement s\'affiche aussi sur les sorties longues.' : 'Je souhaite des conseils pour manger et boire pendant la prépa.'}</p></div><button type="button" class="btn sm ${c.nutri ? '' : 'primary'}" data-nutri="1">${c.nutri ? 'Masquer' : 'Je souhaite'}</button></div>
+<div class="tool"><div><b>🍝 Conseils nutritionnels</b><p class="note">${c.nutri ? 'Activés : le ravitaillement s\'affiche aussi sur les sorties longues.' : 'Je souhaite des conseils pour manger et boire pendant la prépa.'}</p></div><button type="button" class="btn sm" data-nutri="1">${c.nutri ? 'Masquer' : 'Je souhaite'}</button></div>
 ${c.nutri ? `<div class="nutri">${NUTRI(D).map(([h, t]) => `<div><b>${h}</b><p>${t}</p></div>`).join('')}<p class="note">Conseils généraux, pas un avis médical. En cas de régime particulier, demande à un professionnel.</p></div>` : ''}
 
 <div class="tool"><div><b>✏️ Tout modifier</b><p class="note">Distance, volume, plus longue sortie, nom : rouvre le formulaire complet. Le plan entier est recalculé, tes ressentis restent.</p></div><button type="button" class="btn sm" data-go="edit">Ouvrir</button></div>
-<div class="tool"><div><b>🗑️ Supprimer ce plan</b><p class="note">Efface ce plan et tes ressentis de cet appareil. Impossible de revenir en arrière.</p></div><button type="button" class="btn sm" data-del="${cur}">Supprimer</button></div>
+<div class="tool"><div><b>🗑️ Supprimer ce plan</b><p class="note">Efface ce plan et tes ressentis de cet appareil. Impossible de revenir en arrière.</p></div><button type="button" class="btn sm danger" data-del="${cur}">Supprimer</button></div>
 </section>`; }
 app.innerHTML = `<button type="button" class="btn sm set-back" data-go="back">‹ Retour</button>
 <h1 style="font-size:26px">Paramètres</h1>
@@ -1572,7 +1629,9 @@ save(); render(); return; }
 if (d.goalkeep) { const P = plans[cur]; P.goalNo = (P.cfg.adj || []).length; save(); render(); return; }
 if (d.vt) { const P = plans[cur], inp = document.getElementById('vt-' + d.vt), m = Number(inp && inp.value), msg = t.closest('.vt').querySelector('[role=status]');
 if (!(m >= 800 && m <= 2600)) { msg.textContent = 'Entre la distance en mètres, entre 800 et 2600 (par exemple 1450).'; msg.classList.add('err'); return; }
-applyFrom(P, { vma: Math.round(m / 10) / 10, adj: [] }, key(monday(today))); save(); render(); return; }
+applyFrom(P, { vma: Math.round(m / 10) / 10, adj: [] }, key(monday(today))); vtOpen = false; save(); render(); return; }
+if (d.vtx) { plans[cur].vtX = true; save(); render(); return; }
+if (d.vtopen) { vtOpen = true; render(); const i = document.getElementById('vt-al'); if (i) i.focus(); return; }
 if (d.heldno) { const P = plans[cur]; P.held = { ...(P.held || {}), [d.heldno]: 'x' }; save(); render(); return; }
 if (d.ics) { downloadIcs(); return; }
 if (d.nutri) { const P = plans[cur]; P.cfg.nutri = !P.cfg.nutri; save(); render(); return; }
