@@ -27,20 +27,20 @@
 /* Layout: one column app, sticky header, segmented views. Orange = effort, one color per session type. */
 :root{
 --bg:#f2f3f1;--surface:#ffffff;--surface-2:#eceeeb;--text:#14171a;--text-2:#474d53;--muted:#70777d;--border:rgba(15,25,35,.11);--grid:rgba(15,25,35,.08);
---accent:#d9541c;--accent-ink:#b4430f;--accent-soft:rgba(217,84,28,.11);--on-accent:#ffffff;
+--accent:#d9541c;--accent-ink:#b4430f;--accent-soft:rgba(217,84,28,.11);--on-accent:#ffffff;--tab-on:rgba(217,84,28,.35);
 --t-easy:#17905c;--t-quality:#d9541c;--t-long:#2a6fcf;--t-test:#6a55cf;--t-race:#14171a;
 --ph-rw:#8a6d3b;--ph-base:#2a6fcf;--ph-build:#6a55cf;--ph-peak:#d9541c;--ph-taper:#17905c;
 --good:#17905c;--warn:#c98a00;--bad:#c93a3a;--shadow:0 1px 2px rgba(15,25,35,.05),0 8px 24px rgba(15,25,35,.05);
 --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--f-body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
 --bg:#0e1012;--surface:#171a1d;--surface-2:#202428;--text:#eef0f1;--text-2:#b8bec3;--muted:#848b91;--border:rgba(255,255,255,.1);--grid:rgba(255,255,255,.07);
---accent:#ef6a30;--accent-ink:#f28a5a;--accent-soft:rgba(239,106,48,.15);--on-accent:#ffffff;
+--accent:#ef6a30;--accent-ink:#f28a5a;--accent-soft:rgba(239,106,48,.15);--on-accent:#ffffff;--tab-on:rgba(239,106,48,.2);
 --t-easy:#2fb37b;--t-quality:#ef6a30;--t-long:#3d8ef0;--t-test:#9b8af5;--t-race:#eef0f1;
 --ph-rw:#c4a46e;--ph-base:#3d8ef0;--ph-build:#8a74ea;--ph-peak:#ef6a30;--ph-taper:#2fb37b;
 --good:#2fb37b;--warn:#f0b429;--bad:#ec6b6b;--shadow:none;color-scheme:dark}}
 :root[data-theme="dark"]{
 --bg:#0e1012;--surface:#171a1d;--surface-2:#202428;--text:#eef0f1;--text-2:#b8bec3;--muted:#848b91;--border:rgba(255,255,255,.1);--grid:rgba(255,255,255,.07);
---accent:#ef6a30;--accent-ink:#f28a5a;--accent-soft:rgba(239,106,48,.15);--on-accent:#ffffff;
+--accent:#ef6a30;--accent-ink:#f28a5a;--accent-soft:rgba(239,106,48,.15);--on-accent:#ffffff;--tab-on:rgba(239,106,48,.2);
 --t-easy:#2fb37b;--t-quality:#ef6a30;--t-long:#3d8ef0;--t-test:#9b8af5;--t-race:#eef0f1;
 --ph-rw:#c4a46e;--ph-base:#3d8ef0;--ph-build:#8a74ea;--ph-peak:#ef6a30;--ph-taper:#2fb37b;
 --good:#2fb37b;--warn:#f0b429;--bad:#ec6b6b;--shadow:none;color-scheme:dark}
@@ -152,7 +152,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* Segmented */
 .seg{display:flex;gap:4px;padding:4px;border-radius:13px;background:var(--surface-2);border:1px solid var(--border);position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:5}
 .seg button{flex:1;min-height:38px;border:0;border-radius:10px;background:none;font-size:13px;font-weight:600;color:var(--text-2);cursor:pointer}
-.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--border),var(--shadow)}
+.seg button.on{background:var(--tab-on);color:var(--text);font-weight:700}
 @media (max-width:420px){.seg{gap:2px;padding:3px}.seg button{flex:1 1 auto;padding:0 5px;font-size:12.5px;min-width:0}}
 /* Week */
 .wk-head{display:flex;align-items:center;gap:10px}
@@ -320,10 +320,22 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
 .mv-acts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.mv-out{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--accent-soft);font-size:13px}.mv-out p{margin:0 0 6px}
 .mv-removed{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:13px;color:var(--text-2)}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent-ink);font:inherit;text-decoration:underline;cursor:pointer}
+/* Paramètres (1.14) */
+.set-back{align-self:flex-start}.set-h{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:6px 2px -6px}
+.set{display:flex;flex-direction:column;padding:4px 18px}.set .tool{padding:14px 0;border-top:1px solid var(--border)}.set .tool:first-child{border-top:0}
+.set .nutri{padding-bottom:14px}
+.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:4px 0 16px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;font-size:11.5px;color:var(--text-2);text-align:center;line-height:1.2}
+.sw i{width:38px;height:38px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(127,127,127,.35)}
+.sw.on i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--text)}.sw.on{color:var(--text);font-weight:700}
+.inst-x{flex:none;width:34px;height:34px;border-radius:10px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
+.install-row{display:flex;align-items:center;gap:6px}.install-row .install{flex:1}
+.cal-top{display:flex;justify-content:flex-end;margin:-4px 0 8px}
 </style>
 
 <header class="top"><div class="top-in">
 <button type="button" class="brand" id="homeBtn" aria-label="Accueil"><span class="logo">PB</span><span>Prépa Builder</span></button>
+<button type="button" class="icon-btn" id="setBtn" aria-label="Paramètres" title="Paramètres">⚙️</button>
 <button type="button" class="btn sm" id="newBtn">Nouveau plan</button>
 </div></header>
 <main class="wrap" id="app"></main>
@@ -1157,12 +1169,8 @@ return `<section class="card plus">
 <details class="gt-guide" id="watchTuto"><summary class="gt-gh"><span class="gt-gi">⌚</span><span class="gt-gt"><b>Sur ma montre, depuis le téléphone</b><small>11 étapes · sans ordinateur</small></span></summary><div class="gt-gb"><div class="gt-seg" role="tablist"><button type="button" class="on" data-gtos="g">Garmin</button><button type="button" data-gtos="a">Apple Watch</button></div><div class="gt-os" data-os="g"><div class="gt-car"><div class="gt-car-top"><span>Étape <b class="gt-cn">1</b> / 11</span><span>glisse ou touche Suivant</span></div><div class="gt-prog"><i class="gt-pg" style="width:9%"></i></div><div class="gt-track"><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g1-accueil.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:8.8%;width:100%;height:auto"><i class="gt-hl up r" style="left:82.1%;top:77.0%;width:15.5%;height:9.0%"><span>Touche ici</span></i></div><p>Ouvre l'app <b>Garmin Connect</b>. Touche <b>Plus</b>, en bas à droite.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g2-plus.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:5.7%;width:100%;height:auto"><i class="gt-hl" style="left:1.0%;top:62.9%;width:98.1%;height:9.7%"><span>Touche ici</span></i></div><p>Touche <b>Entraînement et planification</b>.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g3-planif.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:32.7%;width:100%;height:auto"><i class="gt-hl" style="left:1.0%;top:35.7%;width:98.1%;height:9.5%"><span>Touche ici</span></i></div><p>Touche <b>Entraînements</b>.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g4-entrainements.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:32.3%;width:100%;height:auto"><i class="gt-hl" style="left:1.0%;top:44.7%;width:98.1%;height:9.5%"><span>Touche ici</span></i></div><p>Touche <b>Créer un entraînement</b>.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g5-activite.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:1.4%;width:100%;height:auto"><i class="gt-hl" style="left:1.0%;top:49.4%;width:98.1%;height:9.5%"><span>Touche ici</span></i></div><p>Choisis <b>Course à pied</b>.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g6-editeur.jpg" alt="" loading="lazy" decoding="async" style="height:auto;object-fit:cover;object-position:50% 50.3%;aspect-ratio:4/5"><i class="gt-hl" style="left:3.8%;top:45.0%;width:92.4%;height:9.9%"><span>Touche ici</span></i></div><p>Touche une étape. Règle sa <b>durée</b> (par exemple 15 min, au lieu de « Appui sur touche Lap ») et sa <b>cible</b> : <b>Zone de fréquence cardiaque › Zone 2</b> pour l'échauffement et le retour au calme, <b>Allure</b> avec la fourchette de la séance pour les blocs.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g6-editeur.jpg" alt="" loading="lazy" decoding="async" style="height:auto;object-fit:cover;object-position:50% 100.0%;aspect-ratio:4/5"><i class="gt-hl up r" style="left:51.9%;top:85.0%;width:44.3%;height:5.9%"><span>Touche ici</span></i></div><p>Fractionné ? Touche <b>Ajouter répét.</b> Mets dedans l'effort (8 min) et la récup (2 min), puis le nombre de fois.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g6-editeur.jpg" alt="" loading="lazy" decoding="async" style="height:auto;object-fit:cover;object-position:50% 0.0%;aspect-ratio:4/5"><i class="gt-hl" style="left:21.0%;top:4.6%;width:56.2%;height:13.7%"><span>Touche ici</span></i></div><p>Touche le nom en haut (« Entraînement course à pied (2) ») et remplace-le par celui de la séance, par exemple <b>S2 E1 3x9' @4:40</b>. Puis touche <b>Enregistrer</b>, en haut à droite.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g7-envoi.jpg" alt="" loading="lazy" decoding="async" style="height:auto;object-fit:cover;object-position:50% 0.0%;aspect-ratio:4/5"><i class="gt-hl r" style="left:75.2%;top:9.9%;width:10.5%;height:8.4%"><span>Touche ici</span></i></div><p>Ouvre la séance enregistrée. Touche l'<b>icône d'envoi</b>, en haut à droite, puis choisis ta montre.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g8-synchro.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:32.7%;width:100%;height:auto"><i class="gt-hl r" style="left:68.1%;top:46.0%;width:12.9%;height:9.5%"><span>Touche ici</span></i></div><p>Reviens sur l'accueil et touche le bouton de <b>synchronisation</b>, à côté de ta montre. La séance arrive sur la montre.</p></div><div class="gt-slide"><div class="gt-shot gt-draw"><div class="gt-wt"><div class="gt-wt-face"><span class="gt-wt-k">Entraînements</span><b>Seuil 3 × 8 min</b><span class="gt-wt-o">Faire l'entraînement</span></div><span class="gt-wt-b up">MENU</span><span class="gt-wt-b st">START</span></div><span class="gt-dessin">Dessin</span></div><p>Sur la montre : <b>START</b> › <b>Course</b> › maintiens <b>MENU</b> › <b>Entraînements</b> › ta séance › <b>Faire l'entraînement</b>. <b>START</b> pour partir : la montre te guide.</p></div></div><div class="gt-car-nav"><button type="button" class="btn gt-prev" disabled>‹ Précédent</button><button type="button" class="btn primary gt-next">Suivant ›</button></div></div><details class="gt-hint"><summary>Ça ne marche pas ?</summary><div><span><b>La séance n'arrive pas</b> : ouvre Garmin Connect, la montre à côté, et attends la synchro (ou tire l'écran vers le bas).</span><span><b>Les noms changent un peu</b> selon l'app et la montre : parfois <b>Mes entraînements</b>.</span><span><b>Pas de bouton START</b> : sur certaines montres, c'est <b>GPS</b>.</span></div></details></div><div class="gt-os" data-os="a" hidden><ol class="gt-stp"><li>Sur la montre : app <b>Exercice</b> › <b>Course extérieure</b> › <b>•••</b> › <b>Créer un entraînement</b> › <b>Personnalisé</b>.</li><li>Ajoute l'échauffement, puis les blocs <b>Travail</b> et <b>Récupération</b> avec une alerte d'allure, puis le retour au calme.</li><li>Il faut watchOS 9 ou plus.</li></ol></div></div></details>
 <details class="gt-guide"><summary class="gt-gh"><span class="gt-gi">📅</span><span class="gt-gt"><b>Dans le calendrier de l'iPhone</b><small>3 étapes · toutes les séances à venir</small></span></summary><div class="gt-gb"><ol class="gt-stp"><li>Une seule fois : app Calendrier › Calendriers › <b>Ajouter un calendrier</b>, nomme-le <b>Prépa</b>.</li><li>Télécharge les séances, puis touche <b>Tout ajouter</b> et choisis <b>Prépa</b>.<button type="button" class="btn primary" data-ics="1">📅 Télécharger le calendrier</button></li><li>Séance déplacée ? Supprime le calendrier <b>Prépa</b> (toutes ses séances partent d'un coup), recrée-le, puis télécharge à nouveau.</li></ol></div></details>
 <div class="tool"><div><b>🔗 Partager le plan</b><p class="note">Envoie un lien : la personne retrouve le même plan (sans tes ressentis).</p></div><button type="button" class="btn sm" data-share="1">Partager</button></div>
-<div class="tool"><div><b>🍝 Conseils nutritionnels</b><p class="note">${c.nutri ? 'Activés : le ravitaillement s\'affiche aussi sur les sorties longues.' : 'Je souhaite des conseils pour manger et boire pendant la prépa.'}</p></div><button type="button" class="btn sm ${c.nutri ? '' : 'primary'}" data-nutri="1">${c.nutri ? 'Masquer' : 'Je souhaite'}</button></div>
-${c.nutri ? `<div class="nutri">${NUTRI(D).map(([h, t]) => `<div><b>${h}</b><p>${t}</p></div>`).join('')}<p class="note">Conseils généraux, pas un avis médical. En cas de régime particulier, demande à un professionnel.</p></div>` : ''}
 </section>
 <section class="card" id="course"></section>
-<div class="tool card"><div><b>⚙️ Tout modifier</b><p class="note">Distance, volume, plus longue sortie, nom : rouvre le formulaire complet. Le plan entier est recalculé, tes ressentis restent.</p></div><button type="button" class="btn sm" data-go="edit">Ouvrir</button></div>
-<div class="tool card"><div><b>🗑️ Supprimer ce plan</b><p class="note">Efface ce plan et tes ressentis de cet appareil. Impossible de revenir en arrière.</p></div><button type="button" class="btn sm" data-del="${cur}">Supprimer</button></div>
 <details class="card records"><summary><h2>Mes records</h2><span class="sub">${nRec ? `${nRec} distance${nRec > 1 ? 's' : ''}` : 'aucun pour l\'instant'} · toucher pour voir</span></summary>
 <div class="rec-list">${rows || '<p class="note">Aucun record noté.</p>'}</div>
 <div class="rec-add"><select id="recK" aria-label="Distance">${REC.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><input id="recT" type="text" placeholder="45:30" inputmode="numeric" autocomplete="off" aria-label="Temps"><input id="recD" type="date" value="${key(today)}" aria-label="Date"><button type="button" class="btn sm" data-recadd="1">Noter</button></div>
@@ -1300,7 +1308,7 @@ ${W.repeat ? `<div class="regul up"><b>On refait cette étape</b> · c'est norma
 ${delWarn(P, plan, ci)}
 <div class="sessions">${W.sessions.map((s) => sessionCard(s, P)).join('')}</div>
 ${W.removed && W.removed.length ? `<div class="mv-removed">${W.removed.map((s) => `<span>Supprimée : <b>${esc(s.title)}</b> (${s.origDate.toLocaleDateString('fr-FR', { weekday: 'long' })})</span><button type="button" class="btn sm" data-mvundo="${s.id}">Rétablir</button>`).join('')}</div>` : ''}
-</section>`;
+</section>${instBanner(P)}`;
 } else if (sub === 'cal') {
 const first = new Date(plan.weeks[0].monday.getFullYear(), plan.weeks[0].monday.getMonth(), 1), last = new Date(plan.raceDate.getFullYear(), plan.raceDate.getMonth(), 1);
 const months = []; for (let m = new Date(first); m <= last; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) months.push(m);
@@ -1318,7 +1326,7 @@ if (wk !== lastWk) { const wi = plan.weeks.find((w) => key(w.monday) === wk); li
 const v = P.fb[s.id];
 list += `<button type="button" class="cal-row" style="--c:${typeVar(s.type)}" data-goto="${s.id}"><span class="d">${cap(s.date.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' }))}</span><span class="r"><b>${esc(s.title)}</b><small>${v ? (v === 'ratee' ? '✗ Ratée' : `✓ Faite · ressenti ${FB.find((f) => f[0] === v)[1].toLowerCase()}`) : sMeta(s)}</small></span></button>`;
 });
-body = `<section class="card">
+body = `${P.example ? '' : `<div class="cal-top"><button type="button" class="btn sm" data-sheet="days" aria-expanded="${sheet === 'days'}">Changer mes jours</button></div>`}${sheet === 'days' ? daysSheet(P) : ''}<section class="card">
 <div class="cal-head"><button type="button" class="icon-btn" data-mo="${monthIdx - 1}" ${monthIdx ? '' : 'disabled'} aria-label="Mois précédent">‹</button><h2>${cap(m.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }))}</h2><button type="button" class="icon-btn" data-mo="${monthIdx + 1}" ${monthIdx < months.length - 1 ? '' : 'disabled'} aria-label="Mois suivant">›</button></div>
 <div class="cal-grid">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((x) => `<span class="cal-wd">${x}</span>`).join('')}${cells}</div>
 <div class="legend">${['easy', 'quality', 'long', 'test'].map((t) => `<span><span class="dot" style="--c:${typeVar(t)}"></span>${TYPE[t]}</span>`).join('')}<span>✓ faite</span></div>
@@ -1344,7 +1352,7 @@ body = plusHtml(P, plan, all);
 body = `<section class="card"><h2 style="font-size:18px">Tes allures d'entraînement</h2><p class="sub" style="margin-top:8px">Pas d'allure à viser pour l'instant : cours à une allure où tu peux parler. Tes allures s'afficheront à la fin de la phase course/marche.</p></section>`;
 } else {
 const Pc = plan.P, rows = [['easy', 'Footing', `${fmtPace(Pc.easy - 15)}-${fmtPace(Pc.easy + 15)}`, 'Aisance respiratoire, tu peux parler'], ['long', 'Endurance (sortie longue)', `${fmtPace(Pc.long - 12)}-${fmtPace(Pc.long + 12)}`, 'Un peu plus vite que le footing'], ['quality', 'Seuil', `${fmtPace(Pc.threshold.fast)}-${fmtPace(Pc.threshold.slow)}`, 'Soutenu, tenable environ 1 h'], ['quality', 'Fractionné (allure 5 km)', `${fmtPace(Pc.interval.fast)}-${fmtPace(Pc.interval.slow)}`, 'Dur, répétitions de 3 à 5 min'], ['test', 'VMA', `${fmtPace(Pc.vma.fast)}-${fmtPace(Pc.vma.slow)}`, 'Très vite, répétitions courtes'], ['race', `Allure course (${D.label.toLowerCase()})`, fmtPace(plan.rp), c.noGoal ? `Repère : ${fmtDur(c.goal)}` : `Objectif ${fmtDur(c.goal)}`]];
-body = `<section class="card"><h2 style="font-size:18px">Tes allures d'entraînement</h2><p class="sub">${c.novice ? 'Estimées pour quelqu\'un qui vient de finir la phase course/marche (environ 1 h 15 sur 10 km). Si tu as fait une course ou un test, mets ton chrono dans « Modifier mon objectif ».' : `${c.vma && c.v >= 3 ? `VMA, allure 5 km et seuil calculées à partir de ton test VMA (${fmt1(c.vma)} km/h), le reste à partir de ton ${REF[c.refDist || '10k'][1]} en ${fmtDur(c.refTime ?? c.ref10k)}.` : `Calculées à partir de ton ${REF[c.refDist || '10k'][1]} en ${fmtDur(c.refTime ?? c.ref10k)}.`}`} Refais un chrono et mets-le à jour dans « Modifier mon objectif » pour les recaler.</p>${pacesNote(c, plan)}
+body = `<section class="card"><h2 style="font-size:18px">Tes allures d'entraînement</h2><p class="sub">${c.novice ? 'Estimées pour quelqu\'un qui vient de finir la phase course/marche (environ 1 h 15 sur 10 km). Si tu as fait une course ou un test, mets ton chrono dans Paramètres › Mon objectif.' : `${c.vma && c.v >= 3 ? `VMA, allure 5 km et seuil calculées à partir de ton test VMA (${fmt1(c.vma)} km/h), le reste à partir de ton ${REF[c.refDist || '10k'][1]} en ${fmtDur(c.refTime ?? c.ref10k)}.` : `Calculées à partir de ton ${REF[c.refDist || '10k'][1]} en ${fmtDur(c.refTime ?? c.ref10k)}.`}`} Refais un chrono et mets-le à jour dans « Modifier mon objectif » pour les recaler.</p>${pacesNote(c, plan)}
 <div class="paces">${rows.map(([t, l, v, n]) => `<div class="pace" style="--c:${typeVar(t)}"><span>${l}</span><b class="tnum">${v}</b><small>/km · ${n}</small></div>`).join('')}</div></section>`;
 }
 app.innerHTML = `
@@ -1358,9 +1366,9 @@ ${P.example ? `<div class="example"><span><b>Plan d'exemple.</b> Un semi fictif,
 </div>
 <div class="verdict"><span class="note">Ton objectif</span><span class="pill ${verdict[0]}">${verdict[1]}</span><p style="font-size:14px">${verdict[2]}</p>
 ${next ? `<span class="note" style="margin-top:6px">Prochaine séance</span><button type="button" class="cal-row" style="--c:${typeVar(next.type)}" data-goto="${next.id}"><span class="d">${dDay(next.date)}</span><span class="r"><b>${esc(next.title)}</b><small>${sMeta(next)}</small></span></button>` : ''}
-${P.example ? `<button type="button" class="btn sm" data-go="edit" style="align-self:flex-start;margin-top:4px">Modifier le plan</button>` : `<div class="hero-acts"><button type="button" class="btn sm" data-sheet="days" aria-expanded="${sheet === 'days'}">Changer mes jours</button><button type="button" class="btn sm" data-sheet="goal" aria-expanded="${sheet === 'goal'}">Modifier mon objectif</button></div>`}</div>
+${P.example ? `<button type="button" class="btn sm" data-go="edit" style="align-self:flex-start;margin-top:4px">Modifier le plan</button>` : ''}</div>
 </section>
-${sheet === 'days' ? daysSheet(P) : sheet === 'goal' ? goalSheet(P, D) : ''}
+${sheet === 'goal' ? goalSheet(P, D) : ''}
 ${offer ? `<section class="card shift"><b>Tu as décalé ${TYPE_DE[offer.type]} du ${DOWS[offer.from].toLowerCase()} au ${DOWS[offer.to].toLowerCase()} ${offer.n} fois.</b>
 <div class="daypick ro">${DOWS.map((d, i) => `<span class="${offer.days.includes(i) ? 'on' : ''}${i === offer.longDay ? ' lg' : ''}">${d[0]}</span>`).join('')}</div>
 <p class="note">Passer à ces jours pour la suite du plan, à partir du lundi ${offer.nextMon.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} : ${daysTxt(offer.days, offer.longDay)}. Les semaines passées et celle-ci ne bougent pas.</p>
@@ -1438,14 +1446,52 @@ ${saved.length ? `<h1>Bonjour 👋</h1>${resume}${saved.length > 1 ? `<h2 class=
 <p class="note">Gratuit, sans compte. Ton plan reste enregistré sur cet appareil. On t'a envoyé un plan ? <button type="button" class="linkbtn" data-go="import" aria-expanded="${!!imp}">Importer un lien</button></p>`}
 ${impHtml()}
 </section>
-${standalone ? '' : `<button type="button" class="install" data-go="tuto"><span class="ii">${PLUS}</span><span><b>${isIOS ? 'Installe-la sur ton iPhone' : 'Installer sur l\'écran d\'accueil'}</b><span>Tuto en 5 étapes : l'app s'ouvre comme une vraie, et ton plan reste enregistré.</span></span><span class="go">›</span></button>`}
+${standalone || !saved.length ? '' : `<button type="button" class="install" data-go="tuto"><span class="ii">${PLUS}</span><span><b>${isIOS ? 'Installe-la sur ton iPhone' : 'Installer sur l\'écran d\'accueil'}</b><span>Tuto en 5 étapes : l'app s'ouvre comme une vraie, et ton plan reste enregistré.</span></span><span class="go">›</span></button>`}
 ${saved.length ? '' : `<section class="home-feats">
 <div class="feat"><span class="ic" style="--c:var(--t-quality)">1</span><b>Tes allures</b><span>Calculées à partir d'un chrono récent : footing, seuil, fractionné, allure course.</span></div>
 <div class="feat"><span class="ic" style="--c:var(--t-long)">2</span><b>Ton calendrier</b><span>De 2 à 6 sorties par semaine, les jours de ton choix, jusqu'au jour J.</span></div>
 <div class="feat"><span class="ic" style="--c:var(--t-easy)">3</span><b>Un plan qui s'adapte</b><span>Note chaque séance (facile, dur, ratée…) : la semaine suivante s'allège ou se durcit.</span></div>
 </section>`}`;
 }
-function render() { if (view === 'home' || !plans[cur] && view === 'plan') renderHome(); else if (view === 'plan') renderPlan(); else renderSetup(view === 'edit'); }
+
+// Paramètres (1.14) : réglages du plan ouvert (objectif, nutrition, tout modifier, supprimer) et couleur de l'app.
+let setFrom = 'home', instHidden = false;
+// [nom, fond clair, texte sur le fond, encre claire, fond sombre, texte sombre, encre sombre]. Contraste du texte ≥ 4,5 vérifié par calcul (sauf orange d'origine).
+const COLORS = { orange: ['Orange', '#d9541c', '#ffffff', '#b4430f', '#ef6a30', '#ffffff', '#f28a5a'], framboise: ['Framboise', '#c92a5f', '#ffffff', '#c92a5f', '#ec5c8c', '#14171a', '#ec5c8c'], safran: ['Safran', '#e0a100', '#14171a', '#916800', '#f5c242', '#14171a', '#f5c242'], sauge: ['Sauge', '#4f7a5f', '#ffffff', '#4f7a5f', '#8fbf9f', '#14171a', '#8fbf9f'], canard: ['Bleu canard', '#0e7c86', '#ffffff', '#0e7c86', '#2fb3bd', '#14171a', '#2fb3bd'], azur: ['Azur', '#0369a1', '#ffffff', '#0369a1', '#38bdf8', '#14171a', '#38bdf8'], nuit: ['Bleu nuit', '#1e3a8a', '#ffffff', '#1e3a8a', '#7896e0', '#14171a', '#7896e0'], indigo: ['Indigo', '#4f46e5', '#ffffff', '#4f46e5', '#8b85f5', '#14171a', '#8b85f5'], prune: ['Prune', '#7b2d6b', '#ffffff', '#7b2d6b', '#c86fb5', '#14171a', '#c86fb5'], onyx: ['Onyx', '#111315', '#ffffff', '#111315', '#eef0f1', '#14171a', '#eef0f1'] };
+const colorKey = () => { const k = store.get('pb.color', 'orange'); return COLORS[k] ? k : 'orange'; };
+const paintAccent = () => { const k = colorKey(), c = COLORS[k]; let el = document.getElementById('pbAccent');
+if (!el) { el = document.createElement('style'); el.id = 'pbAccent'; document.head.appendChild(el); }
+if (k === 'orange') { el.textContent = ''; return; }
+const v = (fill, on, ink, dark) => `--accent:${fill};--accent-ink:${ink};--on-accent:${on};--accent-soft:${fill}${dark ? '26' : '1c'};--tab-on:${k === 'onyx' ? (dark ? 'rgba(255,255,255,.12)' : 'rgba(15,25,35,.08)') : fill + (dark ? '33' : '59')}`;
+const L = v(c[1], c[2], c[3], false), Dk = v(c[4], c[5], c[6], true);
+el.textContent = `:root{${L}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${Dk}}}:root[data-theme="dark"]{${Dk}}`; };
+paintAccent();
+const instBanner = (P) => (standalone || P.example || instHidden || store.get('pb.instX', 0) >= 2 ? '' : `<div class="install-row"><button type="button" class="install" data-go="tuto"><span class="ii">${PLUS}</span><span><b>Ajoute l'app à ton écran d'accueil</b><span>Ton plan s'ouvre d'un geste, comme une vraie app, même sans réseau. Tuto en 5 étapes.</span></span></button><button type="button" class="inst-x" data-instx="1" aria-label="Masquer">×</button></div>`);
+function renderSettings() {
+const P = setFrom === 'plan' ? plans[cur] : null, k = colorKey();
+let planPart = '';
+if (P && !P.example) { const c = P.cfg, D = distOf(c), v = verdictOf(c, D);
+planPart = `<h2 class="set-h">Ce plan · ${esc(c.name || D.label)}</h2>
+${sheet === 'goal' ? goalSheet(P, D) : ''}
+<section class="card set">
+<div class="tool"><div><b>🎯 Mon objectif</b><p class="note">${c.noGoal ? 'Terminer en forme' : fmtDur(c.goal)} · <span class="pill ${v[0]}">${v[1]}</span></p></div><button type="button" class="btn sm" data-sheet="goal" aria-expanded="${sheet === 'goal'}">Modifier</button></div>
+<div class="tool"><div><b>🍝 Conseils nutritionnels</b><p class="note">${c.nutri ? 'Activés : le ravitaillement s\'affiche aussi sur les sorties longues.' : 'Je souhaite des conseils pour manger et boire pendant la prépa.'}</p></div><button type="button" class="btn sm ${c.nutri ? '' : 'primary'}" data-nutri="1">${c.nutri ? 'Masquer' : 'Je souhaite'}</button></div>
+${c.nutri ? `<div class="nutri">${NUTRI(D).map(([h, t]) => `<div><b>${h}</b><p>${t}</p></div>`).join('')}<p class="note">Conseils généraux, pas un avis médical. En cas de régime particulier, demande à un professionnel.</p></div>` : ''}
+
+<div class="tool"><div><b>✏️ Tout modifier</b><p class="note">Distance, volume, plus longue sortie, nom : rouvre le formulaire complet. Le plan entier est recalculé, tes ressentis restent.</p></div><button type="button" class="btn sm" data-go="edit">Ouvrir</button></div>
+<div class="tool"><div><b>🗑️ Supprimer ce plan</b><p class="note">Efface ce plan et tes ressentis de cet appareil. Impossible de revenir en arrière.</p></div><button type="button" class="btn sm" data-del="${cur}">Supprimer</button></div>
+</section>`; }
+app.innerHTML = `<button type="button" class="btn sm set-back" data-go="back">‹ Retour</button>
+<h1 style="font-size:26px">Paramètres</h1>
+${planPart}
+<h2 class="set-h">L'app</h2>
+<section class="card set">
+<div class="tool" style="border-top:0"><div><b>🎨 Couleur de l'app</b><p class="note">Pour tous tes plans. Les couleurs des séances ne changent pas.</p></div></div>
+<div class="swatches" role="radiogroup" aria-label="Couleur de l'app">${Object.entries(COLORS).map(([key, c]) => `<button type="button" class="sw${key === k ? ' on' : ''}" role="radio" aria-checked="${key === k}" data-color="${key}" style="--c:${c[1]}"><i></i>${c[0]}</button>`).join('')}</div>
+${standalone ? '' : `<div class="tool"><div><b>📲 Installer sur l'écran d'accueil</b><p class="note">Tuto en 5 étapes : l'app s'ouvre comme une vraie.</p></div><button type="button" class="btn sm" data-go="tuto">Voir</button></div>`}
+</section>`;
+sheetUi(); }
+function render() { if (view === 'settings') renderSettings(); else if (view === 'home' || !plans[cur] && view === 'plan') renderHome(); else if (view === 'plan') renderPlan(); else renderSetup(view === 'edit'); }
 
 // Déplacer depuis le calendrier : appui long (iPhone), ctrl-clic ou glisser-déposer (ordinateur), puis le nouveau jour.
 let calPick = null, calSkipClick = false, calTimer = null;
@@ -1553,10 +1599,13 @@ if (d.go === 'new') { goTo('new'); return; }
 if (d.go === 'edit') { goTo('edit'); return; }
 if (d.go === 'plan') { view = 'plan'; render(); return; }
 if (d.go === 'tuto') { openTuto(); return; }
+if (d.go === 'back') { sheet = null; goTo(setFrom === 'plan' && plans[cur] ? 'plan' : 'home'); return; }
+if (d.color) { store.set('pb.color', d.color); paintAccent(); render(); return; }
+if (d.instx) { const n = store.get('pb.instX', 0) + 1; store.set('pb.instX', n); instHidden = true; render(); return; }
 if (d.go === 'home') { goTo('home'); return; }
 if (d.go === 'example') { makeExample(); save(); sub = 'week'; weekIdx = monthIdx = null; goTo('plan'); return; }
 if (d.open) { sheet = null; cur = d.open; save(); sub = 'week'; weekIdx = monthIdx = null; goTo('plan'); return; }
-if (d.del) { if (t.dataset.confirm) { delete plans[d.del]; if (cur === d.del) { cur = mine()[0] || null; view = 'home'; } save(); render(); } else { t.dataset.confirm = '1'; t.textContent = 'Confirmer ?'; t.classList.add('danger'); } }
+if (d.del) { if (t.dataset.confirm) { delete plans[d.del]; if (cur === d.del) { cur = mine()[0] || null; view = 'home'; } if (view === 'settings') view = 'home'; save(); render(); window.scrollTo(0, 0); } else { t.dataset.confirm = '1'; t.textContent = 'Confirmer ?'; t.classList.add('danger'); } }
 });
 app.addEventListener('input', (e) => { if (e.target.closest('#sheet')) sheetUi();
 // Ressenti écrit : enregistré au fil de la frappe, sans redessiner la page (le curseur reste en place).
@@ -1568,6 +1617,7 @@ P.held = { ...(P.held || {}) }; if (e.target.value.trim() === '') delete P.held[
 e.target.setCustomValidity(''); save(); render(); } });
 document.getElementById('homeBtn').addEventListener('click', () => { goTo('home'); });
 document.getElementById('newBtn').addEventListener('click', () => { goTo('new'); });
+document.getElementById('setBtn').addEventListener('click', () => { sheet = null; if (view !== 'settings') setFrom = view; goTo('settings'); });
 render();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (/^#p=/.test(location.hash)) { const c = readShared(location.hash); history.replaceState(null, '', location.pathname + location.search); setTimeout(() => importShared(c), 300); }
