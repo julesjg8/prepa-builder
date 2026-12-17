@@ -21,8 +21,12 @@
 .cal-s[data-calmv]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.picking .cal-d:not(.drop):not(.out){opacity:.45}.cal-d.drop{outline:2px dashed var(--accent);outline-offset:-2px;cursor:pointer}.cal-s.picked{box-shadow:0 0 0 2px var(--accent)}.cal-pick{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:var(--accent-soft);font-size:13px}.cal-pick b{color:var(--text)}
 </style>
 <title>Prépa Builder</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Polices servies par le site lui-même (pas de Google Fonts : aucune adresse IP envoyée à Google). Licence OFL, voir fonts/LICENCES.txt. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/space-grotesk-latin.woff2) format('woff2')}
+</style>
 <style>
 /* Layout: one column app, sticky header, segmented views. Orange = effort, one color per session type. */
 :root{
@@ -75,6 +79,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:17px;flex:1;min-width:0}
 .logo{width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:13px}
 .wrap{padding-block:18px 64px;display:flex;flex-direction:column;gap:16px}
+.legal-foot{padding-block:0 32px;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:13px}.legal-foot a{color:var(--muted)}#app{padding-bottom:24px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}
 .eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--accent-ink)}
 .sub,.note{color:var(--muted);font-size:13px}
@@ -356,7 +361,127 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
 <button type="button" class="icon-btn" id="setBtn" aria-label="Paramètres" title="Paramètres">⚙️</button>
 <button type="button" class="btn sm" id="newBtn">Nouveau plan</button>
 </div></header>
+<div class="xf-bar wrap" id="xfBar" hidden><div class="xf-bar-in"><span><b>Prépa Builder change d'adresse.</b> Emporte tes plans, tes ressentis et tes records sur la nouvelle en un geste.</span><button type="button" class="btn sm primary" data-xf="move">Transférer mes plans</button></div></div>
 <main class="wrap" id="app"></main>
+<footer class="legal-foot wrap"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html#sante">Avertissement santé</a></footer>
+<script>
+// Transfert et sauvegarde (1.16) : tout ce que l'app garde sur l'appareil (clés « pb. »)
+// part dans un lien « #t= » (changement d'adresse du site) ou dans un fichier de sauvegarde.
+// À l'arrivée : contrôle strict, puis fusion sans jamais écraser un plan plus avancé.
+(function () {
+'use strict';
+// Ancienne et nouvelle adresse du site. Remplir NEW_SITE quand le nom de domaine est prêt
+// (ex. 'https://prepabuilder.fr/') : le bandeau « Transférer mes plans » s'affiche alors sur l'ancienne.
+var OLD_HOST = 'julesjg8.github.io';
+var NEW_SITE = '';
+
+var KEY_OK = /^pb\.[\w.:-]{1,80}$/, ID_OK = /^[\w.:-]{1,80}$/, MAX = 5e6;
+var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var readAll = function () { var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (KEY_OK.test(k)) { try { o[k] = JSON.parse(localStorage.getItem(k)); } catch (e) { /* valeur illisible : ignorée */ } } } } catch (e) { /* stockage indisponible */ } return o; };
+var get = function (k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } };
+var put = function (k, v) { localStorage.setItem(k, JSON.stringify(v)); };
+var mine = function (plans) { return Object.keys(plans || {}).filter(function (k) { return plans[k] && !plans[k].example; }); };
+
+// Nettoie une valeur reçue de l'extérieur : clés d'objet sûres, textes sans balises, profondeur limitée.
+// Textes libres (nom du plan, ressentis) : l'app les échappe à l'affichage, on y garde apostrophes et guillemets.
+var clean = function (v, depth, free) {
+  if (depth > 12) return null;
+  if (typeof v === 'string') { v = v.slice(0, 2000).replace(/[<>`]/g, ''); return free ? v : v.replace(/'/g, '’').replace(/"/g, '”'); }
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  if (typeof v === 'boolean' || v === null) return v;
+  if (Array.isArray(v)) return v.slice(0, 50000).map(function (x) { return clean(x, depth + 1); });
+  if (typeof v === 'object') { var o = {}; Object.keys(v).forEach(function (k) { if (ID_OK.test(k)) o[k] = clean(v[k], depth + 1, free || k === 'notes' || k === 'name'); }); return o; }
+  return null;
+};
+var validPlan = function (p) { return p && typeof p === 'object' && p.cfg && typeof p.cfg === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(p.cfg.raceDate || '') && /^\d{4}-\d{2}-\d{2}$/.test(p.cfg.start || '')
+  && (/^(5k|10k|semi|marathon)$/.test(p.cfg.dist) || p.cfg.dist === 'autre' && p.cfg.km >= 3 && p.cfg.km <= 50); };
+var progress = function (p) { return Object.keys(p.fb || {}).length + Object.keys(p.held || {}).length; };
+
+// Fusion : ajoute ce qui manque, garde la version la plus avancée d'un même plan, le meilleur record.
+var merge = function (data) {
+  var n = 0, inPlans = data['pb.plans'] || {}, plans = get('pb.plans') || {};
+  Object.keys(inPlans).forEach(function (id) { var p = inPlans[id]; if (!validPlan(p) || p.example) return;
+    if (!plans[id] || progress(p) > progress(plans[id])) { plans[id] = p; n++; } });
+  put('pb.plans', plans);
+  if (!get('pb.cur') && data['pb.cur'] && plans[data['pb.cur']]) put('pb.cur', data['pb.cur']);
+  var inRec = data['pb.records'];
+  if (inRec && typeof inRec === 'object') { var rec = get('pb.records') || {};
+    Object.keys(inRec).forEach(function (k) { var r = inRec[k]; if (r && isFinite(r.t) && /^\d{4}-\d{2}-\d{2}$/.test(r.d || '') && (!rec[k] || r.t < rec[k].t)) rec[k] = { t: r.t, d: r.d }; });
+    put('pb.records', rec); }
+  Object.keys(data).forEach(function (k) { if (k === 'pb.plans' || k === 'pb.cur' || k === 'pb.records') return; if (get(k) == null) put(k, data[k]); });
+  return n;
+};
+var accept = function (payload) {
+  if (!payload || typeof payload !== 'object' || payload.app !== 'prepa-builder' || !payload.data || typeof payload.data !== 'object') return null;
+  var d = {}; Object.keys(payload.data).forEach(function (k) { if (KEY_OK.test(k)) d[k] = clean(payload.data[k], 0); });
+  return d;
+};
+var pack = function () { return { app: 'prepa-builder', v: 1, at: new Date().toISOString().slice(0, 10), data: readAll() }; };
+
+// Lien « #t= » : JSON compressé quand le navigateur sait le faire (z.), sinon brut (j.), en base64 adaptée aux liens.
+var b64 = function (bytes) { var s = ''; for (var i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+var unb64 = function (t) { var s = atob(t.replace(/-/g, '+').replace(/_/g, '/')), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; };
+var pipe = function (bytes, stream) { return new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer().then(function (a) { return new Uint8Array(a); }); };
+var encode = function (obj) { var raw = new TextEncoder().encode(JSON.stringify(obj));
+  if (typeof CompressionStream === 'function') return pipe(raw, new CompressionStream('deflate-raw')).then(function (z) { return 'z.' + b64(z); }).catch(function () { return 'j.' + b64(raw); });
+  return Promise.resolve('j.' + b64(raw)); };
+var decode = function (t) { var m = /^([zj])\.([A-Za-z0-9_-]+)$/.exec(t); if (!m || m[2].length > MAX) return Promise.reject(new Error('lien'));
+  var bytes = unb64(m[2]);
+  var p = m[1] === 'z' ? (typeof DecompressionStream === 'function' ? pipe(bytes, new DecompressionStream('deflate-raw')) : Promise.reject(new Error('navigateur'))) : Promise.resolve(bytes);
+  return p.then(function (b) { if (b.length > MAX) throw new Error('taille'); return JSON.parse(new TextDecoder().decode(b)); }); };
+var transferLink = function () { return encode(pack()).then(function (t) { return NEW_SITE + '#t=' + t; }); };
+
+// Fenêtre dans la page (pas de fenêtre système).
+var css = '.xf-ov{position:fixed;inset:0;z-index:200;background:rgba(10,12,14,.5);display:grid;place-items:center;padding:16px}.xf-box{width:100%;max-width:420px;background:var(--surface);color:var(--text-2);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 16px 48px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px}.xf-box h2{font-size:20px;color:var(--text)}.xf-box p{margin:0;font-size:15px}.xf-acts{display:flex;flex-direction:column;gap:8px}.xf-acts .btn{width:100%;justify-content:center}.xf-box .err{margin:0}'
+  + '.xf-bar{padding-top:12px;padding-bottom:0}.xf-bar-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;border:1px solid var(--accent);background:var(--accent-soft);font-size:14px;color:var(--text-2)}.xf-bar-in b{color:var(--text)}.xf-bar-in span{flex:1 1 240px}';
+var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+var box = null;
+var close = function () { if (box) { box.remove(); box = null; } };
+var show = function (html) { close(); box = document.createElement('div'); box.className = 'xf-ov'; box.innerHTML = '<div class="xf-box" role="dialog" aria-modal="true">' + html + '</div>'; document.body.appendChild(box); var f = box.querySelector('.btn'); if (f) f.focus(); };
+var done = function (n) { show('<h2>C’est fait ✅</h2><p>' + (n ? n + (n > 1 ? ' plans récupérés' : ' plan récupéré') + ', avec tes ressentis et tes records.' : 'Tout était déjà à jour sur cet appareil.') + '</p><div class="xf-acts"><button type="button" class="btn primary" data-xf="reload">Voir mes plans</button></div>'); };
+var fail = function (msg) { show('<h2>Impossible de récupérer les plans</h2><p class="err">' + esc(msg) + '</p><p class="note">Sur l’ancienne adresse, tu peux aussi passer par Paramètres › Sauvegarder mes plans, puis Restaurer ici.</p><div class="xf-acts"><button type="button" class="btn" data-xf="close">Fermer</button></div>'); };
+var pending = null, moveUrl = '';
+var offer = function (payload, how) {
+  var d = accept(payload); if (!d) { fail('Ce ' + how + ' ne vient pas de Prépa Builder ou est incomplet.'); return; }
+  var ids = mine(d['pb.plans']).filter(function (id) { return validPlan(d['pb.plans'][id]); });
+  if (!ids.length) { fail('Ce ' + how + ' ne contient aucun plan.'); return; }
+  pending = d;
+  show('<h2>Récupérer tes plans ?</h2><p>' + ids.length + (ids.length > 1 ? ' plans trouvés' : ' plan trouvé') + ' (' + ids.map(function (id) { var c = d['pb.plans'][id].cfg; return esc(c.name || c.dist); }).join(', ') + '), avec tes ressentis et tes records.</p><p class="note">Les plans déjà sur cet appareil sont gardés : rien n’est effacé.</p><div class="xf-acts"><button type="button" class="btn primary" data-xf="merge">Récupérer</button><button type="button" class="btn" data-xf="close">Annuler</button></div>');
+};
+var fromLink = function (txt) { var m = /#t=([A-Za-z0-9_.-]+)/.exec(String(txt)); if (!m) return false;
+  decode(m[1]).then(function (p) { offer(p, 'lien'); }, function (e) { fail(e && e.message === 'navigateur' ? 'Ton navigateur est trop ancien pour ce lien. Utilise plutôt la sauvegarde en fichier.' : 'Le lien est incomplet. Copie-le en entier.'); });
+  return true; };
+var save = function () { var p = pack(); if (!mine(p.data['pb.plans']).length) { fail('Aucun plan à sauvegarder sur cet appareil.'); return; }
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(p)], { type: 'application/json' })); a.download = 'prepa-builder-sauvegarde-' + p.at + '.json';
+  document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
+var load = function () { var i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json'; i.hidden = true; document.body.appendChild(i);
+  i.addEventListener('change', function () { var f = i.files && i.files[0]; i.remove(); if (!f) return; if (f.size > MAX) { fail('Fichier trop lourd.'); return; }
+    f.text().then(function (t) { var p; try { p = JSON.parse(t); } catch (e) { fail('Ce fichier n’est pas une sauvegarde Prépa Builder.'); return; } offer(p, 'fichier'); }); });
+  i.click(); };
+var move = function () { transferLink().then(function (url) { moveUrl = url;
+  show('<h2>Transférer mes plans</h2><p>Ouvre la nouvelle adresse : tes plans, ressentis et records y sont copiés. Ils restent aussi ici.</p><div class="xf-acts"><button type="button" class="btn primary" data-xf="go">Ouvrir la nouvelle adresse</button><button type="button" class="btn" data-xf="copy">Copier le lien de transfert</button><button type="button" class="btn" data-xf="save">Télécharger une sauvegarde</button><button type="button" class="btn" data-xf="close">Plus tard</button></div><p class="note">App installée sur l’écran d’accueil ? Copie le lien, installe l’app depuis la nouvelle adresse, puis colle-le dans « Importer un lien ».</p>'); }); };
+
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-xf],[data-imp="go"]'); if (!b) return;
+  if (b.dataset.imp === 'go') { var inp = document.getElementById('impL'); if (inp && /#t=/.test(inp.value) && fromLink(inp.value)) { e.preventDefault(); e.stopImmediatePropagation(); } return; }
+  var a = b.dataset.xf;
+  if (a === 'close') close();
+  else if (a === 'reload') { close(); location.reload(); }
+  else if (a === 'merge') { try { var n = merge(pending); pending = null; done(n); } catch (err) { fail('Plus de place sur cet appareil, ou navigation privée.'); } }
+  else if (a === 'save') save();
+  else if (a === 'load') load();
+  else if (a === 'move') move();
+  else if (a === 'go') location.href = moveUrl;
+  else if (a === 'copy') { var url = moveUrl; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { b.textContent = 'Lien copié ✓'; }, function () { b.insertAdjacentHTML('afterend', '<input class="share-l" readonly aria-label="Lien de transfert" value="' + esc(url) + '">'); b.nextElementSibling.select(); }); }
+}, true);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box) close(); });
+
+// Arrivée par un lien de transfert, et bandeau sur l'ancienne adresse.
+if (/^#t=/.test(location.hash)) { var h = location.hash; history.replaceState(null, '', location.pathname + location.search); setTimeout(function () { fromLink(h); }, 300); }
+if (NEW_SITE && location.hostname === OLD_HOST) document.getElementById('xfBar').hidden = false;
+window.PBTransfer = { pack: pack, encode: encode, decode: decode, accept: accept, merge: merge };
+})();
+</script>
 
 <script>
 // Parcours de la course : import d'un .gpx, carte et profil en SVG, téléchargement et partage.
@@ -1476,7 +1601,8 @@ ${saved.length ? `<h1>Bonjour 👋</h1>${resume}${saved.length > 1 ? `<h2 class=
 <h1>Ton plan d'entraînement sur mesure, en 2 minutes</h1>
 <p class="home-sub">Réponds à quelques questions sur ta course et ton niveau : le plan se construit semaine par semaine, avec des allures calculées pour toi, et s'ajuste ensuite à tes ressentis.</p>
 <div class="home-cta"><button type="button" class="btn primary lg" data-go="new">Créer mon plan d'entraînement</button><button type="button" class="btn" data-go="example">Voir un exemple</button></div>
-<p class="note">Gratuit, sans compte. Ton plan reste enregistré sur cet appareil. On t'a envoyé un plan ? <button type="button" class="linkbtn" data-go="import" aria-expanded="${!!imp}">Importer un lien</button></p>`}
+<p class="note">Gratuit, sans compte. Ton plan reste enregistré sur cet appareil. On t'a envoyé un plan ? <button type="button" class="linkbtn" data-go="import" aria-expanded="${!!imp}">Importer un lien</button></p>
+<p class="note">Avant de te lancer, surtout après une longue pause ou en cas de souci de santé, demande l'avis de ton médecin. <a href="mentions-legales.html#sante">Avertissement santé</a></p>`}
 ${impHtml()}
 </section>
 ${standalone || !saved.length ? '' : `<button type="button" class="install" data-go="tuto"><span class="ii">${PLUS}</span><span><b>${isIOS ? 'Installe-la sur ton iPhone' : 'Installer sur l\'écran d\'accueil'}</b><span>Tuto en 5 étapes : l'app s'ouvre comme une vraie, et ton plan reste enregistré.</span></span><span class="go">›</span></button>`}
@@ -1546,7 +1672,10 @@ ${planPart}
 <div class="tool" style="border-top:0"><div><b>🎨 Couleur de l'app</b><p class="note">Pour tous tes plans. Les couleurs des séances ne changent pas.</p></div></div>
 <div class="swatches" role="radiogroup" aria-label="Couleur de l'app">${Object.entries(COLORS).map(([key, c]) => `<button type="button" class="sw${key === k ? ' on' : ''}" role="radio" aria-checked="${key === k}" data-color="${key}" style="--c:${c[1]}"><i></i>${c[0]}</button>`).join('')}</div>
 ${standalone ? '' : `<div class="tool"><div><b>📲 Installer sur l'écran d'accueil</b><p class="note">Tuto en 5 étapes : l'app s'ouvre comme une vraie.</p></div><button type="button" class="btn sm" data-go="tuto">Voir</button></div>`}
-</section>`;
+<div class="tool"><div><b>💾 Sauvegarder mes plans</b><p class="note">Un fichier avec tous tes plans, ressentis et records, à garder si tu changes de téléphone.</p></div><button type="button" class="btn sm" data-xf="save">Télécharger</button></div>
+<div class="tool"><div><b>📂 Restaurer une sauvegarde</b><p class="note">Ajoute les plans d'un fichier de sauvegarde. Ceux déjà ici sont gardés.</p></div><button type="button" class="btn sm" data-xf="load">Choisir le fichier</button></div>
+</section>
+<p class="note" style="text-align:center">Plans d'entraînement généraux, pas un avis médical.</p>`;
 sheetUi(); }
 function render() { if (view === 'settings') renderSettings(); else if (view === 'home' || !plans[cur] && view === 'plan') renderHome(); else if (view === 'plan') renderPlan(); else renderSetup(view === 'edit'); }
 
