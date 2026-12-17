@@ -201,7 +201,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .steps .t{color:var(--text-2);font-size:12px;grid-column:1 / -1}
 .fb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:10px;border-top:1px solid var(--grid)}
 .fb .q{width:100%;font-size:12px;color:var(--muted)}
-.z2{display:inline-block;font-size:11px;font-weight:700;line-height:1.5;padding:0 6px;margin-right:6px;border-radius:6px;background:color-mix(in srgb,var(--t-easy) 22%,transparent);color:var(--text)}
+.steps .t .z2{margin:0 0 0 6px}.z2{display:inline-block;font-size:11px;font-weight:700;line-height:1.5;padding:0 6px;margin-right:6px;border-radius:6px;background:color-mix(in srgb,var(--t-easy) 22%,transparent);color:var(--text)}
 .vt,.held{width:100%;display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .vt .u,.held .u{align-self:center;color:var(--muted);font-size:13px}
 .vt input,.held input{padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:16px}
@@ -1070,7 +1070,7 @@ const Z2 = '<span class="z2">Zone 2</span>';
 const isAcc = (s) => s.repeat && s.steps[0].name === 'Accélération';
 const subTxt = (x) => `${esc(x.name)} ${durTxt(x.dur)}${x.target ? ` à <span class="tnum">${tgtTxt(x.target)}</span>` : x.note ? ` ${esc(x.note)}` : ''}`;
 const tgtOf = (s) => (s.repeat ? s.steps[0].target : s.target);
-const stepsHtml = (steps) => { const cand = steps.some(isZ2) ? steps.filter((s) => !isZ2(s) && !isAcc(s)) : [];
+const stepsHtml = (steps) => { const cand = steps.some(isZ2) ? steps.filter((s) => !isZ2(s) && !isAcc(s) && s.kind !== 'drill' && s.kind !== 'rest') : [];
 const core = cand.reduce((b, s) => (!b || (tgtOf(s) && (!tgtOf(b) || tgtOf(s).fast < tgtOf(b).fast)) ? s : b), null);
 return steps.map((s) => { if (isAcc(s)) { const [a, r] = s.steps; return `<li class="acc"><span>puis ${s.repeat} accélérations de ${durTxt(a.dur)}${a.note ? `, ${esc(a.note === 'progressive' ? 'progressives' : a.note)}` : ''}${r ? ` · ${durTxt(r.dur)}${r.note ? ` ${esc(r.note)}` : ''} entre chaque` : ''}</span></li>`; }
 if (s === core) { const k = 'Cœur de la séance';
@@ -1078,7 +1078,7 @@ if (s.repeat) { const [m, ...rest] = s.steps; return `<li class="core"><span cla
 return `<li class="core"><span class="k">${k}</span><b>${esc(s.name)}</b><span class="big tnum">${durTxt(s.dur)}</span>${s.target || s.note ? `<span class="sub">${s.target ? `<span class="tnum">${tgtTxt(s.target)}</span>` : cap(esc(s.note))}</span>` : ''}</li>`; }
 return s.repeat
 ? `<li class="rep"><span class="x">${s.repeat} fois</span>${s.steps.map((x) => `<span>${esc(x.name)} · ${durTxt(x.dur)}${x.target ? ` · <span class="tnum">${tgtTxt(x.target)}</span>` : x.note ? ` · ${esc(x.note)}` : ''}</span>`).join('')}</li>`
-: `<li><span>${isZ2(s) ? Z2 : ''}${esc(s.name)}${s.note ? ` <span class="note">(${esc(s.note)})</span>` : ''}</span><span class="tnum">${durTxt(s.dur)}</span>${s.target ? `<span class="t tnum">${isZ2(s) ? `Facile, tu peux parler · environ ${tgtTxt(s.target)}` : tgtTxt(s.target)}</span>` : ''}</li>`; }).join(''); };
+: `<li><span>${esc(s.name)}${s.note ? ` <span class="note">(${esc(s.note)})</span>` : ''}</span><span class="tnum">${durTxt(s.dur)}</span>${s.target ? `<span class="t tnum">${isZ2(s) ? `Facile, tu peux parler · <span style="white-space:nowrap">environ ${tgtTxt(s.target)}${Z2}</span>` : tgtTxt(s.target)}</span>` : ''}</li>`; }).join(''); };
 const FB = [['facile', 'Facile'], ['bien', 'Bien'], ['dur', 'Dur'], ['ratee', 'Ratée']];
 let PL = null;
 // Séances déplacées : P.moves = { idSéance: index du jour dans la semaine (0 = lundi) }. L'id ne change pas, les ressentis suivent.
