@@ -1,8 +1,7 @@
 Polices incluses dans Prépa Builder
 
-- Inter (fonts/inter-latin.woff2) : Copyright The Inter Project Authors (https://github.com/rsms/inter)
 - Space Grotesk (fonts/space-grotesk-latin.woff2) : Copyright The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
 
-Les deux polices sont distribuées sous licence SIL Open Font License 1.1 :
+Elle est distribuée sous licence SIL Open Font License 1.1 :
 https://openfontlicense.org
-Elles peuvent être utilisées, intégrées et redistribuées librement, y compris dans un produit commercial.
+Elle peut être utilisée, intégrée et redistribuée librement, y compris dans un produit commercial.

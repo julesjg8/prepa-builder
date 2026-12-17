@@ -2,7 +2,7 @@
 // sans réseau, on sert la copie gardée sur le téléphone.
 const CACHE = 'prepa-builder';
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', 'manifest.json', 'icon-180.png', 'icon-192.png', 'fonts/inter-latin.woff2', 'fonts/space-grotesk-latin.woff2', 'legal.css', 'mentions-legales.html', 'confidentialite.html'])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', 'manifest.json', 'icon-180.png', 'icon-192.png', 'fonts/space-grotesk-latin.woff2', 'legal.css', 'mentions-legales.html', 'confidentialite.html'])).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {
