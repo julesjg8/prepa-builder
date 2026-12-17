@@ -194,6 +194,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .steps{list-style:none;margin:4px 0 0;padding:10px 0 0;border-top:1px solid var(--grid);display:flex;flex-direction:column;gap:6px}
 .steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:13px}
 .steps li.rep{grid-template-columns:1fr;background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:6px;padding:8px}
+.steps li.acc{grid-template-columns:1fr;color:var(--muted);font-size:12px;padding-left:10px;border-left:2px solid var(--grid);margin:-2px 0 0 2px}
+.steps li.core{background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:10px;padding:10px 12px;font-size:14px;align-items:baseline}
+.steps .core .k{grid-column:1 / -1;font-size:12px;font-weight:700;color:var(--c)}.steps .core b,.steps .core .big{font-size:15px;font-weight:700}.steps .core .sub{grid-column:1 / -1;font-size:13px;color:var(--text-2)}
 .steps .x{font-weight:700;font-size:12px;color:var(--accent-ink)}
 .steps .t{color:var(--text-2);font-size:12px;grid-column:1 / -1}
 .fb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:10px;border-top:1px solid var(--grid)}
@@ -1063,9 +1066,19 @@ const durTxt = (d) => (d.type === 'time' ? (d.s < 60 ? `${d.s} s` : d.s % 60 ? `
 const tgtTxt = (t) => (t ? `${fmtPace(t.fast)}-${fmtPace(t.slow)}/km` : '');
 const isZ2 = (s) => s.kind === 'warmup' || s.kind === 'cooldown';
 const Z2 = '<span class="z2">Zone 2</span>';
-const stepsHtml = (steps) => steps.map((s) => s.repeat
+// 1.18 : le cœur de la séance est encadré ; les accélérations d'échauffement deviennent une ligne discrète.
+const isAcc = (s) => s.repeat && s.steps[0].name === 'Accélération';
+const subTxt = (x) => `${esc(x.name)} ${durTxt(x.dur)}${x.target ? ` à <span class="tnum">${tgtTxt(x.target)}</span>` : x.note ? ` ${esc(x.note)}` : ''}`;
+const tgtOf = (s) => (s.repeat ? s.steps[0].target : s.target);
+const stepsHtml = (steps) => { const cand = steps.some(isZ2) ? steps.filter((s) => !isZ2(s) && !isAcc(s)) : [];
+const core = cand.reduce((b, s) => (!b || (tgtOf(s) && (!tgtOf(b) || tgtOf(s).fast < tgtOf(b).fast)) ? s : b), null);
+return steps.map((s) => { if (isAcc(s)) { const [a, r] = s.steps; return `<li class="acc"><span>puis ${s.repeat} accélérations de ${durTxt(a.dur)}${a.note ? `, ${esc(a.note === 'progressive' ? 'progressives' : a.note)}` : ''}${r ? ` · ${durTxt(r.dur)}${r.note ? ` ${esc(r.note)}` : ''} entre chaque` : ''}</span></li>`; }
+if (s === core) { const k = 'Cœur de la séance';
+if (s.repeat) { const [m, ...rest] = s.steps; return `<li class="core"><span class="k">${k} · ${s.repeat} fois</span><b>${esc(m.name)} ${durTxt(m.dur)}</b><span class="big tnum">${m.target ? tgtTxt(m.target) : ''}</span>${rest.length ? `<span class="sub">${rest.map(subTxt).join(' · ')} entre chaque</span>` : ''}</li>`; }
+return `<li class="core"><span class="k">${k}</span><b>${esc(s.name)}</b><span class="big tnum">${durTxt(s.dur)}</span>${s.target || s.note ? `<span class="sub">${s.target ? `<span class="tnum">${tgtTxt(s.target)}</span>` : cap(esc(s.note))}</span>` : ''}</li>`; }
+return s.repeat
 ? `<li class="rep"><span class="x">${s.repeat} fois</span>${s.steps.map((x) => `<span>${esc(x.name)} · ${durTxt(x.dur)}${x.target ? ` · <span class="tnum">${tgtTxt(x.target)}</span>` : x.note ? ` · ${esc(x.note)}` : ''}</span>`).join('')}</li>`
-: `<li><span>${isZ2(s) ? Z2 : ''}${esc(s.name)}${s.note ? ` <span class="note">(${esc(s.note)})</span>` : ''}</span><span class="tnum">${durTxt(s.dur)}</span>${s.target ? `<span class="t tnum">${isZ2(s) ? `Facile, tu peux parler · environ ${tgtTxt(s.target)}` : tgtTxt(s.target)}</span>` : ''}</li>`).join('');
+: `<li><span>${isZ2(s) ? Z2 : ''}${esc(s.name)}${s.note ? ` <span class="note">(${esc(s.note)})</span>` : ''}</span><span class="tnum">${durTxt(s.dur)}</span>${s.target ? `<span class="t tnum">${isZ2(s) ? `Facile, tu peux parler · environ ${tgtTxt(s.target)}` : tgtTxt(s.target)}</span>` : ''}</li>`; }).join(''); };
 const FB = [['facile', 'Facile'], ['bien', 'Bien'], ['dur', 'Dur'], ['ratee', 'Ratée']];
 let PL = null;
 // Séances déplacées : P.moves = { idSéance: index du jour dans la semaine (0 = lundi) }. L'id ne change pas, les ressentis suivent.
