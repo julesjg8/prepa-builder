@@ -1,0 +1,33 @@
+# Configuration Netlify de Prépa Builder.
+# Site statique : pas d'étape de construction, Netlify publie les fichiers tels quels.
+[build]
+  publish = "."
+  command = ""
+
+# En-têtes de sécurité pour toutes les pages.
+# La politique de contenu (CSP) n'autorise que le site lui-même : aucune ressource externe.
+# Le jour où le paiement Stripe arrive, il faudra y ajouter ses domaines (js.stripe.com, etc.).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    X-Frame-Options = "DENY"
+
+# Le service worker et la page principale sont toujours revérifiés : les mises à jour arrivent tout de suite.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
