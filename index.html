@@ -191,6 +191,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .s-type{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
 .s-title{font-weight:650;font-size:15px}
+.gl-q{margin-left:6px;width:20px;height:20px;border-radius:50%;border:0;background:var(--surface-2,rgba(127,127,127,.18));color:var(--text);font:700 12px/20px var(--f-body);vertical-align:middle;cursor:pointer;padding:0}
+.gl-d{margin:6px 0 0;font-size:14px;color:var(--muted)}.gl-d b{color:var(--text)}
+.ladder{display:block;width:100%;max-width:520px;margin:6px 0 14px}
+.lex>div{display:grid;grid-template-columns:10px 104px 1fr;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}.lex .dot{width:9px;height:9px;border-radius:50%;background:var(--c);display:block}.lex span:last-child{color:var(--muted)}
 .s-desc{font-size:13px;color:var(--text-2)}
 .s-toggle{background:none;border:0;padding:0;font-size:12px;font-weight:600;color:var(--accent-ink);cursor:pointer;align-self:flex-start;min-height:28px}
 .steps{list-style:none;margin:4px 0 0;padding:10px 0 0;border-top:1px solid var(--grid);display:flex;flex-direction:column;gap:6px}
@@ -764,7 +768,9 @@ return { p10, mp, half: eq(21.0975), threshold: { fast: p10 + 4, slow: p10 + 14 
 };
 // Test VMA (demi-Cooper) : distance en 6 min ÷ 100 = VMA en km/h. Il remplace les allures VMA, fractionné (allure 5 km) et seuil.
 // % de VMA : VMA 97-100 %, allure 5 km 92-95 %, seuil 85-88 % (dans les fourchettes de Reference-Trail ; bornes exactes : mon choix, calées sur les allures issues du chrono).
-const vmaPaces = (P, v) => { const p = (k) => 3600 / (v * k); P.vma = { fast: p(1), slow: p(0.97) }; P.interval = { fast: p(0.95), slow: p(0.92) }; P.threshold = { fast: p(0.88), slow: p(0.85) }; return P; };
+// 10 km équivalent à une VMA : inverse des allures seuil (85-88 % de VMA = allure 10 km + 4 à 14 s).
+const vmaTo10k = (v) => 10 * (3600 / (v * 0.865) - 9);
+const vmaPaces = (P, v) => { const p = (k) => 3600 / (v * k); P.vma = { fast: p(1), slow: p(0.97) }; P.interval = { fast: p(0.95), slow: p(0.92) }; P.threshold = { fast: p(0.88), slow: p(0.85) }; P.p10 = 3600 / (v * 0.865) - 9; return P; };
 // Ajustements (plans 1.13+) : cfg.adj = [{ d: date, s: secondes par km, négatif = plus vite }]. Touchent toutes les allures d'entraînement, pas l'allure course.
 const adjSec = (c) => (c.adj || []).reduce((a, x) => a + x.s, 0);
 const midR = (r) => (r.fast + r.slow) / 2;
@@ -773,7 +779,7 @@ const r5 = (x) => Math.round(x / 5) * 5;
 const round5 = (P) => { ['vma', 'interval', 'threshold'].forEach((k) => { const f = r5(P[k].fast); P[k] = { fast: f, slow: Math.max(f + 5, r5(P[k].slow)) }; }); P.easy = r5(P.easy); P.long = r5(P.long); return P; };
 const pacesOf = (c, withAdj = true) => round5(pacesRaw(c, withAdj));
 const pacesRaw = (c, withAdj) => { const P = paceSet(c.ref10k); if (!(c.v >= 3)) return P; if (c.vma) vmaPaces(P, c.vma);
-const s = withAdj ? adjSec(c) : 0; if (s) { ['vma', 'interval', 'threshold'].forEach((k) => { P[k] = { fast: P[k].fast + s, slow: P[k].slow + s }; }); P.easy += s; P.long += s; }
+const s = withAdj ? adjSec(c) : 0; if (s) { ['vma', 'interval', 'threshold'].forEach((k) => { P[k] = { fast: P[k].fast + s, slow: P[k].slow + s }; }); P.easy += s; P.long += s; P.p10 += s; }
 return P; };
 const REF = { '5k': [5, '5 km', '25:30'], '10k': [10, '10 km', '52:30'], semi: [21.0975, 'semi', '1:56:00'], marathon: [42.195, 'marathon', '4:05:00'] };
 const to10k = (t, d) => t * Math.pow(10 / REF[d][0], 1.06);
@@ -879,7 +885,7 @@ const v3 = cfg.v >= 3, anc = v3 && !cfg.novice ? (cfg.anc >= 0 && cfg.anc <= 2 ?
 // Échauffement en zone 2 : 10 min (moins d'un an), 15 min, ou 20 min + gammes + 4 accélérations (plus de 3 ans). Retour au calme 10 min pour tous.
 const gam = () => step('Gammes', 'drill', T(3), null, P.easy + 60, 'montées de genoux, talons-fesses, pas chassés');
 // 1.20 : sous 20 km/semaine, échauffement 10 min max et retour au calme 5 min (plans créés en 1.20 et après).
-const smallV = cfg.v >= 5 && !cfg.novice && cfg.weekKm < 20;
+const smallV = cfg.v === 5 && !cfg.novice && cfg.weekKm < 20; // retiré en 1.21 : les séances devenaient trop courtes
 const wu = (min = v3 ? Math.min([10, 15, 20][anc], smallV ? 10 : 99) : 15, big = v3 && anc === 2) => [step('Échauffement', 'warmup', T(min), range(easyR), P.easy), ...(big ? [gam()] : []), { repeat: big ? 4 : 3, steps: [step('Accélération', 'active', { type: 'time', s: 20 }, null, mid(P.interval), 'progressive'), rec(40, 'en marchant')] }];
 const cd = (min = smallV ? 5 : 10) => step('Retour au calme', 'cooldown', T(min), range(easyR), P.easy);
 const thr = (dur) => run('Seuil', dur, P.threshold);
@@ -914,9 +920,39 @@ semi: [Q('Allure course 4 × 2 km', 'L\'allure du semi, récupération courte.',
 // Une séance démarre à 60 % de son plafond et monte d'un cran à chaque retour, pour l'atteindre en fin de prépa (mon choix). Récup : égale à l'effort en VMA longue (source), 25 à 33 % du bloc au seuil, la moitié si moins d'un an (mon choix).
 const occ = {}, bl = (d) => (d.type === 'time' ? (d.s < 60 ? `${d.s} s` : `${d.s / 60} min`) : `${d.m} m`);
 const kmOf = (d, pace) => (d.type === 'time' ? d.s / mid(pace) : d.m / 1000);
+// 1.21 (plans v6) : dose en minutes d'effort selon l'ancienneté et l'avancée du plan, plus en % du volume (règle pensée pour les gros volumes).
+// Moins d'un an 8 → 20 min, 1 à 3 ans 12 → 30 min, plus de 3 ans 15 → 40 min ; VMA et allure 5 km comptent moins (plus intenses). Tout est mon choix.
+// Chaque type a plusieurs formats qui tournent, et l'effort d'un type ne redescend jamais d'une fois sur l'autre.
+const lastEff = {}, sec = (d, pace) => (d.type === 'time' ? d.s : (d.m / 1000) * mid(pace));
+const p10R = around(P.p10, 5);
+const FMT = {
+T: [[T(4), 90], [T(5), 90], [T(8), 120], [T(5), 60], [T(6), 90]],
+V: [['3030'], [M(400), 90], [T(2), 120], [T(1), 60]],
+R: [[M(200), 60], [M(300), 90], ['3030']],
+F: [[M(600), 120], [M(800), 150], [M(1000), 180]],
+fart: [[T(1), 60], ['pyr'], [T(3), 90], [T(2), 60]] };
+const mk6 = (k, since) => {
+const o = occ[k] = (occ[k] || 0) + 1, f = FMT[k][(o - 1) % FMT[k].length], pr = Math.min(1, since / Math.max(1, rem - 1));
+const tgt = ([480, 720, 900][anc] + ([1200, 1800, 2400][anc] - [480, 720, 900][anc]) * pr) * ({ T: 1, fart: 1, F: 0.8, V: 0.7, R: 0.5 })[k];
+const big = { T: 0.10, F: 0.08, V: 0.08, R: 0.05, fart: 0.10 }[k] * wk * 1000 / 1000 * (k === 'T' || k === 'fart' ? mid(P.threshold) : k === 'F' ? mid(P.interval) : mid(P.vma));
+let eff = Math.max(tgt, Math.min(big, tgt * 1.5), lastEff[k] || 0);
+if (k === 'T') eff = Math.min(eff, 1800); if (k === 'V') eff = Math.min(eff, 1200);
+let title, desc, main;
+if (f[0] === '3030') { let n = Math.max(6, Math.min(16, Math.round(eff / 30))); if (n < 16 && n * 30 < (lastEff[k] || 0)) n = Math.min(16, Math.ceil(lastEff[k] / 30)); eff = n * 30; title = `VMA ${n} × 30 s / 30 s`; desc = '30 s vite, 30 s de trot, sans t\'arrêter. Toutes les accélérations au même rythme.'; main = [rep(n, run('VMA', { type: 'time', s: 30 }, P.vma), 30)]; }
+else if (f[0] === 'pyr') { const bl = eff > 560 ? [1, 2, 3, 3, 2, 1] : [1, 2, 3, 2, 1]; eff = bl.reduce((a, b) => a + b, 0) * 60; title = `Variations pyramide ${bl.join('-')} min`; desc = 'Des blocs de plus en plus longs puis de plus en plus courts. Courts : allure 5 km ; 3 min : allure 10 km. Trot 1 min entre chaque.';
+main = bl.map((m) => rep(1, run(m >= 3 ? 'Allure 10 km' : 'Allure 5 km', T(m), m >= 3 ? p10R : P.interval), 60)); }
+else { const [d, r] = f, pace = k === 'T' ? P.threshold : k === 'F' ? P.interval : k === 'fart' ? (d.s >= 120 ? p10R : P.interval) : P.vma, u = sec(d, pace), mx = k === 'R' ? 12 : 10; let n = Math.max(2, Math.min(mx, Math.round(eff / u))); if (n * u < (lastEff[k] || 0) * 0.97) n = Math.min(mx, Math.ceil((lastEff[k] || 0) * 0.97 / u)); eff = n * u;
+const nm = k === 'T' ? 'Seuil' : k === 'F' ? 'Allure 5 km' : k === 'fart' ? (d.s >= 120 ? 'Allure 10 km' : 'Allure 5 km') : 'VMA';
+title = `${k === 'T' ? 'Seuil' : k === 'F' ? 'Fractionné' : k === 'fart' ? 'Variations' : 'VMA'} ${n} × ${bl(d)}`;
+desc = k === 'T' ? 'Soutenu mais régulier, jamais à fond : tu parles par mots isolés.' : k === 'F' ? 'Allure 5 km, toutes les répétitions à la même vitesse. Récupère en trottinant.' : k === 'fart' ? `Accélérations de ${bl(d)} à l'${nm.toLowerCase()}, trot entre chaque pour récupérer.` : 'Vite mais contrôlé, toutes les répétitions au même rythme. Récupère en trottinant.';
+main = [rep(n, run(nm, d, pace), r)]; }
+lastEff[k] = eff; lastAny = eff;
+return Q(title, desc, main); };
+let lastAny = 0;
 const mk = (k0, w) => { const since = w - w0;
 // Moins d'un an : fartlek et seuil court d'abord, VMA après 4 semaines (blocs de 1 min puis 2 min, Daniels), pas de VMA courte avant 2 mois (mon choix).
 const k = anc === 0 && ((k0 === 'V' || k0 === 'F') && since < 4) ? 'fart' : anc === 0 && k0 === 'R' && since < 8 ? 'T' : k0;
+if (cfg.v >= 6) return mk6(k, since);
 if (k === 'fart') return anc === 0 ? Q('Fartlek 6 × 1 min', 'Relances courtes à allure seuil, sans t\'épuiser. Récupère en trottinant.', [rep(6, run('Seuil', T(1), P.threshold), 90)])
 : Q('Fartlek 8 × 1 min', 'Relances courtes à allure seuil, sans t\'épuiser.', [rep(8, run('Seuil', T(1), P.threshold), 60)]);
 let name, pace, dur, r, pct, lo, hi, title, desc;
@@ -946,7 +982,8 @@ else { const d = main.steps[0].dur; if (d.type === 'time') { const m0 = d.s / 60
 c.desc += lv > 0 ? ' Séance durcie d\'un cran : tes ressentis sont bons.' : ' Séance allégée d\'un cran.';
 return c;
 };
-const light = () => Q('Fartlek 6 × 2 min', 'Semaine allégée : du rythme, peu de volume.', [rep(6, run('Seuil', T(2), P.threshold), 60)]);
+// 1.21 : semaine allégée = environ deux tiers de l'effort de la séance d'avant, en variations de 1 min (mon choix).
+const light = () => cfg.v >= 6 ? (() => { const n = Math.max(6, Math.min(10, Math.round(lastAny * 0.65 / 60))); return Q(`Variations ${n} × 1 min`, 'Semaine allégée : un peu de rythme, peu de volume. Accélérations de 1 min à l\'allure 5 km, trot 1 min entre chaque.', [rep(n, run('Allure 5 km', T(1), P.interval), 60)]); })() : Q('Fartlek 6 × 2 min', 'Semaine allégée : du rythme, peu de volume.', [rep(6, run('Seuil', T(2), P.threshold), 60)]);
 const test10k = () => ({ type: 'test', title: 'Test 10 km', steps: [...wu(15), step('Test 10 km', 'active', M(10000), null, P.p10, 'à fond, effort régulier'), cd(10)], desc: 'À fond mais régulier. Entre le chrono dans « Modifier mon objectif » pour recaler tes allures.' });
 const longRun = (km, phase, odd, recovery, wtr) => {
 const W = (k) => step('Échauffement', 'warmup', M(k * 1000), range(easyR), P.easy), C = step('Retour au calme', 'cooldown', M(1000), range(easyR), P.easy);
@@ -1013,7 +1050,7 @@ else if (wtr === 0) q = { title: 'Activation pré-course', desc: 'Juste pour ré
 else if (wtr < D.taper) q = Q('Rappel allure course', 'Volume réduit, on garde les sensations.', [rep(2, raceS(M(short ? 1000 : 2000)), 120)]);
 else if (recovery && !tested && phase === 'build' && !short) { q = test10k(); test = tested = true; }
 else if (recovery) q = light();
-else { const list = phase === 'peak' ? lib.peak[D.lib] : lib[phase], soft = cfg.first && phase === 'base' && lvEff >= 0;
+else { const list = phase === 'peak' ? lib.peak[D.lib] : lib[phase], soft = cfg.first && phase === 'base' && lvEff >= 0 && !(cfg.v >= 6);
 const it = list[used[phase]++ % list.length];
 q = tune(typeof it === 'string' ? mk(it, w) : it, lvEff - (soft ? 1 : 0));
 if (soft && lvEff === 0) q = { ...q, desc: q.desc.replace(' Séance allégée d\'un cran.', ' Version allégée : c\'est ta première sur cette distance.') }; }
@@ -1060,7 +1097,7 @@ let cur = store.get('pb.cur', null);
 const sundayIn = (weeks) => addDays(monday(today), weeks * 7 + 6);
 if (!plans) plans = {};
 const makeExample = () => {
-const cfg = { name: 'Semi de printemps', dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 5, start: key(addDays(monday(today), -14)) };
+const cfg = { name: 'Semi de printemps', dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 6, start: key(addDays(monday(today), -14)) };
 const fb = {};
 const p0 = buildPlan(cfg, {});
 const pattern = ['bien', 'facile', 'facile', 'bien', 'dur', 'bien'];
@@ -1170,7 +1207,7 @@ ${vtInput('top')}<p class="note" role="status" style="margin-top:8px">Ta VMA = d
 let vtOpen = false;
 const vmaRow = (P) => { if (P.example || !(P.cfg.v >= 3)) return ''; const v = P.cfg.vma;
 return `<div class="vt-row"><div><b style="font-size:14px">Test VMA</b><p class="note">${v ? `${Math.round(v * 100)} m · VMA ${fmt1(v)} km/h` : 'Pas encore fait'}</p></div>${vtOpen ? '' : `<button type="button" class="btn sm" data-vtopen="1">${v ? 'Modifier' : 'Entrer mon résultat'}</button>`}</div>
-${vtOpen ? `<div class="vt">${vtInput('al', v)}<p class="note" role="status" style="margin-top:8px">Distance parcourue en 6 min. Ta VMA = distance ÷ 100.</p></div>` : ''}`; };
+${vtOpen ? `<div class="vt">${vtInput('al', v)}<p class="note" role="status" style="margin-top:8px">Distance parcourue en 6 min. Ta VMA = distance ÷ 100.</p>${v ? '<button type="button" class="btn sm" data-vtdel="1" style="margin-top:8px">Supprimer mon score VMA</button>' : ''}</div>` : ''}`; };
 // Test VMA : la distance en 6 min recalcule les allures (à partir de cette semaine).
 const vmaBox = (s, P) => { if (s.type !== 'test' || !/^Test VMA/.test(s.title) || s.date > today || P.example) return '';
 const v = P.cfg.vma;
@@ -1182,12 +1219,23 @@ const mainBlock = (s) => { const r = s.steps.find((x) => x.repeat && x.steps[0].
 const heldBox = (s, P, v) => { const mb = mainBlock(s); if (v !== 'facile' || s.type !== 'quality' || !(P.cfg.v >= 3) || !mb || P.example) return '';
 const h = (P.held || {})[s.id]; if (h === 'x') return '';
 return `<div class="held"><label class="note" for="hd-${s.id}">Tu connais ton allure sur les blocs ? <i>facultatif</i></label><div class="imp-row"><input id="hd-${s.id}" data-held="${s.id}" type="text" inputmode="numeric" autocomplete="off" placeholder="5:12" value="${h ? fmtPace(h) : ''}"><span class="u">/km</span>${h ? '' : `<button type="button" class="btn sm" data-heldno="${s.id}">Je ne sais pas</button>`}</div><p class="note">Demandé : ${tgtTxt(mb.target)}</p></div>`; };
+// 1.21 : lexique des séances. Le « ? » d'une séance ouvre sa définition ; le lexique complet est dans « Plus ».
+const GLOSS = [['Footing', 'easy', 'Course lente, tu peux parler. La base de tout.'], ['Sortie longue', 'long', 'La plus longue de la semaine, en aisance. Habitue le corps à la durée.'], ['Seuil', 'quality', 'Soutenu mais tenable environ 1 h. Tu parles par mots isolés.'], ['Variations', 'quality', 'Accélérations courtes (1 à 3 min) à l\'allure 5 ou 10 km, puis trot pour récupérer. Anciennement « fartlek ».'], ['Fractionné', 'quality', 'Répétitions à l\'allure 5 km (600 m à 1000 m), récupération en trottinant.'], ['VMA', 'test', 'Très vite, sur 30 s à 2 min. Ta VMA, c\'est l\'allure que tu tiens environ 6 min à fond.'], ['Allure course', 'race', 'Le rythme de ton objectif, pour le mémoriser avant le jour J.'], ['Test VMA', 'test', '6 min le plus loin possible. La distance ÷ 100 donne ta VMA en km/h.'], ['Activation', 'quality', 'Courte séance avant la course : quelques accélérations pour réveiller les jambes, sans fatigue.']];
+const glossOf = (t) => { const g = GLOSS.find(([k]) => t.startsWith(k)) || (t.startsWith('Fartlek') ? GLOSS[3] : t.startsWith('Test') ? GLOSS[7] : null); return g; };
+const glOpen = new Set();
+// 1.21 : échelle des allures, de la plus lente à la plus rapide, placées selon leur vitesse réelle.
+const paceLadder = (Pc) => { const m = (r) => (typeof r === 'number' ? r : (r.fast + r.slow) / 2);
+const pts = [['Footing', Pc.easy, 'easy'], ['Sortie longue', Pc.long, 'long'], ['Seuil', m(Pc.threshold), 'quality'], ['Allure 10 km', r5(Pc.p10), 'quality'], ['Allure 5 km', m(Pc.interval), 'quality'], ['VMA', m(Pc.vma), 'test']].map(([l, p, t]) => [l, p, t, 3600 / p]);
+const X = (i) => 30 + i * 60; // espacement régulier : les allures rapides sont trop proches pour une échelle proportionnelle
+return `<svg class="ladder" viewBox="0 0 360 112" role="img" aria-label="Échelle des allures, de la plus lente à la plus rapide"><defs><linearGradient id="lg"><stop offset="0" stop-color="var(--t-easy)"/><stop offset=".5" stop-color="var(--t-quality)"/><stop offset="1" stop-color="var(--t-test)"/></linearGradient></defs>
+<rect x="24" y="52" width="312" height="6" rx="3" fill="url(#lg)"/> ${pts.map(([l, p, t, v], i) => `<circle cx="${X(i)}" cy="55" r="6" fill="var(--t-${t})" stroke="var(--surface)" stroke-width="2"/><text x="${X(i)}" y="${i % 2 ? 84 : 30}" text-anchor="${i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}" font-size="11" fill="var(--text)">${l}</text><text x="${X(i)}" y="${i % 2 ? 98 : 44}" text-anchor="${i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}" font-size="11" font-weight="700" fill="var(--text)">${fmtPace(p)}</text>`).join('')}
+<text x="24" y="110" font-size="10" fill="var(--muted)">lent</text><text x="336" y="110" font-size="10" text-anchor="end" fill="var(--muted)">vite →</text></svg>`; };
 const sessionCard = (s, P) => {
 const v = P.fb[s.id], open = openSteps.has(s.id), isToday = key(s.date) === key(today);
 return `<div class="session ${isToday ? 'today' : ''}" style="--c:${typeVar(s.type)}">
 <span class="s-day">${cap(s.date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' }))}${isToday ? ' · aujourd\'hui' : ''}</span>
 <span class="s-type"><span class="dot"></span>${s.rw ? 'Course/marche' : TYPE[s.type]} · <span class="tnum">${sMeta(s)}</span></span>
-<span class="s-title">${esc(s.title)}${vmaPill(s, P)}</span>${s.rw ? rwBar(s.rw) : ''}
+<span class="s-title">${esc(s.title)}${vmaPill(s, P)}${!s.rw && glossOf(s.title) ? `<button type="button" class="gl-q" data-gl="${s.id}" aria-expanded="${glOpen.has(s.id)}" aria-label="C'est quoi, ${esc(glossOf(s.title)[0])} ?">?</button>` : ''}</span>${glOpen.has(s.id) && glossOf(s.title) ? `<p class="gl-d"><b>${esc(glossOf(s.title)[0])}</b> : ${esc(glossOf(s.title)[2])}</p>` : ''}${s.rw ? rwBar(s.rw) : ''}
 <p class="s-desc">${esc(s.desc)}</p>
 <button type="button" class="s-toggle" data-steps="${s.id}" aria-expanded="${open}">${open ? 'Masquer les étapes ▴' : 'Voir les étapes ▾'}</button>
 ${open ? `<ul class="steps">${stepsHtml(s.steps)}</ul><button type="button" class="s-toggle" data-sub="plus" data-watch="1">La créer sur ma montre</button>` : ''}
@@ -1292,7 +1340,7 @@ if (!edit) document.getElementById('f-back').addEventListener('click', () => { c
 document.getElementById('setup').addEventListener('submit', (e) => {
 e.preventDefault();
 const f = e.target, err = document.getElementById('err'), upTo = edit ? 2 : stp, errs = [], E = (m, st) => errs.push([m, st]);
-const cfg = { name: f.pname.value.trim(), dist: f.dist.value, raceDate: f.raceDate.value, goal: parseTime(f.goal.value), noGoal: f.noGoal.checked, first: f.first.value === '1', refDist: f.refDist.value, refTime: parseTime(f.refTime.value), weekKm: Math.round(Number(f.weekKm.value) || 0), days: pickedDays(), longDay: longSel, startLong: Math.round((Number(String(f.startLong.value).replace(',', '.')) || 8) * 2) / 2, km: f.dist.value === 'autre' ? Number(String(f.distKm.value).replace(',', '.')) : undefined, anc: f.anc.value === '' ? undefined : Number(f.anc.value), v: 5 };
+const cfg = { name: f.pname.value.trim(), dist: f.dist.value, raceDate: f.raceDate.value, goal: parseTime(f.goal.value), noGoal: f.noGoal.checked, first: f.first.value === '1', refDist: f.refDist.value, refTime: parseTime(f.refTime.value), weekKm: Math.round(Number(f.weekKm.value) || 0), days: pickedDays(), longDay: longSel, startLong: Math.round((Number(String(f.startLong.value).replace(',', '.')) || 8) * 2) / 2, km: f.dist.value === 'autre' ? Number(String(f.distKm.value).replace(',', '.')) : undefined, anc: f.anc.value === '' ? undefined : Number(f.anc.value), v: 6 };
 cfg.runs = cfg.days.length;
 cfg.goal = parseTime(f.goal.value, distOf(cfg).km); cfg.refTime = parseTime(f.refTime.value, REF[cfg.refDist][0]);
 // Débutant : pas de chrono ni de volume à donner. Repère prudent (10 km en 1 h 15), sans objectif chrono.
@@ -1376,6 +1424,7 @@ const best = u && (!isFinite(ref) || u.t <= ref) ? { t: u.t, note: `${parse(u.d)
 return best ? `<div class="rec"><span class="rec-k">${l}</span><b class="tnum">${fmtDur(best.t)}</b><span class="note tnum">${fmtPace(best.t / d)}/km · ${best.note}</span>${best.own ? `<button type="button" class="rec-x" data-recdel="${k}" aria-label="Supprimer le record ${l}">×</button>` : ''}</div>` : ''; }).join('');
 const nRec = REC.filter(([k]) => rec[k] || c.refDist === k).length;
 return `<section class="card plus">
+<details class="gt-guide" id="lexique"><summary class="gt-gh"><span class="gt-gi" style="font-weight:700">?</span><span class="gt-gt"><b>Lexique des séances</b><small>Footing, seuil, VMA… ce que veut dire chaque séance</small></span></summary><div class="gt-gb"><div class="lex">${GLOSS.map(([k, t, d]) => `<div style="--c:${typeVar(t)}"><span class="dot"></span><b>${k}</b><span>${d}</span></div>`).join('')}</div></div></details>
 <div class="gt-grp">Mettre mes séances…</div>
 <details class="gt-guide" id="watchTuto"><summary class="gt-gh"><span class="gt-gi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l1-3h4l1 3M9 18l1 3h4l1-3"/></svg></span><span class="gt-gt"><b>Sur ma montre, depuis le téléphone</b><small>11 étapes · sans ordinateur</small></span></summary><div class="gt-gb"><div class="gt-seg" role="tablist"><button type="button" class="on" data-gtos="g">Garmin</button><button type="button" data-gtos="a">Apple Watch</button></div><div class="gt-os" data-os="g"><div class="gt-car"><div class="gt-car-top"><span>Étape <b class="gt-cn">1</b> / 11</span><span>glisse ou touche Suivant</span></div><div class="gt-prog"><i class="gt-pg" style="width:9%"></i></div><div class="gt-track"><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g1-accueil.jpg?v=2" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:85.1%;width:100%;height:auto"><i class="gt-hl up r" style="left:82.1%;top:85.7%;width:15.5%;height:9.0%"><span>Touche ici</span></i></div><p>Ouvre l'app <b>Garmin Connect</b>. Touche <b>Plus</b>, en bas à droite.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g2-plus.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:5.7%;width:100%;height:auto"><i class="gt-hl" style="left:1.0%;top:62.9%;width:98.1%;height:9.7%"><span>Touche ici</span></i></div><p>Touche <b>Entraînement et planification</b>.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g3-planif.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:32.7%;width:100%;height:auto"><i class="gt-hl" style="left:1.0%;top:35.7%;width:98.1%;height:9.5%"><span>Touche ici</span></i></div><p>Touche <b>Entraînements</b>.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g4-entrainements.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:32.3%;width:100%;height:auto"><i class="gt-hl" style="left:1.0%;top:44.7%;width:98.1%;height:9.5%"><span>Touche ici</span></i></div><p>Touche <b>Créer un entraînement</b>.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g5-activite.jpg?v=2" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:20%;width:100%;height:auto"><i class="gt-hl" style="left:1.0%;top:20.4%;width:98.1%;height:9.5%"><span>Touche ici</span></i></div><p>Choisis <b>Course à pied</b>.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g6-editeur.jpg?v=2" alt="" loading="lazy" decoding="async" style="height:auto;object-fit:cover;object-position:50% 43.8%;aspect-ratio:4/5"><i class="gt-hl" style="left:3.8%;top:45.0%;width:92.4%;height:9.9%"><span>Touche ici</span></i></div><p>Touche une étape. Règle sa <b>durée</b> (par exemple 15 min, au lieu de « Appui sur touche Lap ») et sa <b>cible</b> : <b>Zone de fréquence cardiaque › Zone 2</b> pour l'échauffement et le retour au calme, <b>Allure</b> avec la fourchette de la séance pour les blocs.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g6-editeur.jpg?v=2" alt="" loading="lazy" decoding="async" style="height:auto;object-fit:cover;object-position:50% 100.0%;aspect-ratio:4/5"><i class="gt-hl up r" style="left:51.9%;top:85.0%;width:44.3%;height:5.9%"><span>Touche ici</span></i></div><p>Fractionné ? Touche <b>Ajouter répét.</b> Mets dedans l'effort (8 min) et la récup (2 min), puis le nombre de fois.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g6-editeur.jpg?v=2" alt="" loading="lazy" decoding="async" style="height:auto;object-fit:cover;object-position:50% 0.0%;aspect-ratio:4/5"><i class="gt-hl" style="left:21.0%;top:0.6%;width:56.2%;height:10%"><span>Touche ici</span></i></div><p>Touche le nom en haut (« Entraînement course à pied (2) ») et remplace-le par celui de la séance, par exemple <b>S2 E1 3x9' @4:40</b>. Puis touche <b>Enregistrer</b>, en haut à droite.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g7-envoi.jpg?v=2" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:10%;width:100%;height:auto"><i class="gt-hl r" style="left:75.2%;top:11.3%;width:10.5%;height:8.4%"><span>Touche ici</span></i></div><p>Ouvre la séance enregistrée. Touche l'<b>icône d'envoi</b>, en haut à droite, puis choisis ta montre.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g8-synchro.jpg?v=2" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:40%;width:100%;height:auto"><i class="gt-hl r" style="left:68.1%;top:41.5%;width:12.9%;height:9.5%"><span>Touche ici</span></i></div><p>Reviens sur l'accueil et touche le bouton de <b>synchronisation</b>, à côté de ta montre. La séance arrive sur la montre.</p></div><div class="gt-slide"><div class="gt-shot gt-draw"><div class="gt-wt"><div class="gt-wt-face"><span class="gt-wt-k">Entraînements</span><b>Seuil 3 × 8 min</b><span class="gt-wt-o">Faire l'entraînement</span></div><span class="gt-wt-b up">MENU</span><span class="gt-wt-b st">START</span></div><span class="gt-dessin">Dessin</span></div><p>Sur la montre : <b>START</b> › <b>Course</b> › maintiens <b>MENU</b> › <b>Entraînements</b> › ta séance › <b>Faire l'entraînement</b>. <b>START</b> pour partir : la montre te guide.</p></div></div><div class="gt-car-nav"><button type="button" class="btn gt-prev" disabled>‹ Précédent</button><button type="button" class="btn primary gt-next">Suivant ›</button></div></div><details class="gt-hint"><summary>Ça ne marche pas ?</summary><div><span><b>La séance n'arrive pas</b> : ouvre Garmin Connect, la montre à côté, et attends la synchro (ou tire l'écran vers le bas).</span><span><b>Les noms changent un peu</b> selon l'app et la montre : parfois <b>Mes entraînements</b>.</span><span><b>Pas de bouton START</b> : sur certaines montres, c'est <b>GPS</b>.</span></div></details></div><div class="gt-os" data-os="a" hidden><ol class="gt-stp"><li>Sur la montre : app <b>Exercice</b> › <b>Course extérieure</b> › <b>•••</b> › <b>Créer un entraînement</b> › <b>Personnalisé</b>.</li><li>Ajoute l'échauffement, puis les blocs <b>Travail</b> et <b>Récupération</b> avec une alerte d'allure, puis le retour au calme.</li><li>Il faut watchOS 9 ou plus.</li></ol></div></div></details>
 <details class="gt-guide"><summary class="gt-gh"><span class="gt-gi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span class="gt-gt"><b>Dans le calendrier de l'iPhone</b><small>3 étapes · toutes les séances à venir</small></span></summary><div class="gt-gb"><ol class="gt-stp"><li>Une seule fois : app Calendrier › Calendriers › <b>Ajouter un calendrier</b>, nomme-le <b>Prépa</b>.</li><li>Télécharge les séances, puis touche <b>Tout ajouter</b> et choisis <b>Prépa</b>.<button type="button" class="btn primary" data-ics="1">Télécharger le calendrier</button></li><li>Séance déplacée ? Supprime le calendrier <b>Prépa</b> (toutes ses séances partent d'un coup), recrée-le, puis télécharge à nouveau.</li></ol></div></details>
@@ -1566,9 +1615,9 @@ body = plusHtml(P, plan, all);
 } else if (curW.novice) {
 body = `<section class="card"><h2 style="font-size:18px">Tes allures d'entraînement</h2><p class="sub" style="margin-top:8px">Pas d'allure à viser pour l'instant : cours à une allure où tu peux parler. Tes allures s'afficheront à la fin de la phase course/marche.</p></section>`;
 } else {
-const Pc = plan.P, rows = [['easy', 'Footing', `${fmtPace(Pc.easy - 15)}-${fmtPace(Pc.easy + 15)}`, 'Aisance respiratoire, tu peux parler'], ['long', 'Endurance (sortie longue)', `${fmtPace(Pc.long - 10)}-${fmtPace(Pc.long + 10)}`, 'Un peu plus vite que le footing'], ['quality', 'Seuil', `${fmtPace(Pc.threshold.fast)}-${fmtPace(Pc.threshold.slow)}`, 'Soutenu, tenable environ 1 h'], ['quality', 'Fractionné (allure 5 km)', `${fmtPace(Pc.interval.fast)}-${fmtPace(Pc.interval.slow)}`, 'Dur, répétitions de 3 à 5 min'], ['test', 'VMA', `${fmtPace(Pc.vma.fast)}-${fmtPace(Pc.vma.slow)}`, 'Très vite, répétitions courtes'], ['race', `Allure course (${D.label.toLowerCase()})`, fmtPace(plan.rp), c.noGoal ? `Repère : ${fmtDur(c.goal)}` : `Objectif ${fmtDur(c.goal)}`]];
+const Pc = plan.P, rows = [['easy', 'Footing', `${fmtPace(Pc.easy - 15)}-${fmtPace(Pc.easy + 15)}`, 'Aisance respiratoire, tu peux parler'], ['long', 'Endurance (sortie longue)', `${fmtPace(Pc.long - 10)}-${fmtPace(Pc.long + 10)}`, 'Un peu plus vite que le footing'], ['quality', 'Seuil', `${fmtPace(Pc.threshold.fast)}-${fmtPace(Pc.threshold.slow)}`, 'Soutenu, tenable environ 1 h'], ['quality', 'Allure 10 km (variations)', `${fmtPace(r5(Pc.p10) - 5)}-${fmtPace(r5(Pc.p10) + 5)}`, 'Accélérations de 2 à 3 min'], ['quality', 'Fractionné (allure 5 km)', `${fmtPace(Pc.interval.fast)}-${fmtPace(Pc.interval.slow)}`, 'Dur, répétitions de 3 à 5 min'], ['test', 'VMA', `${fmtPace(Pc.vma.fast)}-${fmtPace(Pc.vma.slow)}`, 'Très vite, répétitions courtes'], ['race', `Allure course (${D.label.toLowerCase()})`, fmtPace(plan.rp), c.noGoal ? `Repère : ${fmtDur(c.goal)}` : `Objectif ${fmtDur(c.goal)}`]];
 body = `<section class="card"><h2 style="font-size:18px">Tes allures d'entraînement</h2><p class="sub">${c.novice ? 'Estimées pour quelqu\'un qui vient de finir la phase course/marche (environ 1 h 15 sur 10 km). Si tu as fait une course ou un test, mets ton chrono dans Paramètres › Mon objectif.' : `${c.vma && c.v >= 3 ? `VMA, allure 5 km et seuil calculées à partir de ton test VMA (${fmt1(c.vma)} km/h), le reste à partir de ton ${REF[c.refDist || '10k'][1]} en ${fmtDur(c.refTime ?? c.ref10k)}.` : `Calculées à partir de ton ${REF[c.refDist || '10k'][1]} en ${fmtDur(c.refTime ?? c.ref10k)}.`}`} Refais un chrono et mets-le à jour dans « Modifier mon objectif » pour les recaler.</p>${pacesNote(c, plan)}
-<div class="paces">${rows.map(([t, l, v, n]) => `<div class="pace" style="--c:${typeVar(t)}"><span>${l}</span><b class="tnum">${v}</b><small>/km · ${n}</small></div>`).join('')}</div>${vmaRow(P)}</section>`;
+${paceLadder(Pc)}<div class="paces">${rows.map(([t, l, v, n]) => `<div class="pace" style="--c:${typeVar(t)}"><span>${l}</span><b class="tnum">${v}</b><small>/km · ${n}</small></div>`).join('')}</div>${vmaRow(P)}</section>`;
 }
 app.innerHTML = `
 ${P.example ? `<div class="example"><span><b>Plan d'exemple.</b> Un semi fictif, avec quelques ressentis déjà notés pour montrer l'auto-régulation.</span><button type="button" class="btn sm primary" data-go="new">Créer le mien</button></div>` : ''}
@@ -1666,7 +1715,7 @@ ${saved.length ? '' : previewHtml()}`;
 }
 
 // Accueil (1.16) : aperçu d'une vraie semaine, tirée du plan exemple (semi en 1:55).
-const previewHtml = () => { const cfg = { dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 5, start: key(monday(today)) };
+const previewHtml = () => { const cfg = { dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 6, start: key(monday(today)) };
 const plan = buildPlan(cfg, {}), wi = Math.min(5, plan.weeks.length - 1), W = plan.weeks[wi];
 return `<section class="card pv"><div class="pv-h"><div><b>Aperçu d'un vrai plan</b><span class="note">Semi-marathon en 1:55 · semaine ${wi + 1} sur ${plan.weeks.length}</span></div><button type="button" class="btn sm" data-go="example">Tout voir</button></div>
 <ul class="pv-l">${W.sessions.map((x) => `<li style="--c:${typeVar(x.type)}"><span class="pv-d">${cap(x.date.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', ''))}</span><span class="dot"></span><span class="pv-t"><b>${esc(x.title)}</b><small>${x.rw ? 'Course/marche' : TYPE[x.type]} · <span class="tnum">${sMeta(x)}</span></small></span></li>`).join('')}</ul></section>`; };
@@ -1816,8 +1865,15 @@ save(); render(); return; }
 if (d.goalkeep) { const P = plans[cur]; P.goalNo = (P.cfg.adj || []).length; save(); render(); return; }
 if (d.vt) { const P = plans[cur], inp = document.getElementById('vt-' + d.vt), m = Number(inp && inp.value), msg = t.closest('.vt').querySelector('[role=status]');
 if (!(m >= 800 && m <= 2600)) { msg.textContent = 'Entre la distance en mètres, entre 800 et 2600 (par exemple 1450).'; msg.classList.add('err'); return; }
-applyFrom(P, { vma: Math.round(m / 10) / 10, adj: [] }, key(monday(today))); vtOpen = false; save(); render(); return; }
+const vm = Math.round(m / 10) / 10, r10 = vmaTo10k(vm);
+// 1.21 : test et chrono trop différents (plus de 8 %, mon choix) → on fait choisir une seule référence pour toutes les allures.
+if (Math.abs(r10 / P.cfg.ref10k - 1) > 0.08) { msg.classList.remove('err'); msg.innerHTML = `<b>Ton test ne colle pas à ton chrono</b><br>VMA ${fmt1(vm)} km/h ≈ 10 km en ${fmtDur(Math.round(r10 / 60) * 60)}. Ton chrono donne ${fmtDur(Math.round(P.cfg.ref10k / 60) * 60)}. Si le test a été couru à fond et régulier, il est sans doute plus juste.<br><button type="button" class="btn sm primary" data-vtuse="${vm}" style="margin-top:8px">Utiliser le test</button> <button type="button" class="btn sm" data-vtkeep="1" style="margin-top:8px">Garder mon chrono</button>`; return; }
+applyFrom(P, { vma: vm, adj: [] }, key(monday(today))); vtOpen = false; save(); render(); return; }
+if (d.vtuse) { const P = plans[cur], vm = Number(d.vtuse), r10 = Math.round(vmaTo10k(vm)); applyFrom(P, { vma: vm, ref10k: r10, refDist: '10k', refTime: r10, adj: [] }, key(monday(today))); P.vtX = true; vtOpen = false; save(); render(); return; }
+if (d.vtkeep) { const P = plans[cur]; P.vtX = true; vtOpen = false; save(); render(); return; }
 if (d.vtx) { plans[cur].vtX = true; save(); render(); return; }
+// 1.21 : supprimer un score VMA entré par erreur ; les allures reviennent à celles du chrono à partir de cette semaine.
+if (d.vtdel) { const P = plans[cur]; applyFrom(P, { vma: undefined }, key(monday(today))); P.vtX = true; vtOpen = false; save(); render(); return; }
 if (d.vtopen) { vtOpen = true; render(); const i = document.getElementById('vt-al'); if (i) i.focus(); return; }
 if (d.heldno) { const P = plans[cur]; P.held = { ...(P.held || {}), [d.heldno]: 'x' }; save(); render(); return; }
 if (d.ics) { downloadIcs(); return; }
@@ -1838,6 +1894,7 @@ importShared(readShared(v)); return; }
 if (d.wk != null) { weekIdx = Number(d.wk); render(); return; }
 if (d.mo != null) { monthIdx = Number(d.mo); render(); return; }
 if (d.wkgo != null) { weekIdx = Number(d.wkgo); sub = 'week'; render(); window.scrollTo(0, 0); return; }
+if (d.gl) { glOpen.has(d.gl) ? glOpen.delete(d.gl) : glOpen.add(d.gl); render(); return; }
 if (d.steps) { openSteps.has(d.steps) ? openSteps.delete(d.steps) : openSteps.add(d.steps); render(); return; }
 if (d.fb) { const P = plans[cur]; P.fb[d.fb] === d.v ? delete P.fb[d.fb] : (P.fb[d.fb] = d.v); save(); render(); return; }
 if (d.goto) { const plan = app._plan, w = plan.weeks.find((x) => x.sessions.some((s) => s.id === d.goto)); weekIdx = w.index; sub = 'week'; openSteps.add(d.goto); render(); window.scrollTo(0, 0); return; }
