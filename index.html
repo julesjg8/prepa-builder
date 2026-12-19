@@ -925,28 +925,38 @@ const kmOf = (d, pace) => (d.type === 'time' ? d.s / mid(pace) : d.m / 1000);
 // Chaque type a plusieurs formats qui tournent, et l'effort d'un type ne redescend jamais d'une fois sur l'autre.
 const lastEff = {}, sec = (d, pace) => (d.type === 'time' ? d.s : (d.m / 1000) * mid(pace));
 const p10R = around(P.p10, 5);
-const FMT = {
-T: [[T(4), 90], [T(5), 90], [T(8), 120], [T(5), 60], [T(6), 90]],
-V: [['3030'], [M(400), 90], [T(2), 120], [T(1), 60]],
-R: [[M(200), 60], [M(300), 90], ['3030']],
-F: [[M(600), 120], [M(800), 150], [M(1000), 180]],
-fart: [[T(1), 60], ['pyr'], [T(3), 90], [T(2), 60]] };
+const FMT6 = { T: [[T(4), 90], [T(5), 90], [T(8), 120], [T(5), 60], [T(6), 90]], V: [['3030'], [M(400), 90], [T(2), 120], [T(1), 60]], R: [[M(200), 60], [M(300), 90], ['3030']], F: [[M(600), 120], [M(800), 150], [M(1000), 180]], fart: [[T(1), 60], ['pyr'], [T(3), 90], [T(2), 60]] };
+const V7 = cfg.v >= 7; // 1.22 : plans créés avant gardent les formats de la 1.21
+const FMT = !V7 ? FMT6 : {
+T: [[T(4), 90], [T(5), 90], ['cont'], [T(8), 120], [M(2000), 120], [T(10), 120], [T(6), 90], [T(5), 60]],
+V: [['3030'], [M(400), 90], ['1515'], [T(2), 120], [M(600), 120], [T(1), 60]],
+R: [[M(200), 60], ['1515'], [M(300), 90], ['3030']],
+F: [[M(600), 120], [M(800), 150], [M(1000), 180], [M(1200), 180], [M(800), 120]],
+fart: [[T(1), 90], ['pyr'], ['prog'], [T(3), 90], [T(1), 60], [T(2), 60], [T(4), 90]] };
+// 1.21 bis : formats classiques en plus (seuil continu, 2 km, 15/15, 600 m, 1200 m, footing progressif, 4 min). 15/15 : pas avant 2 mois si moins d'un an (mon choix).
 const mk6 = (k, since) => {
-const o = occ[k] = (occ[k] || 0) + 1, f = FMT[k][(o - 1) % FMT[k].length], pr = Math.min(1, since / Math.max(1, rem - 1));
+const o = occ[k] = (occ[k] || 0) + 1; let f = FMT[k][(o - 1) % FMT[k].length]; if (f[0] === '1515' && anc === 0 && since < 8) f = FMT[k][o % FMT[k].length]; const pr = Math.min(1, since / Math.max(1, rem - 1));
 const tgt = ([480, 720, 900][anc] + ([1200, 1800, 2400][anc] - [480, 720, 900][anc]) * pr) * ({ T: 1, fart: 1, F: 0.8, V: 0.7, R: 0.5 })[k];
 const big = { T: 0.10, F: 0.08, V: 0.08, R: 0.05, fart: 0.10 }[k] * wk * 1000 / 1000 * (k === 'T' || k === 'fart' ? mid(P.threshold) : k === 'F' ? mid(P.interval) : mid(P.vma));
 let eff = Math.max(tgt, Math.min(big, tgt * 1.5), lastEff[k] || 0);
 if (k === 'T') eff = Math.min(eff, 1800); if (k === 'V') eff = Math.min(eff, 1200);
 let title, desc, main;
-if (f[0] === '3030') { let n = Math.max(6, Math.min(16, Math.round(eff / 30))); if (n < 16 && n * 30 < (lastEff[k] || 0)) n = Math.min(16, Math.ceil(lastEff[k] / 30)); eff = n * 30; title = `VMA ${n} × 30 s / 30 s`; desc = '30 s vite, 30 s de trot, sans t\'arrêter. Toutes les accélérations au même rythme.'; main = [rep(n, run('VMA', { type: 'time', s: 30 }, P.vma), 30)]; }
+if (f[0] === '1515') { let n = Math.max(10, Math.min(30, Math.round(eff / 15))); if (n < 30 && n * 15 < (lastEff[k] || 0)) n = Math.min(30, Math.ceil(lastEff[k] / 15)); eff = n * 15; title = `VMA ${n} × 15 s / 15 s`; desc = '15 s vite, 15 s de trot, sans t\'arrêter. Rythme régulier du début à la fin.'; main = [rep(n, run('VMA', { type: 'time', s: 15 }, P.vma), 15)]; }
+else if (f[0] === 'cont') { const m = Math.max(10, Math.min(30, Math.ceil(eff / 300) * 5)); eff = m * 60; title = `Seuil ${m} min continu`; desc = 'Un seul bloc au seuil, régulier du début à la fin : soutenu mais jamais à fond.'; main = [run('Seuil', T(m), P.threshold)]; }
+else if (f[0] === 'prog') { const m = Math.max(10, Math.min(30, Math.ceil(eff / 120) * 2)), a = m / 2; eff = m * 60; title = `Footing progressif · ${m} min qui accélèrent`; desc = `Après l'échauffement, ${a} min à allure soutenue puis ${a} min à l'allure 10 km, sans pause.`; main = [run('Allure soutenue', T(a), soutR), run('Allure 10 km', T(a), p10R)]; }
+else if (f[0] === '3030') { let n = Math.max(6, Math.min(16, Math.round(eff / 30))); if (n < 16 && n * 30 < (lastEff[k] || 0)) n = Math.min(16, Math.ceil(lastEff[k] / 30)); eff = n * 30; title = `VMA ${n} × 30 s / 30 s`; desc = '30 s vite, 30 s de trot, sans t\'arrêter. Toutes les accélérations au même rythme.'; main = [rep(n, run('VMA', { type: 'time', s: 30 }, P.vma), 30)]; }
 else if (f[0] === 'pyr') { const bl = eff > 560 ? [1, 2, 3, 3, 2, 1] : [1, 2, 3, 2, 1]; eff = bl.reduce((a, b) => a + b, 0) * 60; title = `Variations pyramide ${bl.join('-')} min`; desc = 'Des blocs de plus en plus longs puis de plus en plus courts. Courts : allure 5 km ; 3 min : allure 10 km. Trot 1 min entre chaque.';
 main = bl.map((m) => rep(1, run(m >= 3 ? 'Allure 10 km' : 'Allure 5 km', T(m), m >= 3 ? p10R : P.interval), 60)); }
-else { const [d, r] = f, pace = k === 'T' ? P.threshold : k === 'F' ? P.interval : k === 'fart' ? (d.s >= 120 ? p10R : P.interval) : P.vma, u = sec(d, pace), mx = k === 'R' ? 12 : 10; let n = Math.max(2, Math.min(mx, Math.round(eff / u))); if (n * u < (lastEff[k] || 0) * 0.97) n = Math.min(mx, Math.ceil((lastEff[k] || 0) * 0.97 / u)); eff = n * u;
+else { // Bloc en distance trop long pour un coureur lent (2 répétitions dépasseraient l'effort voulu) : on passe à un bloc en temps.
+if (V7 && f[0].type === 'distance' && 2 * sec(f[0], k === 'T' ? P.threshold : k === 'F' ? P.interval : P.vma) > Math.min(eff * 1.3, k === 'T' ? 1800 : 9e9)) f = k === 'T' ? [T(5), 90] : k === 'F' ? [T(3), 120] : [T(2), 120];
+let [d, r] = f; const pace = k === 'T' ? P.threshold : k === 'F' ? P.interval : k === 'fart' ? (d.s >= 120 ? p10R : P.interval) : P.vma, mx = k === 'R' ? 12 : 10; let u = sec(d, pace), n = Math.max(2, Math.min(mx, Math.round(eff / u))); if (n * u < (lastEff[k] || 0) * 0.97) n = Math.min(mx, Math.ceil((lastEff[k] || 0) * 0.97 / u)); if (V7 && k === 'T') n = Math.max(2, Math.min(n, Math.floor(1800 / u)));
+// Seuil au plafond de 30 min : si le format choisi ne tombe pas juste, blocs de 5 min (6 × 5 = 30).
+if (V7 && k === 'T' && n * u < (lastEff[k] || 0) * 0.95) { d = T(5); r = 90; u = 300; n = Math.min(6, Math.ceil((lastEff[k] || 0) * 0.97 / 300)); } eff = n * u;
 const nm = k === 'T' ? 'Seuil' : k === 'F' ? 'Allure 5 km' : k === 'fart' ? (d.s >= 120 ? 'Allure 10 km' : 'Allure 5 km') : 'VMA';
-title = `${k === 'T' ? 'Seuil' : k === 'F' ? 'Fractionné' : k === 'fart' ? 'Variations' : 'VMA'} ${n} × ${bl(d)}`;
+title = `${k === 'T' ? 'Seuil' : k === 'F' ? 'Fractionné' : k === 'fart' ? 'Variations' : 'VMA'} ${n} × ${d.type === 'distance' && d.m >= 2000 ? d.m / 1000 + ' km' : bl(d)}${V7 && d.s === 60 && r === 60 ? ' / 1 min' : ''}`;
 desc = k === 'T' ? 'Soutenu mais régulier, jamais à fond : tu parles par mots isolés.' : k === 'F' ? 'Allure 5 km, toutes les répétitions à la même vitesse. Récupère en trottinant.' : k === 'fart' ? `Accélérations de ${bl(d)} à l'${nm.toLowerCase()}, trot entre chaque pour récupérer.` : 'Vite mais contrôlé, toutes les répétitions au même rythme. Récupère en trottinant.';
 main = [rep(n, run(nm, d, pace), r)]; }
-lastEff[k] = eff; lastAny = eff;
+lastEff[k] = V7 ? Math.min(eff, k === 'T' ? 1800 : k === 'V' ? 1200 : 9e9) : eff; lastAny = eff;
 return Q(title, desc, main); };
 let lastAny = 0;
 const mk = (k0, w) => { const since = w - w0;
@@ -1097,7 +1107,7 @@ let cur = store.get('pb.cur', null);
 const sundayIn = (weeks) => addDays(monday(today), weeks * 7 + 6);
 if (!plans) plans = {};
 const makeExample = () => {
-const cfg = { name: 'Semi de printemps', dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 6, start: key(addDays(monday(today), -14)) };
+const cfg = { name: 'Semi de printemps', dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 7, start: key(addDays(monday(today), -14)) };
 const fb = {};
 const p0 = buildPlan(cfg, {});
 const pattern = ['bien', 'facile', 'facile', 'bien', 'dur', 'bien'];
@@ -1340,7 +1350,7 @@ if (!edit) document.getElementById('f-back').addEventListener('click', () => { c
 document.getElementById('setup').addEventListener('submit', (e) => {
 e.preventDefault();
 const f = e.target, err = document.getElementById('err'), upTo = edit ? 2 : stp, errs = [], E = (m, st) => errs.push([m, st]);
-const cfg = { name: f.pname.value.trim(), dist: f.dist.value, raceDate: f.raceDate.value, goal: parseTime(f.goal.value), noGoal: f.noGoal.checked, first: f.first.value === '1', refDist: f.refDist.value, refTime: parseTime(f.refTime.value), weekKm: Math.round(Number(f.weekKm.value) || 0), days: pickedDays(), longDay: longSel, startLong: Math.round((Number(String(f.startLong.value).replace(',', '.')) || 8) * 2) / 2, km: f.dist.value === 'autre' ? Number(String(f.distKm.value).replace(',', '.')) : undefined, anc: f.anc.value === '' ? undefined : Number(f.anc.value), v: 6 };
+const cfg = { name: f.pname.value.trim(), dist: f.dist.value, raceDate: f.raceDate.value, goal: parseTime(f.goal.value), noGoal: f.noGoal.checked, first: f.first.value === '1', refDist: f.refDist.value, refTime: parseTime(f.refTime.value), weekKm: Math.round(Number(f.weekKm.value) || 0), days: pickedDays(), longDay: longSel, startLong: Math.round((Number(String(f.startLong.value).replace(',', '.')) || 8) * 2) / 2, km: f.dist.value === 'autre' ? Number(String(f.distKm.value).replace(',', '.')) : undefined, anc: f.anc.value === '' ? undefined : Number(f.anc.value), v: 7 };
 cfg.runs = cfg.days.length;
 cfg.goal = parseTime(f.goal.value, distOf(cfg).km); cfg.refTime = parseTime(f.refTime.value, REF[cfg.refDist][0]);
 // Débutant : pas de chrono ni de volume à donner. Repère prudent (10 km en 1 h 15), sans objectif chrono.
@@ -1715,7 +1725,7 @@ ${saved.length ? '' : previewHtml()}`;
 }
 
 // Accueil (1.16) : aperçu d'une vraie semaine, tirée du plan exemple (semi en 1:55).
-const previewHtml = () => { const cfg = { dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 6, start: key(monday(today)) };
+const previewHtml = () => { const cfg = { dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 7, start: key(monday(today)) };
 const plan = buildPlan(cfg, {}), wi = Math.min(5, plan.weeks.length - 1), W = plan.weeks[wi];
 return `<section class="card pv"><div class="pv-h"><div><b>Aperçu d'un vrai plan</b><span class="note">Semi-marathon en 1:55 · semaine ${wi + 1} sur ${plan.weeks.length}</span></div><button type="button" class="btn sm" data-go="example">Tout voir</button></div>
 <ul class="pv-l">${W.sessions.map((x) => `<li style="--c:${typeVar(x.type)}"><span class="pv-d">${cap(x.date.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', ''))}</span><span class="dot"></span><span class="pv-t"><b>${esc(x.title)}</b><small>${x.rw ? 'Course/marche' : TYPE[x.type]} · <span class="tnum">${sMeta(x)}</span></small></span></li>`).join('')}</ul></section>`; };
