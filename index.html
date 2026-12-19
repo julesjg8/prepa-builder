@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Crée ton plan d'entraînement course à pied, du 5 km au marathon ou la distance de ton choix, avec allures et auto-régulation.">
-<meta name="theme-color" content="#d9541c">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f3f1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1012">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Prépa Builder">
 <link rel="manifest" href="manifest.json">
@@ -877,8 +878,10 @@ const run = (name, dur, r) => step(name, 'active', dur, range(r), mid(r));
 const v3 = cfg.v >= 3, anc = v3 && !cfg.novice ? (cfg.anc >= 0 && cfg.anc <= 2 ? cfg.anc : 1) : v3 ? 0 : 1;
 // Échauffement en zone 2 : 10 min (moins d'un an), 15 min, ou 20 min + gammes + 4 accélérations (plus de 3 ans). Retour au calme 10 min pour tous.
 const gam = () => step('Gammes', 'drill', T(3), null, P.easy + 60, 'montées de genoux, talons-fesses, pas chassés');
-const wu = (min = v3 ? [10, 15, 20][anc] : 15, big = v3 && anc === 2) => [step('Échauffement', 'warmup', T(min), range(easyR), P.easy), ...(big ? [gam()] : []), { repeat: big ? 4 : 3, steps: [step('Accélération', 'active', { type: 'time', s: 20 }, null, mid(P.interval), 'progressive'), rec(40, 'en marchant')] }];
-const cd = (min = 10) => step('Retour au calme', 'cooldown', T(min), range(easyR), P.easy);
+// 1.20 : sous 20 km/semaine, échauffement 10 min max et retour au calme 5 min (plans créés en 1.20 et après).
+const smallV = cfg.v >= 5 && !cfg.novice && cfg.weekKm < 20;
+const wu = (min = v3 ? Math.min([10, 15, 20][anc], smallV ? 10 : 99) : 15, big = v3 && anc === 2) => [step('Échauffement', 'warmup', T(min), range(easyR), P.easy), ...(big ? [gam()] : []), { repeat: big ? 4 : 3, steps: [step('Accélération', 'active', { type: 'time', s: 20 }, null, mid(P.interval), 'progressive'), rec(40, 'en marchant')] }];
+const cd = (min = smallV ? 5 : 10) => step('Retour au calme', 'cooldown', T(min), range(easyR), P.easy);
 const thr = (dur) => run('Seuil', dur, P.threshold);
 const raceS = (dur) => run('Allure course', dur, raceR);
 const rep = (n, work, restSec) => ({ repeat: n, steps: [work, rec(restSec)] });
@@ -965,7 +968,7 @@ const wk = cfg.weekKm || 25, EASY_MIN = cfg.novice ? [30, 30, 30, 30] : wk < 15 
 // Sortie longue : jamais plus de 10 % au-dessus de la plus longue des semaines d'avant (Frandsen et al. 2025, BJSM),
 // et pour une première, plafond à 90 % de la distance : la distance complète, c'est le jour J.
 const cap3h = Math.floor((3.25 * 3600) / P.long);
-const v2 = cfg.v >= 2, v4 = cfg.v >= 4; // plans d'avant la 1.8 : ancienne progression, pour ne pas changer un plan en cours
+const v2 = cfg.v >= 2, v4 = cfg.v >= 4; // v5 (1.20) : mêmes règles que v4, échauffements courts pour les petits volumes // plans d'avant la 1.8 : ancienne progression, pour ne pas changer un plan en cours
 const maxLong = !v2 ? Math.max(10, Math.min(cfg.first ? Math.round(D.peakLong * 0.9) : D.peakLong, cap3h)) : cfg.first ? Math.max(Math.min(sL, D.peakLong), Math.min(Math.round(D.peakLong * 0.9), Math.floor(D.km * 1.8) / 2, cap3h)) : Math.max(Math.min(10, D.peakLong), Math.min(D.peakLong, cap3h));
 const baseInc = short ? 1 : 2, step10 = (x) => Math.max(0.5, Math.floor(x * 0.2) / 2);
 let lastLong = v2 ? sL : Math.max(6, sL) - 2, firstLong = v2, prog = 0, tested = false, prevCap = false;
@@ -1057,7 +1060,7 @@ let cur = store.get('pb.cur', null);
 const sundayIn = (weeks) => addDays(monday(today), weeks * 7 + 6);
 if (!plans) plans = {};
 const makeExample = () => {
-const cfg = { name: 'Semi de printemps', dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 4, start: key(addDays(monday(today), -14)) };
+const cfg = { name: 'Semi de printemps', dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 5, start: key(addDays(monday(today), -14)) };
 const fb = {};
 const p0 = buildPlan(cfg, {});
 const pattern = ['bien', 'facile', 'facile', 'bien', 'dur', 'bien'];
@@ -1222,10 +1225,10 @@ ${edit ? '' : '<div class="stp-bar" aria-hidden="true"><i></i><i></i><i></i></di
 <div class="field full"><span class="lbl">Peux-tu courir 30 min sans t'arrêter ?</span><div class="choice"><label><input type="radio" name="novice" value="0" ${c.novice ? '' : 'checked'}><span>Oui</span></label><label><input type="radio" name="novice" value="1" ${c.novice ? 'checked' : ''}><span>Pas encore</span></label></div><small data-nv ${c.novice ? '' : 'hidden'}>On commence en alternant course et marche, 3 sorties par semaine. Pas de chrono ni de kilomètres à donner. En cas de doute sur ta santé, parles-en à ton médecin avant de commencer.</small></div>
 <div class="field full" data-nh><span class="lbl">As-tu déjà couru cette distance ?</span><div class="choice"><label><input type="radio" name="first" value="0" ${c.first ? '' : 'checked'}><span>Oui</span></label><label><input type="radio" name="first" value="1" ${c.first ? 'checked' : ''}><span>Non, ce sera la première</span></label></div><small>Pour une première, la sortie longue monte plus doucement et reste sous la distance de la course</small></div>
 <div class="field"><label for="f-date">Date de la course</label><span class="date-box"><input id="f-date" name="raceDate" type="date" value="${c.raceDate}" required><span class="date-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span></span><small>Entre 6 et 30 semaines</small></div>
-<div class="field" data-nh><label for="f-goal">Temps visé</label><input id="f-goal" name="goal" type="text" autocomplete="off" placeholder="1h55" value="${isFinite(c.goal) && !c.noGoal ? fmtDur(c.goal) : ''}" ${c.noGoal ? 'disabled' : ''}><span class="t-ok" id="f-goal-ok"></span><small>Ex. 1h55, 1:55 ou 1:55:30</small><label class="chk"><input type="checkbox" name="noGoal" ${c.noGoal ? 'checked' : ''}><span>Je ne vise pas de chrono</span></label></div>
+<div class="field" data-nh><label for="f-goal">Temps visé</label><input id="f-goal" name="goal" type="text" inputmode="decimal" autocomplete="off" placeholder="1,55" value="${isFinite(c.goal) && !c.noGoal ? fmtDur(c.goal) : ''}" ${c.noGoal ? 'disabled' : ''}><span class="t-ok" id="f-goal-ok"></span><small>Ex. 1,55 ou 1:55:30</small><label class="chk"><input type="checkbox" name="noGoal" ${c.noGoal ? 'checked' : ''}><span>Je ne vise pas de chrono</span></label></div>
 </div><div class="stp" data-stp="1"><span class="stp-t full">Ton niveau</span>
 <div class="field full" data-nh><span class="lbl">Ton meilleur chrono récent</span><div class="choice">${Object.entries(REF).map(([k, r]) => `<label><input type="radio" name="refDist" value="${k}" ${(c.refDist || '10k') === k ? 'checked' : ''}><span>${r[1]}</span></label>`).join('')}</div>
-<input id="f-ref" name="refTime" type="text" autocomplete="off" aria-label="Temps réalisé" placeholder="52:30" value="${isFinite(c.refTime ?? c.ref10k) ? fmtDur(c.refTime ?? c.ref10k) : ''}"><span class="t-ok" id="f-ref-ok"></span><small>Une course ou un test couru à fond dans les 2 derniers mois, sur la distance de ton choix. Pas de chrono ? Mets ton estimation honnête. Il sert à calculer toutes tes allures.</small></div>
+<input id="f-ref" name="refTime" type="text" inputmode="decimal" autocomplete="off" aria-label="Temps réalisé" placeholder="52:30" value="${isFinite(c.refTime ?? c.ref10k) ? fmtDur(c.refTime ?? c.ref10k) : ''}"><span class="t-ok" id="f-ref-ok"></span><small>Une course ou un test couru à fond dans les 2 derniers mois, sur la distance de ton choix. Pas de chrono ? Mets ton estimation honnête. Il sert à calculer toutes tes allures.</small></div>
 <div class="field full" data-nh><span class="lbl">Tu cours régulièrement depuis combien de temps ?</span><div class="choice">${[['0', 'Moins d\'un an'], ['1', '1 à 3 ans'], ['2', 'Plus de 3 ans']].map(([k, l]) => `<label><input type="radio" name="anc" value="${k}" ${c.anc != null && String(c.anc) === k ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div><small>Choisit le type de séances et leur progression. À partir d'un an, la 1re séance est un test VMA.</small></div>
 <div class="field" data-nh><label for="f-km">Tes km par semaine en ce moment</label><input id="f-km" name="weekKm" type="number" inputmode="numeric" min="5" max="150" value="${c.weekKm || 25}"><small>Moyenne des 4 dernières semaines</small></div>
 <div class="field" data-nh><label for="f-long">Ta plus longue sortie récente (km)</label><input id="f-long" name="startLong" type="number" inputmode="numeric" min="3" max="35" step="0.5" value="${c.startLong}"></div>
@@ -1289,7 +1292,7 @@ if (!edit) document.getElementById('f-back').addEventListener('click', () => { c
 document.getElementById('setup').addEventListener('submit', (e) => {
 e.preventDefault();
 const f = e.target, err = document.getElementById('err'), upTo = edit ? 2 : stp, errs = [], E = (m, st) => errs.push([m, st]);
-const cfg = { name: f.pname.value.trim(), dist: f.dist.value, raceDate: f.raceDate.value, goal: parseTime(f.goal.value), noGoal: f.noGoal.checked, first: f.first.value === '1', refDist: f.refDist.value, refTime: parseTime(f.refTime.value), weekKm: Math.round(Number(f.weekKm.value) || 0), days: pickedDays(), longDay: longSel, startLong: Math.round((Number(String(f.startLong.value).replace(',', '.')) || 8) * 2) / 2, km: f.dist.value === 'autre' ? Number(String(f.distKm.value).replace(',', '.')) : undefined, anc: f.anc.value === '' ? undefined : Number(f.anc.value), v: 4 };
+const cfg = { name: f.pname.value.trim(), dist: f.dist.value, raceDate: f.raceDate.value, goal: parseTime(f.goal.value), noGoal: f.noGoal.checked, first: f.first.value === '1', refDist: f.refDist.value, refTime: parseTime(f.refTime.value), weekKm: Math.round(Number(f.weekKm.value) || 0), days: pickedDays(), longDay: longSel, startLong: Math.round((Number(String(f.startLong.value).replace(',', '.')) || 8) * 2) / 2, km: f.dist.value === 'autre' ? Number(String(f.distKm.value).replace(',', '.')) : undefined, anc: f.anc.value === '' ? undefined : Number(f.anc.value), v: 5 };
 cfg.runs = cfg.days.length;
 cfg.goal = parseTime(f.goal.value, distOf(cfg).km); cfg.refTime = parseTime(f.refTime.value, REF[cfg.refDist][0]);
 // Débutant : pas de chrono ni de volume à donner. Repère prudent (10 km en 1 h 15), sans objectif chrono.
@@ -1323,7 +1326,10 @@ err.textContent = ''; err.classList.remove('soft');
 if (upTo < 2) return goStep(upTo === 0 && cfg.novice ? 2 : upTo + 1);
 // Course trop proche pour la distance : on prévient une fois, « Générer quand même » crée le plan.
 const slow = cfg.noGoal && !cfg.novice && cfg.goal / D.km > 600 ? `Ton temps estimé est d'environ ${fmtHM(cfg.goal)}. Vérifie le temps limite de ta course avant de t'inscrire.` : '';
-const sig = JSON.stringify(cfg), w8 = sig === warned ? '' : [tooClose(cfg), slow].filter(Boolean).join(' ');
+// 1.20 : formulaire incohérent (moins de 5 km par sortie, ou plus longue sortie plus courte que la sortie moyenne).
+const per = cfg.weekKm / cfg.runs, inco = cfg.novice ? [] : [per < 5 ? `Avec ${cfg.weekKm} km par semaine, ${cfg.runs} sorties donnent des séances très courtes, et le plan démarrera au-dessus de ton volume (au moins 30 min par footing). Pense à ${Math.max(2, Math.floor(cfg.weekKm / 5))} sorties par semaine.` : '',
+cfg.startLong < per ? `Ta plus longue sortie récente (${kmTxt(cfg.startLong)} km) est plus courte que ta sortie moyenne (${cfg.weekKm} km ÷ ${cfg.runs} sorties = ${kmTxt(Math.round(per * 2) / 2)} km). Vérifie ce chiffre : le plan part de là pour la sortie longue.` : ''];
+const sig = JSON.stringify(cfg), w8 = sig === warned ? '' : [tooClose(cfg), slow, ...inco].filter(Boolean).join(' ');
 if (w8) { warned = sig; err.textContent = w8; err.classList.add('soft'); document.getElementById('f-go').textContent = 'Générer quand même'; return; }
 if (P) { P.cfg = cfg; } else { cur = 'p' + Date.now().toString(36); plans[cur] = { cfg, fb: {} }; }
 save(); sub = 'week'; weekIdx = monthIdx = null; goTo('plan');
@@ -1378,7 +1384,7 @@ return `<section class="card plus">
 <section class="card" id="course"></section>
 <details class="card records"><summary><h2>Mes records</h2><span class="sub">${nRec ? `${nRec} distance${nRec > 1 ? 's' : ''}` : 'aucun pour l\'instant'} · toucher pour voir</span></summary>
 <div class="rec-list">${rows || '<p class="note">Aucun record noté.</p>'}</div>
-<div class="rec-add"><select id="recK" aria-label="Distance">${REC.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><input id="recT" type="text" placeholder="45:30" autocomplete="off" aria-label="Temps"><input id="recD" type="date" value="${key(today)}" aria-label="Date"><button type="button" class="btn sm" data-recadd="1">Noter</button></div>
+<div class="rec-add"><select id="recK" aria-label="Distance">${REC.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><input id="recT" type="text" inputmode="decimal" placeholder="45:30" autocomplete="off" aria-label="Temps"><input id="recD" type="date" value="${key(today)}" aria-label="Date"><button type="button" class="btn sm" data-recadd="1">Noter</button></div>
 <p class="note rec-msg" role="status">Ton chrono de référence compte automatiquement. Un meilleur temps ailleurs ? Note-le.</p></details>`; };
 
 const verdictOf = (c, D) => {
@@ -1399,10 +1405,10 @@ return `<section class="card osheet" id="sheet"><h2 style="font-size:17px">Chang
 <p class="note">Les semaines passées ne bougent pas. Tes ressentis restent.</p><span class="err" id="s-err" role="alert"></span></section>`; };
 const goalSheet = (P, D) => { const c = P.cfg;
 return `<section class="card osheet" id="sheet"><h2 style="font-size:17px">Mon objectif</h2>
-<div class="form"><div class="field"><label for="g-goal">Temps visé</label><input id="g-goal" name="ggoal" type="text" autocomplete="off" value="${c.noGoal ? '' : fmtDur(c.goal)}" ${c.noGoal ? 'disabled' : ''}><span class="t-ok" id="g-goal-ok"></span><label class="chk"><input type="checkbox" name="gno" ${c.noGoal ? 'checked' : ''}><span>Je ne vise pas de chrono</span></label></div>
+<div class="form"><div class="field"><label for="g-goal">Temps visé</label><input id="g-goal" name="ggoal" type="text" inputmode="decimal" autocomplete="off" value="${c.noGoal ? '' : fmtDur(c.goal)}" ${c.noGoal ? 'disabled' : ''}><span class="t-ok" id="g-goal-ok"></span><label class="chk"><input type="checkbox" name="gno" ${c.noGoal ? 'checked' : ''}><span>Je ne vise pas de chrono</span></label></div>
 <div class="field"><label for="g-date">Date de la course</label><span class="date-box"><input id="g-date" name="gdate" type="date" value="${c.raceDate}" min="${key(addDays(today, 7))}"><span class="date-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span></span></div>
 <div class="field full"><span class="lbl">Meilleur chrono récent</span><div class="choice">${Object.entries(REF).map(([k, r]) => `<label><input type="radio" name="grefd" value="${k}" ${(c.refDist || '10k') === k ? 'checked' : ''}><span>${r[1]}</span></label>`).join('')}</div>
-<input name="greft" type="text" autocomplete="off" aria-label="Temps réalisé" value="${fmtDur(c.refTime ?? c.ref10k)}"><span class="t-ok" id="g-ref-ok"></span></div></div>
+<input name="greft" type="text" inputmode="decimal" autocomplete="off" aria-label="Temps réalisé" value="${fmtDur(c.refTime ?? c.ref10k)}"><span class="t-ok" id="g-ref-ok"></span></div></div>
 <div class="banner" id="g-prev" role="status"></div>
 <div class="mv-acts"><button type="button" class="btn sm primary" data-sapply="goal">Appliquer</button><button type="button" class="btn sm" data-sheet="close">Annuler</button></div>
 <p class="note">La semaine en cours et la suite sont recalculées, les semaines passées ne bougent pas. Distance, volume ou nom : <button type="button" class="linkbtn" data-go="edit">tout modifier</button>.</p><span class="err" id="s-err" role="alert"></span></section>`; };
@@ -1660,7 +1666,7 @@ ${saved.length ? '' : previewHtml()}`;
 }
 
 // Accueil (1.16) : aperçu d'une vraie semaine, tirée du plan exemple (semi en 1:55).
-const previewHtml = () => { const cfg = { dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 4, start: key(monday(today)) };
+const previewHtml = () => { const cfg = { dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 5, start: key(monday(today)) };
 const plan = buildPlan(cfg, {}), wi = Math.min(5, plan.weeks.length - 1), W = plan.weeks[wi];
 return `<section class="card pv"><div class="pv-h"><div><b>Aperçu d'un vrai plan</b><span class="note">Semi-marathon en 1:55 · semaine ${wi + 1} sur ${plan.weeks.length}</span></div><button type="button" class="btn sm" data-go="example">Tout voir</button></div>
 <ul class="pv-l">${W.sessions.map((x) => `<li style="--c:${typeVar(x.type)}"><span class="pv-d">${cap(x.date.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', ''))}</span><span class="dot"></span><span class="pv-t"><b>${esc(x.title)}</b><small>${x.rw ? 'Course/marche' : TYPE[x.type]} · <span class="tnum">${sMeta(x)}</span></small></span></li>`).join('')}</ul></section>`; };
@@ -1821,7 +1827,7 @@ if (navigator.share) navigator.share({ title, text: 'Mon plan d\'entraînement P
 else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { t.textContent = 'Lien copié ✓'; }, () => showLink(t, url));
 else showLink(t, url); return; }
 if (d.recadd) { const k = document.getElementById('recK').value, tt = parseTime(document.getElementById('recT').value, REC.find((x) => x[0] === k)[2]), dd = document.getElementById('recD').value, m = app.querySelector('.rec-msg');
-if (!isFinite(tt) || tt < 600 || !/^\d{4}-\d{2}-\d{2}$/.test(dd)) { m.textContent = 'Exemples : 45:30, 1h52 ou 1:52:10.'; m.classList.add('err'); return; }
+if (!isFinite(tt) || tt < 600 || !/^\d{4}-\d{2}-\d{2}$/.test(dd)) { m.textContent = 'Exemples : 45,30, 1,52 ou 1:52:10.'; m.classList.add('err'); return; }
 const r = store.get('pb.records', {}); r[k] = { t: tt, d: dd }; store.set('pb.records', r); render(); const det = app.querySelector('.records'); if (det) det.open = true; return; }
 if (d.recdel) { const r = store.get('pb.records', {}); delete r[d.recdel]; store.set('pb.records', r); render(); const det = app.querySelector('.records'); if (det) det.open = true; return; }
 if (d.go === 'import') { imp = imp ? null : { open: true }; render(); const i = document.getElementById('impL'); if (i) i.focus(); return; }
