@@ -78,7 +78,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:17px;flex:1;min-width:0}
 .logo{width:30px;height:30px;border-radius:10px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:13px}
 .wrap{padding-block:18px 64px;display:flex;flex-direction:column;gap:16px}
-.legal-foot{padding-block:0 32px;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:13px}.legal-foot a{color:var(--muted)}#app{padding-bottom:24px}
+.legal-foot{padding-block:0 32px;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:13px}.legal-foot a{color:var(--muted)}.news-b{border:0;background:none;padding:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}#app{padding-bottom:24px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}
 .eyebrow{font-size:12px;font-weight:700;color:var(--accent-ink)}
 .sub,.note{color:var(--muted);font-size:13px}
@@ -399,7 +399,8 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
 </div></header>
 <div class="xf-bar wrap" id="xfBar" hidden><div class="xf-bar-in"><span><b>Prépa Builder change d'adresse.</b> Emporte tes plans, tes ressentis et tes records sur la nouvelle en un geste.</span><button type="button" class="btn sm primary" data-xf="move">Transférer mes plans</button></div></div>
 <main class="wrap" id="app"></main>
-<footer class="legal-foot wrap"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html#sante">Avertissement santé</a></footer>
+<footer class="legal-foot wrap"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html#sante">Avertissement santé</a><button type="button" class="news-b" id="newsBtn">Quoi de neuf · 1.25</button></footer>
+<script src="kit.js?v=125"></script>
 <script>
 // Transfert et sauvegarde (1.16) : tout ce que l'app garde sur l'appareil (clés « pb. »)
 // part dans un lien « #t= » (changement d'adresse du site) ou dans un fichier de sauvegarde.
@@ -1344,6 +1345,33 @@ ${s ? `<button type="button" class="hc-s" data-goto="${s.id}">${now ? '' : `<spa
 <div class="sp"><b>${today < d0 ? `Démarre le ${d0.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}` : `Semaine ${ci + 1} sur ${n}`}</b><span class="m">${PHASE[W.phase]}</span></div>
 <div class="hc-p" role="img" aria-label="Phases du plan : ${plan.phases.map((p) => PHASE[p.k]).join(', ')}">${phs}</div>${stats}</section>`; };
 
+// ---------- 1.25 : mots rapides, bilan de la semaine, frise, chaussures, fourchette (dessins dans kit.js) ----------
+const wordsUi = (id, txt) => app.querySelectorAll('[data-ktw]').forEach((b) => { if (b.dataset.ktw === id) b.setAttribute('aria-pressed', String(Kit.wordOn(txt, +b.dataset.w))); });
+const pl = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+const gaugeOf = (c, D) => { if (c.novice || c.noGoal || !isFinite(c.goal)) return ''; const e = est(c, D.km); return Kit.gauge({ lo: e.range ? e.lo : e.t, hi: e.range ? e.hi : e.t, goal: c.goal, goalTxt: fmtDur(c.goal), fmt: estT }); };
+// Bilan : le dimanche dès que tout est noté (ou à 18 h), puis tout le lundi. Au moins une séance faite.
+const recapOf = (P, plan, d0) => { if (P.example) return null; const th = monday(today), sun = today.getDay() === 0, m = +today === +th ? addDays(th, -7) : sun ? th : null; if (!m) return null;
+const w = plan.weeks.find((x) => key(x.monday) === key(m)); if (!w || !w.sessions.length || w.wtr === 0) return null; const dn = w.sessions.filter((s) => isDone(P, s));
+if (!dn.length || (sun && new Date().getHours() < 18 && !w.sessions.every((s) => P.fb[s.id]))) return null;
+const days = Array(7).fill(0); dn.forEach((s) => { days[(s.date.getDay() + 6) % 7] += s.km; });
+return { top: `Semaine ${w.index + 1} sur ${plan.weeks.length}`, big: `${pl(dn.length, 'séance')} sur ${w.sessions.length}`, km: days, lines: [[`${Math.round(dn.reduce((a, s) => a + s.km, 0))} km prévus`, `dans les séances cochées`], ['Ressenti :', FB.map(([k, l]) => [dn.filter((s) => P.fb[s.id] === k).length, l.toLowerCase()]).filter((x) => x[0]).map((x) => x.join(' ')).join(', '), true]] }; };
+let recapW = null;
+const friseOf = (P, plan, all, ci, d0) => { const D = plan.D, n = plan.weeks.length, days = Math.round((plan.raceDate - today) / DAY), W = plan.weeks[ci], full = today.getDay() === 0 && days > 0 && W.sessions.length && W.sessions.every((s) => P.fb[s.id]);
+const done = days < 0 ? n : today < d0 ? 0 : ci + (full ? 1 : 0), marks = {};
+const longs = all.filter((s) => s.type === 'long' && !s.rw), top = longs.length ? longs.reduce((b, s) => (s.km > b.km ? s : b)) : null, wi = (s) => plan.weeks.findIndex((w) => w.sessions.includes(s));
+if (top) marks[wi(top)] = ['l', `${fmt1(top.km)} km`];
+all.filter((s) => s.type === 'test').forEach((s) => { marks[wi(s)] = ['t', /VMA/.test(s.title) ? 'Test VMA' : /10 km/.test(s.title) ? '10 km' : /5 km/.test(s.title) ? '5 km' : 'Test']; });
+const skip = new Set(plan.weeks.filter((w) => w.index < done && !w.sessions.some((s) => isDone(P, s))).map((w) => w.index)), k = Math.max(0, done - skip.size), left = n - done;
+return `<div class="kt-r" style="margin:14px 0 6px"><b>${k ? `${pl(k, 'semaine')} faite${k > 1 ? 's' : ''}` : today < d0 ? 'Bientôt le départ' : 'C\'est parti'}</b>${left ? `<b class="tnum">Reste ${left}</b>` : ''}</div>
+${Kit.frise({ n, done, cur: days < 0 ? -1 : done, curTxt: today < d0 ? 'Départ' : full ? 'Demain' : 'En cours', marks, skip, name: D.label, label: `Chemin de ${n} semaines : ${k} faites, ${left} à venir, puis ${D.label}` })}`; };
+// Chaussures : communes à tous les plans. Les km viennent des séances cochées.
+const shoeBox = Kit.shoes({ load: () => store.get('pb.shoes', null), save: (v) => store.set('pb.shoes', v) });
+const shoeSync = (P, all) => { if (P.example) return; shoeBox.sync(all.filter((s) => isDone(P, s)).map((s) => ({ id: `${cur}|${s.id}`, km: Math.round(s.km * 10) / 10, label: `${Math.round(s.km)} km, ${dShort(s.date)}` })), `${cur}|`, true); };
+// Nouveautés affichées une fois après une mise à jour. Une petite correction (1.25.1) ne s'ajoute pas ici.
+const NEWS = [
+{ v: '1.25', d: '20 déc.', items: [['t', 'Bilan de la semaine', 'Chaque dimanche soir, à partager'], ['f', 'Compteur de chaussures', 'Dans Plus, une alerte quand une paire est usée'], ['l', 'Frise de ta prépa', 'Dans Programme, tout le chemin vers la course']], more: 'mots rapides après une séance, fourchette d\'objectif dans Paramètres' },
+{ v: '1.24', d: '20 déc.', old: 'Séance du jour en haut, icônes, renforcement' }, { v: '1.23', d: '19 déc.', old: 'Lexique et test VMA pour les débutants' }];
+
 // ---------- 1.24 : renforcement (P.renfo = { on, mat, from, sets, done }) ----------
 // Personnages : articulations calculées, longueurs constantes.
 const kn=(a,b,l,s)=>{ const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.max(.1,Math.hypot(dx,dy)),h=Math.sqrt(Math.max(0,l*l-d*d/4));return[(a[0]+b[0])/2+s*dy/d*h,(a[1]+b[1])/2-s*dx/d*h]};
@@ -1408,7 +1436,7 @@ ${open ? `<ul class="steps">${stepsHtml(s.steps)}</ul><button type="button" clas
 ${P.cfg.nutri ? fuelTxt(s) : ''}
 ${vmaBox(s, P)}${midBox(s, P)}
 ${moveHtml(s, P)}
-${s.type === 'race' ? '' : `<div class="fb"><span class="q">${v ? 'Ton ressenti' : s.date <= today ? 'Séance faite ? Note ton ressenti' : 'À noter après la séance'}</span>${FB.map(([k, l]) => `<button type="button" data-fb="${s.id}" data-v="${k}" class="${v === k ? 'on' : ''}" aria-pressed="${v === k}" ${s.date > today ? 'disabled' : ''}>${l}</button>`).join('')}${heldBox(s, P, v)}${s.date <= today ? `<textarea class="fb-note" data-note="${s.id}" rows="2" maxlength="500" placeholder="Un mot sur ta séance (facultatif)" aria-label="Ressenti écrit">${esc((P.notes || {})[s.id] || '')}</textarea>` : ''}</div>`}
+${s.type === 'race' ? '' : `<div class="fb"><span class="q">${v ? 'Ton ressenti' : s.date <= today ? 'Séance faite ? Note ton ressenti' : 'À noter après la séance'}</span>${FB.map(([k, l]) => `<button type="button" data-fb="${s.id}" data-v="${k}" class="${v === k ? 'on' : ''}" aria-pressed="${v === k}" ${s.date > today ? 'disabled' : ''}>${l}</button>`).join('')}${heldBox(s, P, v)}${s.date <= today ? `<textarea class="fb-note" data-note="${s.id}" rows="2" maxlength="500" placeholder="Un mot sur ta séance (facultatif)" aria-label="Ressenti écrit">${esc((P.notes || {})[s.id] || '')}</textarea>` : ''}</div>${s.date <= today ? Kit.wordsHtml(s.id, (P.notes || {})[s.id] || '') : ''}`}
 </div>`;
 };
 
@@ -1600,6 +1628,7 @@ return `<section class="card plus">
 <details class="gt-guide"><summary class="gt-gh"><span class="gt-gi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span class="gt-gt"><b>Dans le calendrier de l'iPhone</b><small>3 étapes · toutes les séances à venir</small></span></summary><div class="gt-gb"><ol class="gt-stp"><li>Une seule fois : app Calendrier › Calendriers › <b>Ajouter un calendrier</b>, nomme-le <b>Prépa</b>.</li><li>Télécharge les séances, puis touche <b>Tout ajouter</b> et choisis <b>Prépa</b>.<button type="button" class="btn primary" data-ics="1">Télécharger le calendrier</button></li><li>Séance déplacée ? Supprime le calendrier <b>Prépa</b> (toutes ses séances partent d'un coup), recrée-le, puis télécharge à nouveau.</li></ol></div></details>
 <div class="tool"><div><b>Partager le plan</b><p class="note">Envoie un lien : la personne retrouve le même plan (sans tes ressentis).</p></div><button type="button" class="btn sm" data-share="1">Partager</button></div>
 </section>
+${P.example ? '' : '<section class="card"><h2>Mes chaussures</h2><p class="note" style="margin:4px 0 14px">Les km viennent des séances cochées.</p><div id="shoes"></div></section>'}
 <section class="card" id="course"></section>
 <details class="card records"><summary><h2>Mes records</h2><span class="sub">${nRec ? `${nRec} distance${nRec > 1 ? 's' : ''}` : 'aucun pour l\'instant'} · toucher pour voir</span></summary>
 <div class="rec-list">${rows || '<p class="note">Aucun record noté.</p>'}</div>
@@ -1660,7 +1689,7 @@ box.querySelector('#g-ref-ok').textContent = gr.value.trim() ? tSaid(parseTime(g
 const r = readGoal(P), pv = box.querySelector('#g-prev');
 if (r.err) { pv.textContent = r.err; return; }
 const D = distOf(r.cfg), v = verdictOf(r.cfg, D), rp0 = P.cfg.goal / D.km, rp1 = r.cfg.goal / D.km;
-pv.innerHTML = `Allure course : ${fmtPace(rp0)}${Math.round(rp0) === Math.round(rp1) ? '' : ` → <b>${fmtPace(rp1)}</b>`} /km · <span class="pill ${v[0]}">${v[1]}</span>`; } };
+pv.innerHTML = `Allure course : ${fmtPace(rp0)}${Math.round(rp0) === Math.round(rp1) ? '' : ` → <b>${fmtPace(rp1)}</b>`} /km · <span class="pill ${v[0]}">${v[1]}</span>${gaugeOf(r.cfg, D)}`; } };
 
 // Même séance déplacée 2 fois du même jour vers le même jour : proposer de changer les jours pour la suite du plan.
 const TYPE_DE = { easy: 'ton footing', quality: 'ta séance de qualité', long: 'ta sortie longue' };
@@ -1748,6 +1777,7 @@ const W = plan.weeks[weekIdx], curW = plan.weeks[ci], d0 = startOf(c, plan);
 const days = Math.round((plan.raceDate - today) / DAY);
 const verdict = verdictOf(c, D);
 const all = allS(plan);
+recapW = recapOf(P, plan, d0); shoeSync(P, all); const worn = P.example ? null : shoeBox.worn()[0];
 const next = all.find((s) => s.date >= today && !P.fb[s.id] && s.type !== 'race') || all.find((s) => s.type === 'race');
 const phaseVar = (k) => `var(--ph-${k})`;
 let body = '';
@@ -1795,6 +1825,7 @@ body = `${P.example ? '' : `<div class="cal-top"><button type="button" class="bt
 const maxKm = Math.max(...plan.weeks.map((w) => w.km));
 body = `<section class="card">
 <h2 style="font-size:18px">${plan.weeks.length} semaines jusqu'au jour J</h2>
+${friseOf(P, plan, all, ci, d0)}
 <div class="tl">${plan.phases.map((p) => `<div style="flex:${p.n} 0 0;--ph:${phaseVar(p.k)}" title="${PHASE[p.k]} · ${p.n} sem.">${PHASE[p.k]}</div>`).join('')}</div>
 <p class="sub" style="margin-top:10px"><b style="color:var(--text)">${PHASE[curW.phase]}.</b> ${PHASE_TXT[curW.phase]}</p>
 <div class="wk-list">${plan.weeks.map((w) => `<button type="button" class="wkr ${w.wtr === 0 ? 'or' : w.index === ci ? 'cur' : ''}" style="--ph:${phaseVar(w.phase)}" data-wkgo="${w.index}">
@@ -1813,7 +1844,9 @@ ${estHtml(c, D)}${paceLadder(Pc)}${lexHtml()}<div class="paces">${rows.map(([t, 
 }
 app.innerHTML = `
 ${P.example ? `<div class="example"><span><b>Plan d'exemple.</b> Un semi fictif, avec quelques ressentis déjà notés pour montrer l'auto-régulation.</span><button type="button" class="btn sm primary" data-go="new">Créer le mien</button></div>` : ''}
+${recapW ? `<section class="kt-rc">${Kit.recap(recapW, 'L\'image part sans tes ressentis.')}</section>` : ''}
 ${heroHtml(P, plan, all, verdict, ci, d0)}
+${worn ? `<div class="banner"><b>Paire usée.</b> ${esc(worn.n)} : ${worn.km} km. Pense à la remplacer.</div>` : ''}
 ${P.example ? `<button type="button" class="btn sm" data-go="edit" style="justify-self:start">Modifier le plan</button>` : ''}
 ${sheet === 'goal' ? goalSheet(P, D) : ''}
 ${offer ? `<section class="card shift"><b>Tu as décalé ${TYPE_DE[offer.type]} du ${DOWS[offer.from].toLowerCase()} au ${DOWS[offer.to].toLowerCase()} ${offer.n} fois.</b>
@@ -1826,6 +1859,7 @@ ${body}`;
 app._plan = plan;
 rxRun();
 sheetUi();
+if (sub === 'plus') shoeBox.bind(document.getElementById('shoes'));
 if (sub === 'plus' && window.Course) window.Course.mount(document.getElementById('course'), { key: 'pb.course.' + cur, raceKm: D.km, raceName: c.name });
 if (sub === 'plus' && watchOpen) { const w = document.getElementById('watchTuto'); if (w) { w.open = true; w.scrollIntoView(); } watchOpen = false; }
 }
@@ -1949,6 +1983,7 @@ planPart = `<h2 class="set-h">Ce plan · ${esc(c.name || D.label)}</h2>
 ${sheet === 'goal' ? goalSheet(P, D) : ''}
 <section class="card set">
 <div class="tool"><div><b>Mon objectif</b><p class="note">${c.noGoal ? 'Terminer en forme' : fmtDur(c.goal)} · <span class="pill ${v[0]}">${v[1]}</span></p><p class="note">${v[2]}</p></div><button type="button" class="btn sm" data-sheet="goal" aria-expanded="${sheet === 'goal'}">Modifier</button></div>
+${gaugeOf(c, D)}
 <div class="tool"><div><b>Conseils nutritionnels</b><p class="note">${c.nutri ? 'Activés : le ravitaillement s\'affiche aussi sur les sorties longues.' : 'Je souhaite des conseils pour manger et boire pendant la prépa.'}</p></div><button type="button" class="btn sm" data-nutri="1">${c.nutri ? 'Masquer' : 'Je souhaite'}</button></div>
 ${c.nutri ? `<div class="nutri">${NUTRI(D).map(([h, t]) => `<div><b>${h}</b><p>${t}</p></div>`).join('')}<p class="note">Conseils généraux, pas un avis médical. En cas de régime particulier, demande à un professionnel.</p></div>` : ''}
 
@@ -2078,6 +2113,8 @@ if (d.wk != null) { weekIdx = Number(d.wk); render(); return; }
 if (d.mo != null) { monthIdx = Number(d.mo); render(); return; }
 if (d.wkgo != null) { weekIdx = Number(d.wkgo); sub = 'week'; render(); window.scrollTo(0, 0); return; }
 if (d.steps) { openSteps.has(d.steps) ? openSteps.delete(d.steps) : openSteps.add(d.steps); render(); return; }
+if (d.ktw) { const P = plans[cur], n = app.querySelector(`[data-note="${d.ktw}"]`), v = Kit.wordToggle(n.value, +d.w).slice(0, 500); n.value = v; P.notes = P.notes || {}; if (v) P.notes[d.ktw] = v; else delete P.notes[d.ktw]; save(); wordsUi(d.ktw, v); return; }
+if (d.kt === 'share') { if (recapW) Kit.shareRecap(recapW, 'Prépa Builder', t); return; }
 if (d.fb) { const P = plans[cur], off = P.fb[d.fb] === d.v, pt = ptOf(e, t); off ? delete P.fb[d.fb] : (P.fb[d.fb] = d.v); hcAsk = null; save(); render(); if (!off && d.v !== 'ratee') fete(pt); return; }
 if (d.hcask) { hcAsk = d.hcask; render(); const b = app.querySelector('[data-hcfb]'); if (b && !e.detail) b.focus(); return; }
 if (d.hcfb) { const pt = ptOf(e, t); plans[cur].fb[d.hcfb] = d.v; hcAsk = null; save(); render(); fete(pt); return; }
@@ -2100,7 +2137,7 @@ if (d.del) { if (t.dataset.confirm) { delete plans[d.del]; if (cur === d.del) { 
 });
 app.addEventListener('input', (e) => { if (e.target.closest('#sheet')) sheetUi();
 // Ressenti écrit : enregistré au fil de la frappe, sans redessiner la page (le curseur reste en place).
-const n = e.target.dataset && e.target.dataset.note; if (n && plans[cur]) { const P = plans[cur]; P.notes = P.notes || {}; const t = e.target.value.trim(); if (t) P.notes[n] = e.target.value.slice(0, 500); else delete P.notes[n]; save(); } });
+const n = e.target.dataset && e.target.dataset.note; if (n && plans[cur]) { const P = plans[cur]; P.notes = P.notes || {}; const t = e.target.value.trim(); if (t) P.notes[n] = e.target.value.slice(0, 500); else delete P.notes[n]; save(); wordsUi(n, t); } });
 app.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'impL') { e.preventDefault(); app.querySelector('[data-imp="go"]').click(); } });
 app.addEventListener('change', (e) => { if (e.target.closest('#sheet')) sheetUi();
 const h = e.target.dataset && e.target.dataset.held; if (h && plans[cur]) { const P = plans[cur], v = parseTime(e.target.value);
@@ -2109,7 +2146,11 @@ e.target.setCustomValidity(''); save(); render(); } });
 document.getElementById('homeBtn').addEventListener('click', () => { goTo('home'); });
 document.getElementById('newBtn').addEventListener('click', () => { goTo('new'); });
 document.getElementById('setBtn').addEventListener('click', () => { sheet = null; if (view !== 'settings') setFrom = view; goTo('settings'); });
+document.getElementById('newsBtn').addEventListener('click', () => Kit.openNews(NEWS));
+const known = mine().length > 0;
 render();
+// Pas de message par-dessus un plan reçu ou un transfert : il s'affichera à la prochaine ouverture.
+if (!/^#[pt]=/.test(location.hash)) Kit.autoNews(NEWS, { seen: store.get('pb.seenVer', ''), setSeen: (v) => store.set('pb.seenVer', v), known, base: '1.24' });
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (/^#p=/.test(location.hash)) { const c = readShared(location.hash); history.replaceState(null, '', location.pathname + location.search); setTimeout(() => importShared(c), 300); }
 })();
