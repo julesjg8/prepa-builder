@@ -1436,6 +1436,7 @@ return `<div class="esti"><span>Temps estimé · ${L}</span><b class="tnum">${e.
 const PQ = [['Où ?', ['Pied, cheville', 'Mollet, tendon', 'Genou', 'Cuisse, hanche', 'Autre']], ['À quel point ?', ['Légère', 'Moyenne', 'Forte']], ['Quand ?', ['Au début, puis partie', 'Toute la séance', 'Encore maintenant', 'Je boite']]];
 const CQ = [['Sommeil', ['Bon', 'Moyen', 'Mauvais']], ['Fatigue', ['Faible', 'Moyenne', 'Forte']], ['Footings trop vite', ['0', '1', '2 ou +']]];
 const PC = { keep: 'Garder', easy: 'Footing facile', rest: 'Repos' };
+// Repère : douleur modérée acceptée si elle est partie le lendemain matin, sauf sur un os (RunnersConnect ; modèle testé sur le tendon d'Achille, Silbernagel 2007, 38 patients).
 const painBad = (a) => a[1] === 2 || a[2] === 3;
 const monOf = (id) => key(monday(parse(id.slice(0, 10))));
 // Séance remplacée ou semaine allégée (après un choix, jamais avant) : un ressenti « facile » n'y durcit pas la semaine d'après. Sans choix, P.fb est rendu tel quel.
@@ -1465,7 +1466,7 @@ const btn = `<div class="pn-r"><button type="button" class="pn-b" data-pain="${s
 const a = x.a, ok = a.every((v) => v >= 0), bad = painBad(a), t = ok ? painTo(P, s) : null, was = t && (P.swap || {})[t.id] && PL0T(P, t.id);
 return `<div class="pn">${btn}${PQ.map(([q, o], i) => `<p>${q}</p><div class="pn-r" role="group" aria-label="${q}">${o.map((l, k) => `<button type="button" data-pq="${s.id}" data-i="${i}" data-k="${k}" aria-pressed="${a[i] === k}">${l}</button>`).join('')}</div>`).join('')}
 ${a[0] === 4 ? '<p class="pn-w">Douleur à la poitrine ou malaise : arrête tout et appelle le 15 ou le 112.</p>' : ''}
-${ok && bad ? '<p class="pn-t pn-w">Consulte avant de recourir</p>' : ''}${ok ? (t ? `${bad ? '' : '<p class="pn-t">Que fais-tu de ta prochaine séance ?</p>'}<p>${dDay(t.date)} · ${esc(was || t.title)}</p><div class="pn-r" role="group" aria-label="Prochaine séance rapide">${Object.entries(PC).filter(([k]) => !(bad && k === 'keep')).map(([k, l]) => `<button type="button" data-pc="${s.id}" data-k="${k}" data-to="${t.id}" aria-pressed="${x.c === k}">${l}</button>`).join('')}</div>` : (bad ? '' : '<p>Pas de séance rapide à venir à changer.</p>')) : ''}</div>`; };
+${ok && bad ? '<p class="pn-t pn-w">Consulte avant de recourir</p>' : ''}${ok && !bad ? `<p>${a[2] ? '<b>Elle doit être partie demain matin.</b> Sinon, raccourcis ou décale ta prochaine séance.<br>' : ''}Douleur vive en un point précis, sur un os : arrête de courir et consulte.</p>` : ''}${ok ? (t ? `${bad ? '' : '<p class="pn-t">Que fais-tu de ta prochaine séance ?</p>'}<p>${dDay(t.date)} · ${esc(was || t.title)}</p><div class="pn-r" role="group" aria-label="Prochaine séance rapide">${Object.entries(PC).filter(([k]) => !(bad && k === 'keep')).map(([k, l]) => `<button type="button" data-pc="${s.id}" data-k="${k}" data-to="${t.id}" aria-pressed="${x.c === k}">${l}</button>`).join('')}</div>` : (bad ? '' : '<p>Pas de séance rapide à venir à changer.</p>')) : ''}</div>`; };
 // Titre d'origine d'une séance remplacée.
 const PL0T = (P, id) => { const o = allS(buildPlan(P.cfg, fbOf(P))).find((x) => x.id === id); return o ? o.title : ''; };
 // Deux séances courues de suite avec douleur, depuis le dernier « Je n'ai plus mal ». Une séance ratée sans douleur ne compte pas.
