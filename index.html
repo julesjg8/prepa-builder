@@ -396,6 +396,9 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
 .pn-r button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.pn-r button.pn-b[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:#fff}
 .stopc{border:2px solid var(--bad);display:grid;gap:8px}.stopc h2{color:var(--bad);font-size:20px;margin:0}.stopc p{margin:0}
 .ck{margin-top:12px}.ck h2{font-size:17px}.ck .ck-o{margin-top:14px;padding-top:12px;border-top:1px solid var(--grid);display:grid;gap:8px}.ck .ck-o p{margin:0}
+/* Ressentis alignés entre cartes voisines : le haut et le ressenti partagent les mêmes lignes de grille. */
+.s-top{display:flex;flex-direction:column;gap:6px;min-width:0}.session>.fb{align-content:flex-start}
+@supports (grid-template-rows:subgrid){.sessions>.session{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 2;grid-template-rows:subgrid;row-gap:6px}.sessions .s-top.all{grid-row:1/-1}}
 </style>
 
 <header class="top"><div class="top-in">
@@ -1414,10 +1417,10 @@ let best = null; for (let a = 0; a < 7; a++) for (let b = a + 1; b < 7; b++) { c
 return [addDays(w.monday, best[1]), addDays(w.monday, best[2])]; };
 const rfOf = (P, plan, w) => { const R = P.renfo; if (!R || !R.on) return []; return rfDays(plan, w).map((date, i) => ({ id: rfKey(w.monday, i), date })).filter((x) => key(x.date) >= (R.from || '') || (R.done || {})[x.id]); };
 const rfCard = (P, x) => { const R = P.renfo, done = !!(R.done || {})[x.id], open = openSteps.has(x.id), isT = key(x.date) === key(today);
-return `<div class="session ${isT ? 'today' : ''}" style="--c:var(--muted)"><div class="s-head">${icon('m', done)}<div><span class="s-day">${cap(x.date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' }))}${isT ? ' · aujourd\'hui' : ''}</span><span class="s-title">Renforcement</span><span class="s-type">Environ 25 min · ${R.mat ? 'avec' : 'sans'} matos</span></div></div>
+return `<div class="session ${isT ? 'today' : ''}" style="--c:var(--muted)"><div class="s-top all"><div class="s-head">${icon('m', done)}<div><span class="s-day">${cap(x.date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' }))}${isT ? ' · aujourd\'hui' : ''}</span><span class="s-title">Renforcement</span><span class="s-type">Environ 25 min · ${R.mat ? 'avec' : 'sans'} matos</span></div></div>
 <button type="button" class="s-toggle" data-steps="${x.id}" aria-expanded="${open}">${open ? 'Masquer les exercices ▴' : 'Voir les 4 exercices ▾'}</button>
 ${open ? `<div class="ex">${rfSet(R, x.id).map((k) => `<div><svg data-rx="${k}" viewBox="0 -14 110 120" role="img" aria-label="${EXO[k].n}"></svg><p class="b">${EXO[k].n}</p><p class="note">${EXO[k].r}</p></div>`).join('')}</div><p class="note">${RFNOTE[R.mat ? 1 : 0]} En orange : ce qui travaille le plus. Une douleur ? Arrête.</p>` : ''}
-<div class="bt">${open && !done ? `<button type="button" class="btn sm" data-rfdraw="${x.id}">Nouveau tirage</button>` : ''}${done ? `<button type="button" class="btn sm" data-rfdone="${x.id}">✓ Fait · annuler</button>` : x.date <= today ? `<button type="button" class="btn sm primary" data-rfdone="${x.id}">C'est fait</button>` : ''}</div></div>`; };
+<div class="bt">${open && !done ? `<button type="button" class="btn sm" data-rfdraw="${x.id}">Nouveau tirage</button>` : ''}${done ? `<button type="button" class="btn sm" data-rfdone="${x.id}">✓ Fait · annuler</button>` : x.date <= today ? `<button type="button" class="btn sm primary" data-rfdone="${x.id}">C'est fait</button>` : ''}</div></div></div>`; };
 const RFSRC = [['Oui, ça améliore la performance', 'Avec des charges lourdes, et encore plus en ajoutant des sauts. Preuves jugées très faibles à modérées.', '38627351', 'Llanos-Lagos 2024, 894 coureurs'], ['On dépense moins d\'énergie à la même allure', '2 à 8 % de mieux en général, avec 2 à 3 séances par semaine. Pas dans toutes les études.', '29249083', 'Blagrove 2018, 24 études'], ['Les petits sauts marchent chez les amateurs', '5 min par jour pendant 6 semaines : mieux à 12 et 14 km/h, pas à 10 km/h.', '36914662', 'Engeroff 2023, 34 coureurs'], ['10 min sans charge ne suffisent pas', '3 fois par semaine avant un premier marathon : ni meilleur chrono, ni moins de blessures.', '31642726', 'Toresdahl 2020, 720 coureurs']];
 const rfBox = (P, w) => { const R = P.renfo || {};
 return `<section class="card rf"><div class="sp"><div><h2>Renforcement du coureur</h2><p class="note">2 fois par semaine, environ 25 min. 4 exercices tirés au hasard parmi 6.</p></div><button type="button" class="tg" role="switch" aria-checked="${!!R.on}" aria-label="Renforcement du coureur" data-rfon="1"></button></div>
@@ -1479,7 +1482,7 @@ const offer = !nx ? '' : e ? `<p><b>Semaine ${nx.index + 1} allégée.</b> Séan
 return `<div class="card ck"><h2>Ta forme cette semaine</h2><div class="pn">${CQ.map(([q, o], i) => `<p>${q}</p><div class="pn-r" role="group" aria-label="${q}">${o.map((l, k) => `<button type="button" data-ck="${m}" data-i="${i}" data-k="${k}" aria-pressed="${a[i] === k}">${l}</button>`).join('')}</div>`).join('')}</div>${offer ? `<div class="ck-o">${offer}</div>` : ''}</div>`; };
 const sessionCard = (s, P) => {
 const v = P.fb[s.id], open = openSteps.has(s.id), isToday = key(s.date) === key(today);
-return `<div class="session ${isToday ? 'today' : ''}" style="--c:${typeVar(s.type)}">
+return `<div class="session ${isToday ? 'today' : ''}" style="--c:${typeVar(s.type)}"><div class="s-top">
 <div class="s-head">${icon(icOf(s), isDone(P, s))}<div><span class="s-day">${cap(s.date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' }))}${isToday ? ' · aujourd\'hui' : ''}</span>
 <span class="s-type">${s.rw ? 'Course/marche' : TYPE[s.type]} · <span class="tnum">${sMeta(s)}</span></span>
 <span class="s-title">${esc(s.title)}${vmaPill(s, P)}</span></div></div>${s.rw ? rwBar(s.rw) : ''}
@@ -1488,7 +1491,7 @@ return `<div class="session ${isToday ? 'today' : ''}" style="--c:${typeVar(s.ty
 ${open ? `<ul class="steps">${stepsHtml(s.steps)}</ul><button type="button" class="s-toggle" data-sub="plus" data-watch="1">La créer sur ma montre</button>` : ''}
 ${P.cfg.nutri ? fuelTxt(s) : ''}
 ${vmaBox(s, P)}${midBox(s, P)}
-${moveHtml(s, P)}
+${moveHtml(s, P)}</div>
 ${s.type === 'race' ? '' : `<div class="fb"><span class="q">${v ? 'Ton ressenti' : s.date <= today ? 'Séance faite ? Note ton ressenti' : 'À noter après la séance'}</span>${FB.map(([k, l]) => `<button type="button" data-fb="${s.id}" data-v="${k}" class="${v === k ? 'on' : ''}" aria-pressed="${v === k}" ${s.date > today ? 'disabled' : ''}>${l}</button>`).join('')}${heldBox(s, P, v)}${painHtml(s, P)}${s.date <= today ? `<textarea class="fb-note" data-note="${s.id}" rows="2" maxlength="500" placeholder="Un mot sur ta séance (facultatif)" aria-label="Ressenti écrit">${esc((P.notes || {})[s.id] || '')}</textarea>` : ''}</div>`}
 </div>`;
 };
