@@ -390,6 +390,12 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
 .rf .sp{display:flex;justify-content:space-between;align-items:center;gap:12px}.rf h2{font-size:17px}.rf .bt{display:flex;gap:8px;margin-top:12px}.rf .bt .btn{flex:1}.bt:empty{display:none!important}.session .bt{display:flex;gap:8px;margin-top:8px}.session .bt .btn{flex:1}
 .tg{width:50px;height:30px;border-radius:15px;border:0;background:var(--muted);position:relative;flex:none;cursor:pointer;padding:0}.tg::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}.tg[aria-checked=true]{background:var(--t-easy)}.tg[aria-checked=true]::after{left:24px}
 .src{display:grid;gap:12px;margin-top:10px;font-size:14px}.src p{margin:0}.src .b{font-weight:650}.src a{color:var(--accent-ink)}.src>div{border-top:1px solid var(--border);padding-top:12px}
+/* 1.26 : douleur, bilan de forme */
+.pn{margin-top:8px;display:grid;gap:6px;width:100%}.pn p{margin:0;font-size:13px;color:var(--text-2)}.pn .pn-t{font-size:15px;font-weight:650;color:var(--text);margin-top:6px}.pn .pn-w{color:var(--bad);font-weight:600}
+.pn-r{display:flex;flex-wrap:wrap;gap:6px}.pn-r button{flex:1 1 auto;min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:600 13px/1.2 inherit;font-family:inherit;padding:0 10px;cursor:pointer}
+.pn-r button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.pn-r button.pn-b[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:#fff}
+.stopc{border:2px solid var(--bad);display:grid;gap:8px}.stopc h2{color:var(--bad);font-size:20px;margin:0}.stopc p{margin:0}
+.ck{margin-top:12px}.ck h2{font-size:17px}.ck .ck-o{margin-top:14px;padding-top:12px;border-top:1px solid var(--grid);display:grid;gap:8px}.ck .ck-o p{margin:0}
 </style>
 
 <header class="top"><div class="top-in">
@@ -399,7 +405,7 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
 </div></header>
 <div class="xf-bar wrap" id="xfBar" hidden><div class="xf-bar-in"><span><b>Prépa Builder change d'adresse.</b> Emporte tes plans, tes ressentis et tes records sur la nouvelle en un geste.</span><button type="button" class="btn sm primary" data-xf="move">Transférer mes plans</button></div></div>
 <main class="wrap" id="app"></main>
-<footer class="legal-foot wrap"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html#sante">Avertissement santé</a><button type="button" class="news-b" id="newsBtn">Quoi de neuf · 1.25</button></footer>
+<footer class="legal-foot wrap"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html#sante">Avertissement santé</a><button type="button" class="news-b" id="newsBtn">Quoi de neuf · 1.26</button></footer>
 <script src="kit.js?v=125"></script>
 <script>
 // Transfert et sauvegarde (1.16) : tout ce que l'app garde sur l'appareil (clés « pb. »)
@@ -1345,16 +1351,15 @@ ${s ? `<button type="button" class="hc-s" data-goto="${s.id}">${now ? '' : `<spa
 <div class="sp"><b>${today < d0 ? `Démarre le ${d0.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}` : `Semaine ${ci + 1} sur ${n}`}</b><span class="m">${PHASE[W.phase]}</span></div>
 <div class="hc-p" role="img" aria-label="Phases du plan : ${plan.phases.map((p) => PHASE[p.k]).join(', ')}">${phs}</div>${stats}</section>`; };
 
-// ---------- 1.25 : mots rapides, bilan de la semaine, frise, chaussures, fourchette (dessins dans kit.js) ----------
-const wordsUi = (id, txt) => app.querySelectorAll('[data-ktw]').forEach((b) => { if (b.dataset.ktw === id) b.setAttribute('aria-pressed', String(Kit.wordOn(txt, +b.dataset.w))); });
+// ---------- 1.25 : bilan de la semaine, frise, chaussures, fourchette (dessins dans kit.js) ----------
 const pl = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
 const gaugeOf = (c, D) => { if (c.novice || c.noGoal || !isFinite(c.goal)) return ''; const e = est(c, D.km); return Kit.gauge({ lo: e.range ? e.lo : e.t, hi: e.range ? e.hi : e.t, goal: c.goal, goalTxt: fmtDur(c.goal), fmt: estT }); };
-// Bilan : le dimanche dès que tout est noté (ou à 18 h), puis tout le lundi. Au moins une séance faite.
-const recapOf = (P, plan, d0) => { if (P.example) return null; const th = monday(today), sun = today.getDay() === 0, m = +today === +th ? addDays(th, -7) : sun ? th : null; if (!m) return null;
+// Bilan : dès que la dernière séance de la semaine est notée (sinon le dimanche à 18 h), puis tout le lundi. Au moins une séance faite.
+const recapOf = (P, plan, d0) => { if (P.example) return null; const th = monday(today), sun = today.getDay() === 0, mo = +today === +th, m = mo ? addDays(th, -7) : th;
 const w = plan.weeks.find((x) => key(x.monday) === key(m)); if (!w || !w.sessions.length || w.wtr === 0) return null; const dn = w.sessions.filter((s) => isDone(P, s));
-if (!dn.length || (sun && new Date().getHours() < 18 && !w.sessions.every((s) => P.fb[s.id]))) return null;
+if (!dn.length || (!mo && !(sun && new Date().getHours() >= 18) && !w.sessions.every((s) => P.fb[s.id]))) return null;
 const days = Array(7).fill(0); dn.forEach((s) => { days[(s.date.getDay() + 6) % 7] += s.km; });
-return { top: `Semaine ${w.index + 1} sur ${plan.weeks.length}`, big: `${pl(dn.length, 'séance')} sur ${w.sessions.length}`, km: days, lines: [[`${Math.round(dn.reduce((a, s) => a + s.km, 0))} km prévus`, `dans les séances cochées`], ['Ressenti :', FB.map(([k, l]) => [dn.filter((s) => P.fb[s.id] === k).length, l.toLowerCase()]).filter((x) => x[0]).map((x) => x.join(' ')).join(', '), true]] }; };
+return { w, top: `Semaine ${w.index + 1} sur ${plan.weeks.length}`, big: `${pl(dn.length, 'séance')} sur ${w.sessions.length}`, km: days, lines: [[`${Math.round(dn.reduce((a, s) => a + s.km, 0))} km prévus`, `dans les séances cochées`], ['Ressenti :', FB.map(([k, l]) => [dn.filter((s) => P.fb[s.id] === k).length, l.toLowerCase()]).filter((x) => x[0]).map((x) => x.join(' ')).join(', '), true]] }; };
 let recapW = null;
 const friseOf = (P, plan, all, ci, d0) => { const D = plan.D, n = plan.weeks.length, days = Math.round((plan.raceDate - today) / DAY), W = plan.weeks[ci], full = today.getDay() === 0 && days > 0 && W.sessions.length && W.sessions.every((s) => P.fb[s.id]);
 const done = days < 0 ? n : today < d0 ? 0 : ci + (full ? 1 : 0), marks = {};
@@ -1369,7 +1374,8 @@ const shoeBox = Kit.shoes({ load: () => store.get('pb.shoes', null), save: (v) =
 const shoeSync = (P, all) => { if (P.example) return; shoeBox.sync(all.filter((s) => isDone(P, s)).map((s) => ({ id: `${cur}|${s.id}`, km: Math.round(s.km * 10) / 10, label: `${Math.round(s.km)} km, ${dShort(s.date)}` })), `${cur}|`, true); };
 // Nouveautés affichées une fois après une mise à jour. Une petite correction (1.25.1) ne s'ajoute pas ici.
 const NEWS = [
-{ v: '1.25', d: '20 déc.', items: [['t', 'Bilan de la semaine', 'Chaque dimanche soir, à partager'], ['f', 'Compteur de chaussures', 'Dans Plus, une alerte quand une paire est usée'], ['l', 'Frise de ta prépa', 'Dans Programme, tout le chemin vers la course']], more: 'mots rapides après une séance, fourchette d\'objectif dans Paramètres' },
+{ v: '1.26', d: '23 déc.', items: [['f', 'Douleur', 'Trois questions après la séance, puis tu choisis la suite'], ['t', 'Ta forme', 'Sommeil et fatigue dans le bilan de la semaine']], more: 'le bilan s\'ouvre dès ta dernière séance notée' },
+{ v: '1.25', d: '20 déc.', old: 'Bilan de la semaine, compteur de chaussures, frise' },
 { v: '1.24', d: '20 déc.', old: 'Séance du jour en haut, icônes, renforcement' }, { v: '1.23', d: '19 déc.', old: 'Lexique et test VMA pour les débutants' }];
 
 // ---------- 1.24 : renforcement (P.renfo = { on, mat, from, sets, done }) ----------
@@ -1424,6 +1430,52 @@ const rxRun = () => { if (rxOn || !rxFrame(1200) || calm) return; rxOn = true; l
 const estHtml = (c, D) => { if (c.novice && !c.vma) return ''; const e = est(c, D.km), two = Object.keys(c.vts || {}).length > 1, own = !!c.ref0, ref = REF[c.refDist] ? c.refDist : '10k', L = D.label.toLowerCase();
 const bar = !e.range ? '' : (() => { const X = (t) => 60 + (t - e.lo) / (e.hi - e.lo) * 200; return `<svg viewBox="0 0 320 62" role="img" aria-label="Entre ${estT(e.lo)} et ${estT(e.hi)}, le plus probable : ${estT(e.t)}"><rect x="10" y="24" width="300" height="10" rx="5" fill="var(--border)"/><rect x="60" y="24" width="200" height="10" rx="5" fill="var(--t-easy)"/><circle cx="${X(e.t)}" cy="29" r="7" fill="var(--text)"/><g font-size="13" text-anchor="middle" fill="var(--text)"><text x="60" y="14">${estT(e.lo)}</text><text x="260" y="14">${estT(e.hi)}</text><text x="${X(e.t)}" y="54">${estT(e.t)} · le plus probable</text></g></svg>`; })();
 return `<div class="esti"><span>Temps estimé · ${L}</span><b class="tnum">${e.range ? `${estT(e.lo)} à ${estT(e.hi)}` : `≈ ${estT(e.t)}`}</b>${bar}<p>${own ? 'D\'après ton test seul. Une course récente donnera un temps plus précis.' : two ? `VMA ${fmt1(c.vma0)} → ${fmt1(c.vma)} : ton 10 km passe de ${estT(c.ref10k)} à ${estT(eq10k(c))}.` : `D'après ton ${REF[ref][1]} en ${fmtDur(c.refTime ?? c.ref10k)}.${c.vma && D.km < 14.5 ? ' Ton prochain test VMA mesurera tes progrès.' : ''}`}${!own && D.km > 30 && ref !== 'semi' && ref !== 'marathon' ? ' Un semi récent donnera mieux.' : ''}</p></div>`; };
+// ---------- 1.26 : douleur et bilan de forme. Tout est rangé à part : ni P.fb ni P.cfg ne changent, le moteur du plan non plus. ----------
+// P.pain = { idSéance: { a: [où, force, quand], c: choix } } · P.swap = { idSéanceRemplacée: { k: 'easy' | 'rest', from: idSéance } }
+// P.painOk = jour du dernier « Je n'ai plus mal » · P.check = { lundi: [sommeil, fatigue, footings trop vite] } · P.ease = { lundi: [ids allégés] } ou { lundi: 0 } (refusé)
+const PQ = [['Où ?', ['Pied, cheville', 'Mollet, tendon', 'Genou', 'Cuisse, hanche', 'Autre']], ['À quel point ?', ['Légère', 'Moyenne', 'Forte']], ['Quand ?', ['Au début, puis partie', 'Toute la séance', 'Encore maintenant', 'Je boite']]];
+const CQ = [['Sommeil', ['Bon', 'Moyen', 'Mauvais']], ['Fatigue', ['Faible', 'Moyenne', 'Forte']], ['Footings trop vite', ['0', '1', '2 ou +']]];
+const PC = { keep: 'Garder', easy: 'Footing facile', rest: 'Repos' };
+const painBad = (a) => a[1] === 2 || a[2] === 3;
+const monOf = (id) => key(monday(parse(id.slice(0, 10))));
+// Séance remplacée ou semaine allégée (après un choix, jamais avant) : un ressenti « facile » n'y durcit pas la semaine d'après. Sans choix, P.fb est rendu tel quel.
+const fbOf = (P) => { const W = new Set([...Object.entries(P.swap || {}).flatMap(([id, x]) => [monOf(id), monOf(x.from)]), ...Object.keys(P.ease || {}).filter((k) => P.ease[k])]); if (!W.size) return P.fb;
+return Object.fromEntries(Object.entries(P.fb).map(([id, v]) => [id, v === 'facile' && W.has(monOf(id)) ? 'bien' : v])); };
+const easyRun = (s, plan, min) => { const p = plan.P.easy; Object.assign(s, { type: 'easy', title: `Footing ${min} min`, steps: [{ name: 'Footing', kind: 'active', dur: { type: 'time', s: min * 60 }, target: { fast: Math.round(p - 15), slow: Math.round(p + 15) }, est: p }], km: Math.round(min * 600 / p) / 10, sec: min * 60, mid: false }); };
+const applyCare = (plan, P) => { const ease = P.ease || {}, swap = P.swap || {};
+plan.weeks.forEach((w) => { const ids = ease[key(w.monday)] || []; let hit = false; w.rested = [];
+w.sessions = w.sessions.filter((s) => { const x = swap[s.id], was = s.title;
+if (ids.includes(s.id)) { if (s.type === 'easy' && !s.rw) { const m = parseInt(s.title.slice(8), 10); if (m > 30) { easyRun(s, plan, Math.max(30, m - 10)); hit = true; } }
+else if (s.type === 'quality' || s.type === 'test') { const p = plan.P.interval, keep = s.steps.filter((y) => isZ2(y) || isAcc(y) || y.kind === 'drill'), cd = keep.filter((y) => y.kind === 'cooldown');
+const main = { repeat: 6, steps: [{ name: 'Allure 5 km', kind: 'active', dur: { type: 'time', s: 60 }, target: { fast: Math.round(p.fast), slow: Math.round(p.slow) }, est: (p.fast + p.slow) / 2 }, { name: 'Récup', kind: 'rest', dur: { type: 'time', s: 60 }, target: null, est: plan.P.easy + 75, note: 'trot très lent ou marche' }] };
+Object.assign(s, { type: 'quality', mid: false, eased: true, title: 'Variations 6 × 1 min', desc: `Semaine allégée, à ta demande. Remplace : ${was}.`, steps: [...keep.filter((y) => y.kind !== 'cooldown'), main, ...cd] });
+const e = estimate(s.steps); s.km = Math.round(e.km * 10) / 10; s.sec = e.sec; hit = true; } }
+if (x && (s.type === 'quality' || s.type === 'test')) { hit = true; if (x.k === 'rest') { w.rested.push({ s, was, from: x.from }); return false; }
+easyRun(s, plan, 30); s.eased = false; s.desc = `À la place de : ${was}, à cause de ta douleur. Si elle revient, arrête-toi.`; }
+return true; });
+if (hit) { w.km = Math.round(w.sessions.reduce((a, s) => a + s.km, 0)); if (ids.length) w.easedW = true; } });
+return plan; };
+const planOf = (P) => { const plan = buildPlan(P.cfg, fbOf(P)); applyMoves(plan, P.moves || {}); return applyCare(plan, P); };
+// Séance visée : celle déjà remplacée par cette douleur, sinon la première séance rapide (ou test) à venir et pas encore notée.
+const painTo = (P, s) => { const old = Object.keys(P.swap || {}).find((id) => P.swap[id].from === s.id); if (old) { const r = PL.weeks.flatMap((w) => w.rested).find((x) => x.s.id === old), t = r ? r.s : allS(PL).find((x) => x.id === old); return t && t.date >= today && !P.fb[old] ? t : null; }
+return [...allS(PL), ...PL.weeks.flatMap((w) => w.rested.map((r) => r.s))].sort((a, b) => a.date - b.date).find((x) => (x.type === 'quality' || x.type === 'test' || (P.swap || {})[x.id]) && x.date > s.date && x.date >= today && !P.fb[x.id]) || null; };
+const painUndo = (P, from) => Object.keys(P.swap || {}).forEach((id) => { if (P.swap[id].from === from && !P.fb[id] && painTo(P, { id: from })) delete P.swap[id]; });
+const painHtml = (s, P) => { if (s.type === 'race' || s.date > today) return ''; const x = (P.pain || {})[s.id];
+const btn = `<div class="pn-r"><button type="button" class="pn-b" data-pain="${s.id}" aria-pressed="${!!x}">J'ai eu une douleur</button></div>`; if (!x) return `<div class="pn">${btn}</div>`;
+const a = x.a, ok = a.every((v) => v >= 0), bad = painBad(a), t = ok ? painTo(P, s) : null, was = t && (P.swap || {})[t.id] && PL0T(P, t.id);
+return `<div class="pn">${btn}${PQ.map(([q, o], i) => `<p>${q}</p><div class="pn-r" role="group" aria-label="${q}">${o.map((l, k) => `<button type="button" data-pq="${s.id}" data-i="${i}" data-k="${k}" aria-pressed="${a[i] === k}">${l}</button>`).join('')}</div>`).join('')}
+${a[0] === 4 ? '<p class="pn-w">Douleur à la poitrine ou malaise : arrête tout et appelle le 15 ou le 112.</p>' : ''}
+${ok && bad ? '<p class="pn-t pn-w">Consulte avant de recourir</p>' : ''}${ok ? (t ? `${bad ? '' : '<p class="pn-t">Que fais-tu de ta prochaine séance ?</p>'}<p>${dDay(t.date)} · ${esc(was || t.title)}</p><div class="pn-r" role="group" aria-label="Prochaine séance rapide">${Object.entries(PC).filter(([k]) => !(bad && k === 'keep')).map(([k, l]) => `<button type="button" data-pc="${s.id}" data-k="${k}" data-to="${t.id}" aria-pressed="${x.c === k}">${l}</button>`).join('')}</div>` : (bad ? '' : '<p>Pas de séance rapide à venir à changer.</p>')) : ''}</div>`; };
+// Titre d'origine d'une séance remplacée.
+const PL0T = (P, id) => { const o = allS(buildPlan(P.cfg, fbOf(P))).find((x) => x.id === id); return o ? o.title : ''; };
+// Deux séances courues de suite avec douleur, depuis le dernier « Je n'ai plus mal ». Une séance ratée sans douleur ne compte pas.
+const painStop = (P, plan) => { const pn = P.pain || {}, run = allS(plan).filter((s) => s.date <= today && s.type !== 'race' && key(s.date) > (P.painOk || '') && (pn[s.id] || isDone(P, s)));
+return run.some((s, i) => i && pn[s.id] && pn[run[i - 1].id]); };
+const stopHtml = () => `<section class="card stopc" role="alert"><h2>Arrête de courir et consulte</h2><p>Douleur 2 séances de suite. Vois un médecin ou un kiné avant de reprendre.</p><button type="button" class="btn" data-painok="1">Je n'ai plus mal</button></section>`;
+const checkHtml = (P, plan, w) => { const m = key(w.monday), a = (P.check || {})[m] || [-1, -1, -1], nx = plan.weeks[w.index + 1], nm = nx && key(nx.monday), e = (P.ease || {})[nm], bad = a.filter((v) => v === 2).length >= 2;
+const can = nx && !nx.novice && !nx.recovery && nx.wtr >= plan.D.taper && nx.wtr > 0 && nx.sessions.some((s) => s.type !== 'long' && s.type !== 'race' && !P.fb[s.id] && s.date >= today);
+const offer = !nx ? '' : e ? `<p><b>Semaine ${nx.index + 1} allégée.</b> Séance rapide plus courte, footings raccourcis.</p><button type="button" class="btn sm" data-ease="undo" data-m="${nm}">Annuler</button>` : !bad ? '' : e === 0 ? `<p>Semaine ${nx.index + 1} inchangée.</p>` : can ? `<b>Alléger la semaine prochaine ?</b><div class="mv-acts"><button type="button" class="btn sm" data-ease="yes" data-m="${nm}">Oui, alléger</button><button type="button" class="btn sm" data-ease="no" data-m="${nm}">Non merci</button></div>` : nx.novice ? '<p>Prends un jour de repos de plus si tu en as besoin.</p>' : '<p>La semaine prochaine est déjà légère.</p>';
+return `<div class="card ck"><h2>Ta forme cette semaine</h2><div class="pn">${CQ.map(([q, o], i) => `<p>${q}</p><div class="pn-r" role="group" aria-label="${q}">${o.map((l, k) => `<button type="button" data-ck="${m}" data-i="${i}" data-k="${k}" aria-pressed="${a[i] === k}">${l}</button>`).join('')}</div>`).join('')}</div>${offer ? `<div class="ck-o">${offer}</div>` : ''}</div>`; };
 const sessionCard = (s, P) => {
 const v = P.fb[s.id], open = openSteps.has(s.id), isToday = key(s.date) === key(today);
 return `<div class="session ${isToday ? 'today' : ''}" style="--c:${typeVar(s.type)}">
@@ -1436,7 +1488,7 @@ ${open ? `<ul class="steps">${stepsHtml(s.steps)}</ul><button type="button" clas
 ${P.cfg.nutri ? fuelTxt(s) : ''}
 ${vmaBox(s, P)}${midBox(s, P)}
 ${moveHtml(s, P)}
-${s.type === 'race' ? '' : `<div class="fb"><span class="q">${v ? 'Ton ressenti' : s.date <= today ? 'Séance faite ? Note ton ressenti' : 'À noter après la séance'}</span>${FB.map(([k, l]) => `<button type="button" data-fb="${s.id}" data-v="${k}" class="${v === k ? 'on' : ''}" aria-pressed="${v === k}" ${s.date > today ? 'disabled' : ''}>${l}</button>`).join('')}${heldBox(s, P, v)}${s.date <= today ? `<textarea class="fb-note" data-note="${s.id}" rows="2" maxlength="500" placeholder="Un mot sur ta séance (facultatif)" aria-label="Ressenti écrit">${esc((P.notes || {})[s.id] || '')}</textarea>` : ''}</div>${s.date <= today ? Kit.wordsHtml(s.id, (P.notes || {})[s.id] || '') : ''}`}
+${s.type === 'race' ? '' : `<div class="fb"><span class="q">${v ? 'Ton ressenti' : s.date <= today ? 'Séance faite ? Note ton ressenti' : 'À noter après la séance'}</span>${FB.map(([k, l]) => `<button type="button" data-fb="${s.id}" data-v="${k}" class="${v === k ? 'on' : ''}" aria-pressed="${v === k}" ${s.date > today ? 'disabled' : ''}>${l}</button>`).join('')}${heldBox(s, P, v)}${painHtml(s, P)}${s.date <= today ? `<textarea class="fb-note" data-note="${s.id}" rows="2" maxlength="500" placeholder="Un mot sur ta séance (facultatif)" aria-label="Ressenti écrit">${esc((P.notes || {})[s.id] || '')}</textarea>` : ''}</div>`}
 </div>`;
 };
 
@@ -1713,7 +1765,7 @@ return hit; };
 const adjOffer = (P, plan) => { const c = P.cfg; if (!(c.v >= 3) || P.example) return null;
 const W = plan.weeks[curWeek(plan)]; if (!W || W.novice || W.wtr < plan.D.taper) return null;
 const adj = c.adj || [], last = adj[adj.length - 1], since = last ? last.d : '';
-const two = allS(plan).filter((x) => x.type === 'quality' && P.fb[x.id] && x.date <= today && key(x.date) > since && mainBlock(x)).slice(-2);
+const two = allS(plan).filter((x) => x.type === 'quality' && !x.eased && P.fb[x.id] && x.date <= today && key(x.date) > since && mainBlock(x)).slice(-2);
 if (two.length < 2) return null;
 const ids = two.map((x) => x.id).join('|'); if ((P.adjNo || []).includes(ids)) return null;
 if (two.every((x) => P.fb[x.id] === 'dur') && last) return { kind: 'down', s: -last.s, ids };
@@ -1768,8 +1820,7 @@ return `<div class="regul up"><b>Tes allures ont accéléré ${n} fois</b> (${-a
 <button type="button" class="btn sm" data-adj="reset" style="margin-top:8px">${c.vma ? 'Revenir à mon test VMA' : 'Revenir à mon chrono'}</button></div>`; };
 function renderPlan() {
 fixVma(plans[cur]);
-const P = plans[cur], c = P.cfg, plan = buildPlan(c, P.fb), D = plan.D;
-applyMoves(plan, P.moves || {}); PL = plan;
+const P = plans[cur], c = P.cfg, plan = planOf(P), D = plan.D; PL = plan;
 const offer = P.example ? null : shiftOffer(P, plan), ao = adjOffer(P, plan), go2 = ao ? null : goalOffer(P, plan);
 const ci = curWeek(plan);
 if (weekIdx == null) weekIdx = ci;
@@ -1782,7 +1833,7 @@ const next = all.find((s) => s.date >= today && !P.fb[s.id] && s.type !== 'race'
 const phaseVar = (k) => `var(--ph-${k})`;
 let body = '';
 if (sub === 'week') {
-const reg = W.forced ? ['force', `Semaine allégée automatiquement : ${W.why}.`] : W.level > 0 ? ['up', `Programme durci d'un cran : ${W.why}.`] : W.level < 0 ? ['down', `Programme allégé d'un cran : ${W.why}.`] : W.recovery ? ['', 'Semaine allégée prévue : le corps assimile le travail des 3 semaines précédentes.'] : null;
+const reg = W.easedW ? ['down', 'Semaine allégée à ta demande : séance rapide plus courte, footings raccourcis.'] : W.forced ? ['force', `Semaine allégée automatiquement : ${W.why}.`] : W.level > 0 ? ['up', `Programme durci d'un cran : ${W.why}.`] : W.level < 0 ? ['down', `Programme allégé d'un cran : ${W.why}.`] : W.recovery ? ['', 'Semaine allégée prévue : le corps assimile le travail des 3 semaines précédentes.'] : null;
 const done = W.sessions.filter((s) => P.fb[s.id] && P.fb[s.id] !== 'ratee').reduce((a, s) => a + s.km, 0);
 body = `${vmaTop(P, all)}<section class="card">
 <div class="wk-head"><button type="button" class="icon-btn" data-wk="${weekIdx - 1}" ${weekIdx ? '' : 'disabled'} aria-label="Semaine précédente">‹</button>
@@ -1794,6 +1845,7 @@ ${W.repeat ? `<div class="regul up"><b>On refait cette étape</b> · c'est norma
 ${delWarn(P, plan, ci)}
 <div class="sessions">${[...W.sessions.map((s) => [s.date, sessionCard(s, P)]), ...rfOf(P, plan, W).map((x) => [x.date, rfCard(P, x)])].sort((a, b) => a[0] - b[0]).map((x) => x[1]).join('')}</div>
 ${W.removed && W.removed.length ? `<div class="mv-removed">${W.removed.map((s) => `<span>Supprimée : <b>${esc(s.title)}</b> (${s.origDate.toLocaleDateString('fr-FR', { weekday: 'long' })})</span><button type="button" class="btn sm" data-mvundo="${s.id}">Rétablir</button>`).join('')}</div>` : ''}
+${W.rested.length ? `<div class="mv-removed">${W.rested.map((r) => `<span>Repos à la place de <b>${esc(r.was)}</b> (${r.s.date.toLocaleDateString('fr-FR', { weekday: 'long' })})</span>${r.s.date >= today ? `<button type="button" class="btn sm" data-swundo="${r.s.id}">Rétablir</button>` : ''}`).join('')}</div>` : ''}
 </section>${rfBox(P, W)}${instBanner(P)}`;
 } else if (sub === 'cal') {
 const first = new Date(plan.weeks[0].monday.getFullYear(), plan.weeks[0].monday.getMonth(), 1), last = new Date(plan.raceDate.getFullYear(), plan.raceDate.getMonth(), 1);
@@ -1844,7 +1896,8 @@ ${estHtml(c, D)}${paceLadder(Pc)}${lexHtml()}<div class="paces">${rows.map(([t, 
 }
 app.innerHTML = `
 ${P.example ? `<div class="example"><span><b>Plan d'exemple.</b> Un semi fictif, avec quelques ressentis déjà notés pour montrer l'auto-régulation.</span><button type="button" class="btn sm primary" data-go="new">Créer le mien</button></div>` : ''}
-${recapW ? `<section class="kt-rc">${Kit.recap(recapW, 'L\'image part sans tes ressentis.')}</section>` : ''}
+${!P.example && painStop(P, plan) ? stopHtml() : ''}
+${recapW ? `<section class="kt-rc">${Kit.recap(recapW, 'L\'image part sans tes ressentis.')}${checkHtml(P, plan, recapW.w)}</section>` : ''}
 ${heroHtml(P, plan, all, verdict, ci, d0)}
 ${worn ? `<div class="banner"><b>Paire usée.</b> ${esc(worn.n)} : ${worn.km} km. Pense à la remplacer.</div>` : ''}
 ${P.example ? `<button type="button" class="btn sm" data-go="edit" style="justify-self:start">Modifier le plan</button>` : ''}
@@ -1912,7 +1965,7 @@ const standalone = window.matchMedia('(display-mode: standalone)').matches || na
 function renderHome() {
 const saved = mine(), id = saved.includes(lastMine) ? lastMine : saved[0];
 let resume = '';
-if (id) { const P = plans[id], c = P.cfg, plan = buildPlan(c, P.fb); applyMoves(plan, P.moves || {});
+if (id) { const P = plans[id], c = P.cfg, plan = planOf(P);
 const ci = curWeek(plan);
 const nx = allS(plan).find((s) => s.date >= today && !P.fb[s.id]);
 const d0 = startOf(c, plan), started = today >= d0;
@@ -2113,7 +2166,13 @@ if (d.wk != null) { weekIdx = Number(d.wk); render(); return; }
 if (d.mo != null) { monthIdx = Number(d.mo); render(); return; }
 if (d.wkgo != null) { weekIdx = Number(d.wkgo); sub = 'week'; render(); window.scrollTo(0, 0); return; }
 if (d.steps) { openSteps.has(d.steps) ? openSteps.delete(d.steps) : openSteps.add(d.steps); render(); return; }
-if (d.ktw) { const P = plans[cur], n = app.querySelector(`[data-note="${d.ktw}"]`), v = Kit.wordToggle(n.value, +d.w).slice(0, 500); n.value = v; P.notes = P.notes || {}; if (v) P.notes[d.ktw] = v; else delete P.notes[d.ktw]; save(); wordsUi(d.ktw, v); return; }
+if (d.pain) { const P = plans[cur]; P.pain = P.pain || {}; if (P.pain[d.pain]) { painUndo(P, d.pain); delete P.pain[d.pain]; } else P.pain[d.pain] = { a: [-1, -1, -1] }; save(); render(); return; }
+if (d.pq) { const P = plans[cur], x = P.pain[d.pq]; x.a[+d.i] = +d.k; if (x.c === 'keep' && painBad(x.a)) delete x.c; save(); render(); return; }
+if (d.pc) { const P = plans[cur], x = P.pain[d.pc]; painUndo(P, d.pc); P.swap = P.swap || {}; if (x.c === d.k) delete x.c; else { x.c = d.k; if (d.k === 'keep') delete P.swap[d.to]; else P.swap[d.to] = { k: d.k, from: d.pc }; } save(); render(); return; }
+if (d.swundo) { const P = plans[cur], f = P.swap[d.swundo].from; delete P.swap[d.swundo]; if (P.pain && P.pain[f]) delete P.pain[f].c; save(); render(); return; }
+if (d.painok) { plans[cur].painOk = key(today); save(); render(); return; }
+if (d.ck) { const P = plans[cur]; P.check = P.check || {}; const x = P.check[d.ck] || (P.check[d.ck] = [-1, -1, -1]); x[+d.i] = +d.k; save(); render(); return; }
+if (d.ease) { const P = plans[cur]; P.ease = P.ease || {}; const w = PL.weeks.find((x) => key(x.monday) === d.m); if (d.ease === 'undo') { const left = P.ease[d.m].filter((id) => P.fb[id]); if (left.length) P.ease[d.m] = left; else delete P.ease[d.m]; } else P.ease[d.m] = d.ease === 'yes' ? w.sessions.filter((s) => s.type !== 'long' && s.type !== 'race' && !s.rw && !P.fb[s.id] && s.date >= today).map((s) => s.id) : 0; save(); render(); return; }
 if (d.kt === 'share') { if (recapW) Kit.shareRecap(recapW, 'Prépa Builder', t); return; }
 if (d.fb) { const P = plans[cur], off = P.fb[d.fb] === d.v, pt = ptOf(e, t); off ? delete P.fb[d.fb] : (P.fb[d.fb] = d.v); hcAsk = null; save(); render(); if (!off && d.v !== 'ratee') fete(pt); return; }
 if (d.hcask) { hcAsk = d.hcask; render(); const b = app.querySelector('[data-hcfb]'); if (b && !e.detail) b.focus(); return; }
@@ -2137,7 +2196,7 @@ if (d.del) { if (t.dataset.confirm) { delete plans[d.del]; if (cur === d.del) { 
 });
 app.addEventListener('input', (e) => { if (e.target.closest('#sheet')) sheetUi();
 // Ressenti écrit : enregistré au fil de la frappe, sans redessiner la page (le curseur reste en place).
-const n = e.target.dataset && e.target.dataset.note; if (n && plans[cur]) { const P = plans[cur]; P.notes = P.notes || {}; const t = e.target.value.trim(); if (t) P.notes[n] = e.target.value.slice(0, 500); else delete P.notes[n]; save(); wordsUi(n, t); } });
+const n = e.target.dataset && e.target.dataset.note; if (n && plans[cur]) { const P = plans[cur]; P.notes = P.notes || {}; const t = e.target.value.trim(); if (t) P.notes[n] = e.target.value.slice(0, 500); else delete P.notes[n]; save(); } });
 app.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'impL') { e.preventDefault(); app.querySelector('[data-imp="go"]').click(); } });
 app.addEventListener('change', (e) => { if (e.target.closest('#sheet')) sheetUi();
 const h = e.target.dataset && e.target.dataset.held; if (h && plans[cur]) { const P = plans[cur], v = parseTime(e.target.value);
