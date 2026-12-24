@@ -399,6 +399,7 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
 /* Ressentis alignés entre cartes voisines : le haut et le ressenti partagent les mêmes lignes de grille. */
 .s-top{display:flex;flex-direction:column;gap:6px;min-width:0}.session>.fb{align-content:flex-start}
 @supports (grid-template-rows:subgrid){.sessions>.session{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 2;grid-template-rows:subgrid;row-gap:6px}.sessions .s-top.all{grid-row:1/-1}}
+.pn-stop{display:grid;gap:2px;padding:10px 12px;border:2px solid var(--bad);border-radius:10px;background:var(--surface);font-size:13px}.pn-stop b{color:var(--bad);font-size:15px}
 </style>
 
 <header class="top"><div class="top-in">
@@ -1465,7 +1466,7 @@ const painTo = (P, s) => { const old = Object.keys(P.swap || {}).find((id) => P.
 return [...allS(PL), ...PL.weeks.flatMap((w) => w.rested.map((r) => r.s))].sort((a, b) => a.date - b.date).find((x) => (x.type === 'quality' || x.type === 'test' || (P.swap || {})[x.id]) && x.date > s.date && x.date >= today && !P.fb[x.id]) || null; };
 const painUndo = (P, from) => Object.keys(P.swap || {}).forEach((id) => { if (P.swap[id].from === from && !P.fb[id] && painTo(P, { id: from })) delete P.swap[id]; });
 const painHtml = (s, P) => { if (s.type === 'race' || s.date > today) return ''; const x = (P.pain || {})[s.id];
-const btn = `<div class="pn-r"><button type="button" class="pn-b" data-pain="${s.id}" aria-pressed="${!!x}">J'ai eu une douleur</button></div>`; if (!x) return `<div class="pn">${btn}</div>`;
+const btn = `<div class="pn-r"><button type="button" class="pn-b" data-pain="${s.id}" aria-pressed="${!!x}">J'ai eu une douleur</button></div>${!P.example && x && painStop(P, PL).includes(s.id) ? '<div class="pn-stop" role="alert"><b>Arrête de courir et consulte</b><span>Douleur 2 séances de suite.</span></div>' : ''}`; if (!x) return `<div class="pn">${btn}</div>`;
 const a = x.a, ok = a.every((v) => v >= 0), bad = painBad(a), t = ok ? painTo(P, s) : null, was = t && (P.swap || {})[t.id] && PL0T(P, t.id);
 return `<div class="pn">${btn}${PQ.map(([q, o], i) => `<p>${q}</p><div class="pn-r" role="group" aria-label="${q}">${o.map((l, k) => `<button type="button" data-pq="${s.id}" data-i="${i}" data-k="${k}" aria-pressed="${a[i] === k}">${l}</button>`).join('')}</div>`).join('')}
 ${a[0] === 4 ? '<p class="pn-w">Douleur à la poitrine ou malaise : arrête tout et appelle le 15 ou le 112.</p>' : ''}
@@ -1474,7 +1475,7 @@ ${ok && bad ? '<p class="pn-t pn-w">Consulte avant de recourir</p>' : ''}${ok &&
 const PL0T = (P, id) => { const o = allS(buildPlan(P.cfg, fbOf(P))).find((x) => x.id === id); return o ? o.title : ''; };
 // Deux séances courues de suite avec douleur, depuis le dernier « Je n'ai plus mal ». Une séance ratée sans douleur ne compte pas.
 const painStop = (P, plan) => { const pn = P.pain || {}, run = allS(plan).filter((s) => s.date <= today && s.type !== 'race' && key(s.date) > (P.painOk || '') && (pn[s.id] || isDone(P, s)));
-return run.some((s, i) => i && pn[s.id] && pn[run[i - 1].id]); };
+return run.filter((s, i) => i && pn[s.id] && pn[run[i - 1].id]).map((s) => s.id); };
 const stopHtml = () => `<section class="card stopc" role="alert"><h2>Arrête de courir et consulte</h2><p>Douleur 2 séances de suite. Vois un médecin ou un kiné avant de reprendre.</p><button type="button" class="btn" data-painok="1">Je n'ai plus mal</button></section>`;
 const checkHtml = (P, plan, w) => { const m = key(w.monday), a = (P.check || {})[m] || [-1, -1, -1], nx = plan.weeks[w.index + 1], nm = nx && key(nx.monday), e = (P.ease || {})[nm], bad = a.filter((v) => v === 2).length >= 2;
 const can = nx && !nx.novice && !nx.recovery && nx.wtr >= plan.D.taper && nx.wtr > 0 && nx.sessions.some((s) => s.type !== 'long' && s.type !== 'race' && !P.fb[s.id] && s.date >= today);
@@ -1845,7 +1846,7 @@ body = `${vmaTop(P, all)}<section class="card">
 <button type="button" class="icon-btn" data-wk="${weekIdx + 1}" ${weekIdx < plan.weeks.length - 1 ? '' : 'disabled'} aria-label="Semaine suivante">›</button></div>
 ${weekIdx !== ci ? `<div class="wk-back"><button type="button" class="btn sm" data-wk="${ci}">Revenir à cette semaine</button></div>` : ''}
 <div class="bar"><i style="width:${Math.min(100, (done / Math.max(1, W.km)) * 100)}%"></i></div>
-${W.repeat ? `<div class="regul up"><b>On refait cette étape</b> · c'est normal, ton corps s'adapte. ${cap(W.why)}.</div>` : ''}${reg ? `<div class="regul ${reg[0]}"><b>Auto-régulation</b> · ${reg[1]}</div>` : ''}
+${W.repeat ? `<div class="regul up"><b>On refait cette étape</b> · c'est normal, ton corps s'adapte. ${cap(W.why)}.</div>` : ''}${reg ? `<div class="regul ${reg[0]}"><b>Auto-régulation</b> · ${reg[1].replace(/ ([:;?!])/g, '\u00a0$1')}</div>` : ''}
 ${delWarn(P, plan, ci)}
 <div class="sessions">${[...W.sessions.map((s) => [s.date, sessionCard(s, P)]), ...rfOf(P, plan, W).map((x) => [x.date, rfCard(P, x)])].sort((a, b) => a[0] - b[0]).map((x) => x[1]).join('')}</div>
 ${W.removed && W.removed.length ? `<div class="mv-removed">${W.removed.map((s) => `<span>Supprimée : <b>${esc(s.title)}</b> (${s.origDate.toLocaleDateString('fr-FR', { weekday: 'long' })})</span><button type="button" class="btn sm" data-mvundo="${s.id}">Rétablir</button>`).join('')}</div>` : ''}
@@ -1900,7 +1901,7 @@ ${estHtml(c, D)}${paceLadder(Pc)}${lexHtml()}<div class="paces">${rows.map(([t, 
 }
 app.innerHTML = `
 ${P.example ? `<div class="example"><span><b>Plan d'exemple.</b> Un semi fictif, avec quelques ressentis déjà notés pour montrer l'auto-régulation.</span><button type="button" class="btn sm primary" data-go="new">Créer le mien</button></div>` : ''}
-${!P.example && painStop(P, plan) ? stopHtml() : ''}
+${!P.example && painStop(P, plan).length ? stopHtml() : ''}
 ${recapW ? `<section class="kt-rc">${Kit.recap(recapW, 'L\'image part sans tes ressentis.')}${checkHtml(P, plan, recapW.w)}</section>` : ''}
 ${heroHtml(P, plan, all, verdict, ci, d0)}
 ${worn ? `<div class="banner"><b>Paire usée.</b> ${esc(worn.n)} : ${worn.km} km. Pense à la remplacer.</div>` : ''}
@@ -2060,6 +2061,8 @@ ${standalone ? '' : `<div class="tool"><div><b>Installer sur l'écran d'accueil<
 </section>
 <p class="note" style="text-align:center">Plans d'entraînement généraux, pas un avis médical.</p>`;
 sheetUi(); }
+// Redessine sans faire sauter la page : l'élément touché reste au même endroit de l'écran, même si une carte s'ajoute plus haut.
+const renderAt = (sel) => { const y = () => { const el = app.querySelector(sel); return el ? el.getBoundingClientRect().top : null; }, a = y(); render(); const b = y(); if (a !== null && b !== null && Math.abs(b - a) > 1) window.scrollBy({ top: b - a, behavior: 'instant' }); };
 function render() { document.getElementById('newBtn').style.display = view === 'home' || !plans[cur] && view === 'plan' ? 'none' : ''; if (view === 'settings') renderSettings(); else if (view === 'home' || !plans[cur] && view === 'plan') renderHome(); else if (view === 'plan') renderPlan(); else renderSetup(view === 'edit'); }
 
 // Déplacer depuis le calendrier : appui long (iPhone), ctrl-clic ou glisser-déposer (ordinateur), puis le nouveau jour.
@@ -2170,15 +2173,15 @@ if (d.wk != null) { weekIdx = Number(d.wk); render(); return; }
 if (d.mo != null) { monthIdx = Number(d.mo); render(); return; }
 if (d.wkgo != null) { weekIdx = Number(d.wkgo); sub = 'week'; render(); window.scrollTo(0, 0); return; }
 if (d.steps) { openSteps.has(d.steps) ? openSteps.delete(d.steps) : openSteps.add(d.steps); render(); return; }
-if (d.pain) { const P = plans[cur]; P.pain = P.pain || {}; if (P.pain[d.pain]) { painUndo(P, d.pain); delete P.pain[d.pain]; } else P.pain[d.pain] = { a: [-1, -1, -1] }; save(); render(); return; }
-if (d.pq) { const P = plans[cur], x = P.pain[d.pq]; x.a[+d.i] = +d.k; if (x.c === 'keep' && painBad(x.a)) delete x.c; save(); render(); return; }
-if (d.pc) { const P = plans[cur], x = P.pain[d.pc]; painUndo(P, d.pc); P.swap = P.swap || {}; if (x.c === d.k) delete x.c; else { x.c = d.k; if (d.k === 'keep') delete P.swap[d.to]; else P.swap[d.to] = { k: d.k, from: d.pc }; } save(); render(); return; }
+if (d.pain) { const P = plans[cur]; P.pain = P.pain || {}; if (P.pain[d.pain]) { painUndo(P, d.pain); delete P.pain[d.pain]; } else P.pain[d.pain] = { a: [-1, -1, -1] }; save(); renderAt(`[data-pain="${d.pain}"]`); return; }
+if (d.pq) { const P = plans[cur], x = P.pain[d.pq]; x.a[+d.i] = +d.k; if (x.c === 'keep' && painBad(x.a)) delete x.c; save(); renderAt(`[data-pain="${d.pq}"]`); return; }
+if (d.pc) { const P = plans[cur], x = P.pain[d.pc]; painUndo(P, d.pc); P.swap = P.swap || {}; if (x.c === d.k) delete x.c; else { x.c = d.k; if (d.k === 'keep') delete P.swap[d.to]; else P.swap[d.to] = { k: d.k, from: d.pc }; } save(); renderAt(`[data-pain="${d.pc}"]`); return; }
 if (d.swundo) { const P = plans[cur], f = P.swap[d.swundo].from; delete P.swap[d.swundo]; if (P.pain && P.pain[f]) delete P.pain[f].c; save(); render(); return; }
 if (d.painok) { plans[cur].painOk = key(today); save(); render(); return; }
 if (d.ck) { const P = plans[cur]; P.check = P.check || {}; const x = P.check[d.ck] || (P.check[d.ck] = [-1, -1, -1]); x[+d.i] = +d.k; save(); render(); return; }
 if (d.ease) { const P = plans[cur]; P.ease = P.ease || {}; const w = PL.weeks.find((x) => key(x.monday) === d.m); if (d.ease === 'undo') { const left = P.ease[d.m].filter((id) => P.fb[id]); if (left.length) P.ease[d.m] = left; else delete P.ease[d.m]; } else P.ease[d.m] = d.ease === 'yes' ? w.sessions.filter((s) => s.type !== 'long' && s.type !== 'race' && !s.rw && !P.fb[s.id] && s.date >= today).map((s) => s.id) : 0; save(); render(); return; }
 if (d.kt === 'share') { if (recapW) Kit.shareRecap(recapW, 'Prépa Builder', t); return; }
-if (d.fb) { const P = plans[cur], off = P.fb[d.fb] === d.v, pt = ptOf(e, t); off ? delete P.fb[d.fb] : (P.fb[d.fb] = d.v); hcAsk = null; save(); render(); if (!off && d.v !== 'ratee') fete(pt); return; }
+if (d.fb) { const P = plans[cur], off = P.fb[d.fb] === d.v, pt = ptOf(e, t); off ? delete P.fb[d.fb] : (P.fb[d.fb] = d.v); hcAsk = null; save(); renderAt(`[data-fb="${d.fb}"]`); if (!off && d.v !== 'ratee') fete(pt); return; }
 if (d.hcask) { hcAsk = d.hcask; render(); const b = app.querySelector('[data-hcfb]'); if (b && !e.detail) b.focus(); return; }
 if (d.hcfb) { const pt = ptOf(e, t); plans[cur].fb[d.hcfb] = d.v; hcAsk = null; save(); render(); fete(pt); return; }
 if (d.rfon || d.rfmat != null || d.rfdraw || d.rfdone) { const P = plans[cur], R = P.renfo || (P.renfo = { on: false, mat: 1 }), pt = ptOf(e, t); let ok = false;
