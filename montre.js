@@ -6,9 +6,9 @@
 'use strict';
 // Essais sur le Mac : le faux serveur remplace l'adresse et l'identifiant. Impossible hors de localhost.
 const TEST = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.MONTRE_TEST) || {};
-// Identifiant de l'app chez Intervals.icu. Vide = connexion proposée seulement si « mt.perso » est ouvert sur l'appareil (chacun colle alors sa propre clé).
+// Identifiant de l'app chez Intervals.icu. Vide = chacun colle sa propre clé, gardée sur son appareil.
 const CLIENT = TEST.client || '', SITE = TEST.site || 'https://intervals.icu';
-const AUTH = 'mt.auth', WAIT = 'mt.wait', INFO = 'mt.info', OPEN = 'mt.perso';
+const AUTH = 'mt.auth', WAIT = 'mt.wait', INFO = 'mt.info';
 const get = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 const fail = (k) => Object.assign(new Error(k), { k });
@@ -30,8 +30,8 @@ const back = () => { const q = new URLSearchParams(location.search); if (!CLIENT
     const j = await r.json().catch(() => null); if (!r.ok || !j || !j.access_token) throw fail('echange');
     if (!/ACTIVITY:(READ|WRITE)/.test(j.scope || '')) throw fail('case');
     put(AUTH, { t: j.access_token }); put(INFO, { ...(get(INFO) || {}), st: '', at: 0 }); })(); };
-const perso = () => !CLIENT && get(OPEN) === true, on = () => !!CLIENT || perso();
-const linked = () => { const a = get(AUTH) || {}; return on() && !!(a.t || a.k); };
+const perso = () => !CLIENT;
+const linked = () => { const a = get(AUTH) || {}; return !!(a.t || a.k); };
 const head = (a) => ({ Authorization: a.k ? `Basic ${btoa(`API_KEY:${a.k}`)}` : `Bearer ${a.t}` });
 // Clé personnelle : essayée d'abord, gardée sur cet appareil seulement si elle marche.
 const key = async (x) => { const k = String(x || '').trim(); if (!/^[!-~]{8,200}$/.test(k)) throw fail('cle'); const d = new Date().toISOString().slice(0, 10);
@@ -104,5 +104,5 @@ const six = (L) => { let b = null; const T = L.reduce((a, l) => [a[0] + l.s, a[1
 // Meilleur temps sur une distance courue d'une traite pendant un test (5 ou 10 km), à partir des tours collés.
 const effort = (L, meters) => { let b = 0; for (let i = 0; i < L.length; i++) { let s = 0, m = 0; for (let j = i; j < L.length && m < meters * 1.02; j++) { s += L[j].s; m += L[j].m; if (Math.abs(m - meters) <= 0.02 * meters) { const t = s * meters / m; if (!b || t < b) b = t; } } } return Math.round(b); };
 
-window.Montre = { on, perso, key, open: () => put(OPEN, true), linked, login, back, logout, runs, laps, match, choices, glue, six, effort, outings, norm, info: () => get(INFO) || {}, setInfo: (o) => put(INFO, { ...(get(INFO) || {}), ...o }), site: SITE };
+window.Montre = { perso, key, linked, login, back, logout, runs, laps, match, choices, glue, six, effort, outings, norm, info: () => get(INFO) || {}, setInfo: (o) => put(INFO, { ...(get(INFO) || {}), ...o }), site: SITE };
 })();

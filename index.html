@@ -200,7 +200,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .own .stp3{display:flex;gap:6px}.own .stp3 i{flex:1;height:5px;border-radius:3px;background:var(--grid)}.own .stp3 i.on{background:var(--accent)}.own .nb{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;gap:4px}.own .nb .btn{padding:0;font-size:18px}.own .col{display:grid;gap:8px}.own .err:empty{display:none}
 .rx{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--good-ink);margin:2px 0 0}.rx svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.rx span{min-width:0}.rx .linkbtn{color:var(--btn-ink);margin-left:auto;min-height:40px;padding:0 4px;font-size:13px}
 .mt-mk{display:flex;flex-wrap:wrap;gap:8px}.mt-mk button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:600 14px/1 var(--f-body);cursor:pointer}.mt-mk button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:var(--on-accent)}
-.mt-sts{padding:2px 16px}.mt-st{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:16px 0}.mt-st+.mt-st{border-top:1px solid var(--grid)}.mt-st .n{grid-row:1/4;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--f-display);background:var(--surface-2);color:var(--muted)}.mt-st.on .n{background:var(--fill);color:var(--on-accent)}.mt-st.ok .n{background:var(--good-ink);color:var(--on-c)}.mt-st b{font-size:16px}.mt-st p{margin:0}.mt-st>.linkbtn{justify-self:start}.mt-st .linkbtn{min-height:40px;font-size:14px}#mtK{flex:1;width:0;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);font:inherit;font-size:16px}.mt-bt .imp-row{flex:1 1 100%;min-width:0;max-width:100%}
+.mt-sts{padding:2px 16px}.mt-st{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:16px 0}.mt-st+.mt-st{border-top:1px solid var(--grid)}.mt-st .n{grid-row:1/4;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--f-display);background:var(--surface-2);color:var(--muted)}.mt-st.on .n{background:var(--fill);color:var(--on-accent)}.mt-st.ok .n{background:var(--good-ink);color:var(--on-c)}.mt-st b{font-size:16px}.mt-st p{margin:0}.mt-st>.linkbtn{justify-self:start}.mt-st .linkbtn{min-height:40px;font-size:14px}.mt-ii svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#mtK{flex:1;width:0;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);font:inherit;font-size:16px}.mt-bt .imp-row{flex:1 1 100%;min-width:0;max-width:100%}
 .mt-bt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px}.mt-bt .btn{min-height:44px;text-decoration:none}.mt-ok{margin:0;padding:14px 0;border-top:1px solid var(--grid);font-weight:650;color:var(--good-ink)}.mt-nt{margin:0;font-size:13px;color:var(--text-2);padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 15%,transparent)}
 .mt-ask,.mt-off{display:grid;gap:8px}.mt-ask{border-color:var(--accent)}.mt-ask p{margin:0}.mt-ask .btn{width:100%;min-height:46px;justify-content:space-between;text-align:left}.mt-off{padding:0 0 14px}.mt-off .btn{min-height:44px}.mt-off .linkbtn{min-height:40px}
 .mt-al{border-color:var(--accent)}.mt-al h2{font-size:18px}.mt-al p{margin:2px 0 0}.mt-al .p3+p{margin-top:12px}.paces.p3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.p3 .pace{padding:10px 8px}.p3 .pace b{font-size:15px;white-space:nowrap}.p3 .pace small{font-size:12px;white-space:nowrap;text-decoration:line-through;min-height:18px}
@@ -392,7 +392,7 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
 <main class="wrap" id="app"></main>
 <footer class="legal-foot wrap"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html#sante">Avertissement santé</a><button type="button" class="news-b" id="newsBtn">Quoi de neuf · 1.28</button></footer>
 <script src="kit.js?v=128"></script>
-<script src="montre.js?v=129"></script>
+<script src="montre.js?v=130"></script>
 <script>
 // Transfert et sauvegarde (1.16) : tout ce que l'app garde sur l'appareil (clés « pb. »)
 // part dans un lien « #t= » (changement d'adresse du site) ou dans un fichier de sauvegarde.
@@ -1904,7 +1904,7 @@ return `<div class="regul up"><b>Tes allures ont accéléré ${n} fois</b> (${-a
 // P.act = { idSéance: course reçue { i, d, km, s, hr, dev, b: blocs remplis par la montre, w: tours encore à lire } }. P.fb reste seul à régler la suite du plan.
 // P.mtq = sorties sans séance (l'app demande), P.mtx = sorties à ne plus proposer, P.mta = dernier passage, P.mt0 = premier passage avec des courses, P.vtm = { idTest: mètres mesurés, à confirmer }.
 // P.auto = dernier changement d'allures venu de la montre : { k, d, from, prev, next, on, sid, ids }. Annulable.
-const MT = window.Montre && window.Montre.on() ? window.Montre : null;
+const MT = window.Montre || null;
 const MT_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3.5"/><path d="M9 6l.6-3h4.8L15 6M9 18l.6 3h4.8l.6-3M9.6 12l1.7 1.7 3.2-3.4"/></svg>';
 const MT_DAYS = 10; // au-delà de 10 jours, une vieille course ne pose plus de question et ne change plus les allures (mon choix)
 const mtFresh = (d) => d >= key(addDays(today, -MT_DAYS));
@@ -1984,8 +1984,10 @@ for (const sid of Object.keys(P.act || {}).filter((k) => P.act[k].w)) { const L 
 mtFast(P, planOf(P)); save(); const last = [...list].sort((a, b) => (a.d < b.d ? 1 : -1))[0]; MT.setInfo({ p: id, at: Date.now(), st: mute ? 'mute' : '', ...(last ? { last: last.d } : {}) }); }
 catch (e) { if (e.k === 'perdu') MT.setInfo({ st: 'perdu' }); else if (!e.k) throw e; } finally { mtBusy = false; if (mtFree()) renderAt('.wk-head,.set-back'); } };
 // ---------- Paramètres › Ma montre, et la page pour la connecter ----------
-let mtOff = false, mtMsg = '';
+let mtOff = false, mtMsg = '', mtFrom = 'settings';
 const mtMark = () => MT.info().b || 'Garmin', mtName = (b) => (b === 'Autre' ? 'Ta montre' : b);
+// Invitation à relier sa montre : accueil et semaine, jusqu'à la connexion ou la croix.
+const mtInv = (P) => (!MT || MT.linked() || store.get('pb.mtX', 0) || (P && P.example) ? '' : `<div class="install-row"><button type="button" class="install" data-go="montre"><span class="ii mt-ii">${MT_IC}</span><span><b>Connecte ta montre</b><span>Tes séances se remplissent toutes seules.</span></span><span class="go">›</span></button><button type="button" class="inst-x" data-mtinvx="1" aria-label="Masquer">×</button></div>`);
 const mtSet = () => { if (!MT) return ''; const f = MT.info(), on = MT.linked(), b = mtName(mtMark());
 return `<div class="tool"><div><b>${on ? 'Ma montre · reliée ✓' : 'Ma montre'}</b><p class="note">${!on ? (f.st === 'perdu' ? 'La connexion s\'est coupée. Relie ta montre à nouveau.' : 'Tes séances se remplissent toutes seules.') : f.st === 'mute' ? `${b} ne partage plus tes courses. Note tes séances à la main.` : `${b} · ${f.last ? `dernière séance ${dDay(parse(f.last)).toLowerCase()}` : 'aucune séance pour l\'instant'}`}</p></div>${on ? `<button type="button" class="btn sm" data-mtoff="1" aria-expanded="${mtOff}">Déconnecter</button>` : '<button type="button" class="btn sm primary" data-go="montre">Connecter</button>'}</div>${on && mtOff ? '<div class="mt-off"><b>Et les séances déjà reçues ?</b><button type="button" class="btn" data-mtoff="keep">Les garder dans mon plan</button><button type="button" class="btn danger" data-mtoff="wipe">Les effacer aussi</button><button type="button" class="linkbtn" data-mtoff="0">Annuler</button></div>' : ''}`; };
 // Efface ce que la montre a rempli, dans tous les plans. Les ressentis restent.
@@ -2093,7 +2095,7 @@ ${offer ? `<section class="card shift"><b>Tu as décalé ${TYPE_DE[offer.type]} 
 <div class="daypick ro">${DOWS.map((d, i) => `<span class="${offer.days.includes(i) ? 'on' : ''}${i === offer.longDay ? ' lg' : ''}">${d[0]}</span>`).join('')}</div>
 <p class="note">Passer à ces jours pour la suite du plan, à partir du lundi ${dMonth(offer.nextMon)} : ${daysTxt(offer.days, offer.longDay)}. Les semaines passées et celle-ci ne bougent pas.</p>
 <div class="mv-acts"><button type="button" class="btn sm primary" data-shift="yes">Oui, pour la suite</button><button type="button" class="btn sm" data-shift="no">Non, juste cette fois</button></div></section>` : ''}
-${mtAsk(P, plan)}${sub === 'week' || sub === 'paces' ? mtCardA(P) : ''}${ao ? adjCard(ao, plan) : ''}${go2 || ''}
+${sub === 'week' ? mtInv(P) : ''}${mtAsk(P, plan)}${sub === 'week' || sub === 'paces' ? mtCardA(P) : ''}${ao ? adjCard(ao, plan) : ''}${go2 || ''}
 <nav class="seg" role="tablist" aria-label="Vues du plan">${[['week', 'Semaine'], ['cal', 'Calendrier'], ['prog', 'Programme'], ['paces', 'Allures'], ['plus', 'Plus']].map(([k, l]) => `<button type="button" role="tab" data-sub="${k}" class="${sub === k ? 'on' : ''}" aria-selected="${sub === k}">${l}</button>`).join('')}</nav>
 ${body}`;
 rxRun();
@@ -2165,7 +2167,7 @@ ${saved.length ? `<h1>Bonjour</h1>${resume}${saved.length > 1 ? `<h2 class="save
 <p class="note">Avant de te lancer, surtout après une longue pause ou en cas de souci de santé, demande l'avis de ton médecin. <a href="mentions-legales.html#sante">Avertissement santé</a></p>`}
 ${impHtml()}
 </section>
-${standalone || !saved.length ? '' : `<button type="button" class="install" data-go="tuto"><span class="ii">${PLUS}</span><span><b>${isIOS ? 'Installe-la sur ton iPhone' : 'Installer sur l\'écran d\'accueil'}</b><span>Tuto en 5 étapes : l'app s'ouvre comme une vraie, et ton plan reste enregistré.</span></span><span class="go">›</span></button>`}
+${saved.length ? mtInv() : ''}${standalone || !saved.length ? '' : `<button type="button" class="install" data-go="tuto"><span class="ii">${PLUS}</span><span><b>${isIOS ? 'Installe-la sur ton iPhone' : 'Installer sur l\'écran d\'accueil'}</b><span>Tuto en 5 étapes : l'app s'ouvre comme une vraie, et ton plan reste enregistré.</span></span><span class="go">›</span></button>`}
 ${saved.length ? '' : previewHtml()}`;
 }
 
@@ -2234,9 +2236,9 @@ app.innerHTML = `<button type="button" class="btn sm set-back" data-go="back">�
 ${planPart}
 <h2 class="set-h">L'app</h2>
 <section class="card set">
-<div class="tool" style="border-top:0"><div><b>Couleur de l'app</b><p class="note">Pour tous tes plans. Les couleurs des séances ne changent pas.</p></div></div>
+${mtSet()}<div class="tool"><div><b>Couleur de l'app</b><p class="note">Pour tous tes plans. Les couleurs des séances ne changent pas.</p></div></div>
 <div class="swatches" role="radiogroup" aria-label="Couleur de l'app">${Object.entries(COLORS).map(([key, c]) => `<button type="button" class="sw${key === k ? ' on' : ''}" role="radio" aria-checked="${key === k}" data-color="${key}" style="--c:${c[1]}"><i></i>${c[0]}</button>`).join('')}</div>
-${mtSet()}${standalone ? '' : `<div class="tool"><div><b>Installer sur l'écran d'accueil</b><p class="note">Tuto en 5 étapes : l'app s'ouvre comme une vraie.</p></div><button type="button" class="btn sm" data-go="tuto">Voir</button></div>`}
+${standalone ? '' : `<div class="tool"><div><b>Installer sur l'écran d'accueil</b><p class="note">Tuto en 5 étapes : l'app s'ouvre comme une vraie.</p></div><button type="button" class="btn sm" data-go="tuto">Voir</button></div>`}
 <div class="tool"><div><b>Sauvegarder mes plans</b><p class="note">Un fichier avec tous tes plans, ressentis et records, à garder si tu changes de téléphone.</p></div><button type="button" class="btn sm" data-xf="save">Télécharger</button></div>
 <div class="tool"><div><b>Restaurer une sauvegarde</b><p class="note">Ajoute les plans d'un fichier de sauvegarde. Ceux déjà ici sont gardés.</p></div><button type="button" class="btn sm" data-xf="load">Choisir le fichier</button></div>
 </section>
@@ -2360,7 +2362,7 @@ if (d.recal) { goalPre = { k: d.recal, t: Number(d.t) }; midAsk = false; sheet =
 if (d.go === 'import') { imp = imp ? null : { open: true }; render(); const i = document.getElementById('impL'); if (i) i.focus(); return; }
 if (d.imp) { if (d.imp === 'cancel') { imp = null; render(); return; }
 if (d.imp === 'add') { if (imp && imp.c) addImported(imp.c); return; }
-const v = document.getElementById('impL').value.trim(); if (/^(ma )?montre$/i.test(v) && window.Montre) { window.Montre.open(); try { sessionStorage.setItem('mt.go', '1'); } catch (x) {} location.reload(); return; } if (!v) { imp = { open: true, msg: 'Colle d\'abord le lien.' }; render(); return; }
+const v = document.getElementById('impL').value.trim(); if (!v) { imp = { open: true, msg: 'Colle d\'abord le lien.' }; render(); return; }
 importShared(readShared(v)); return; }
 if (d.wk != null) { weekIdx = Number(d.wk); render(); return; }
 if (d.mo != null) { monthIdx = Number(d.mo); render(); return; }
@@ -2394,11 +2396,12 @@ if (d.mtb) { MT.setInfo({ b: d.mtb, n: 0 }); mtMsg = ''; render(); const x = app
 if (d.mtn) { MT.setInfo({ n: Number(d.mtn) }); setTimeout(render, 0); return; }
 if (d.mtkey) { const i = document.getElementById('mtK'); mtMsg = ''; t.disabled = true; MT.key(i.value).then(() => { render(); return mtSync(true); }, (x) => { mtMsg = MT_ERR[x.k] || MT_ERR.echange; render(); }); return; }
 if (d.mtgo) { mtMsg = ''; t.disabled = true; MT.login().catch((x) => { mtMsg = MT_ERR[x.k] || MT_ERR.echange; render(); }); return; }
-if (d.go === 'montre') { mtMsg = ''; goTo('montre'); return; }
-if (d.go === 'montre-x') { goTo('settings'); return; }
+if (d.go === 'montre') { mtMsg = ''; mtFrom = view; goTo('montre'); return; }
+if (d.go === 'montre-x') { goTo(mtFrom); return; }
 if (d.go === 'montre-ok') { goTo(plans[cur] ? 'plan' : 'home'); return; }
 if (d.go === 'back') { sheet = null; goTo(setFrom === 'plan' && plans[cur] ? 'plan' : 'home'); return; }
 if (d.color) { store.set('pb.color', d.color); paintAccent(); render(); return; }
+if (d.mtinvx) { store.set('pb.mtX', 1); render(); return; }
 if (d.instx) { const n = store.get('pb.instX', 0) + 1; store.set('pb.instX', n); instHidden = true; render(); return; }
 if (d.go === 'home') { goTo('home'); return; }
 if (d.go === 'example') { makeExample(); save(); sub = 'week'; weekIdx = monthIdx = null; goTo('plan'); return; }
@@ -2418,7 +2421,6 @@ document.getElementById('setBtn').addEventListener('click', () => { sheet = null
 document.getElementById('newsBtn').addEventListener('click', () => Kit.openNews(NEWS));
 const known = mine().length > 0, mtBack = MT && MT.back();
 if (mtBack) view = 'montre';
-try { if (MT && sessionStorage.getItem('mt.go')) { sessionStorage.removeItem('mt.go'); view = 'montre'; } } catch (x) {}
 render();
 // Montre : retour d'Intervals.icu, puis lecture à l'ouverture et à chaque retour dans l'app.
 if (mtBack) mtBack.then(() => { render(); return mtSync(true); }, (x) => { mtMsg = MT_ERR[x.k] || MT_ERR.echange; render(); });
