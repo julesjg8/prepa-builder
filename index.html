@@ -35,22 +35,15 @@
 --ph-rw:#8a6d3b;--ph-base:#2a6fcf;--ph-build:#6a55cf;--ph-peak:#d9541c;--ph-taper:#17905c;
 --good:#17905c;--warn:#c98a00;--bad:#c93a3a;--shadow:0 1px 2px rgba(15,25,35,.05),0 8px 24px rgba(15,25,35,.05);
 --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--f-body:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme:dark){:root{
 --bg:#0e1012;--surface:#171a1d;--surface-2:#202428;--text:#eef0f1;--text-2:#b8bec3;--muted:#848b91;--border:rgba(255,255,255,.1);--grid:rgba(255,255,255,.07);
 --accent:#ef6a30;--accent-ink:#f28a5a;--accent-soft:rgba(239,106,48,.15);--on-accent:#ffffff;--tab-on:rgba(239,106,48,.2);
 --t-easy:#2fb37b;--t-quality:#ef6a30;--t-long:#3d8ef0;--t-test:#9b8af5;--t-race:#f5b80a;
 --ph-rw:#c4a46e;--ph-base:#3d8ef0;--ph-build:#8a74ea;--ph-peak:#ef6a30;--ph-taper:#2fb37b;
 --good:#2fb37b;--warn:#f0b429;--bad:#ec6b6b;--shadow:none;color-scheme:dark}}
-:root[data-theme="dark"]{
---bg:#0e1012;--surface:#171a1d;--surface-2:#202428;--text:#eef0f1;--text-2:#b8bec3;--muted:#848b91;--border:rgba(255,255,255,.1);--grid:rgba(255,255,255,.07);
---accent:#ef6a30;--accent-ink:#f28a5a;--accent-soft:rgba(239,106,48,.15);--on-accent:#ffffff;--tab-on:rgba(239,106,48,.2);
---t-easy:#2fb37b;--t-quality:#ef6a30;--t-long:#3d8ef0;--t-test:#9b8af5;--t-race:#f5b80a;
---ph-rw:#c4a46e;--ph-base:#3d8ef0;--ph-build:#8a74ea;--ph-peak:#ef6a30;--ph-taper:#2fb37b;
---good:#2fb37b;--warn:#f0b429;--bad:#ec6b6b;--shadow:none;color-scheme:dark}
 /* Boutons secondaires teintés de la couleur de l'app (1.15) */
 :root{--btn-bg:color-mix(in srgb,var(--accent) 15%,var(--surface));--btn-bg-h:color-mix(in srgb,var(--accent) 22%,var(--surface));--btn-ink:var(--accent-ink);--bad-bg:color-mix(in srgb,var(--bad) 12%,var(--surface));--bad-ink:var(--bad)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--btn-bg:color-mix(in srgb,var(--accent) 38%,var(--surface));--btn-bg-h:color-mix(in srgb,var(--accent) 46%,var(--surface));--btn-ink:color-mix(in srgb,var(--accent-ink) 50%,#fff);--bad-bg:color-mix(in srgb,var(--bad) 28%,var(--surface));--bad-ink:color-mix(in srgb,var(--bad) 55%,#fff)}}
-:root[data-theme="dark"]{--btn-bg:color-mix(in srgb,var(--accent) 38%,var(--surface));--btn-bg-h:color-mix(in srgb,var(--accent) 46%,var(--surface));--btn-ink:color-mix(in srgb,var(--accent-ink) 50%,#fff);--bad-bg:color-mix(in srgb,var(--bad) 28%,var(--surface));--bad-ink:color-mix(in srgb,var(--bad) 55%,#fff)}
+@media (prefers-color-scheme:dark){:root{--btn-bg:color-mix(in srgb,var(--accent) 38%,var(--surface));--btn-bg-h:color-mix(in srgb,var(--accent) 46%,var(--surface));--btn-ink:color-mix(in srgb,var(--accent-ink) 50%,#fff);--bad-bg:color-mix(in srgb,var(--bad) 28%,var(--surface));--bad-ink:color-mix(in srgb,var(--bad) 55%,#fff)}}
 /* Calendrier style iPhone, sur ordi */
 .dp{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:300px;max-width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);font-family:-apple-system,BlinkMacSystemFont,var(--f-body)}
 .dp-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.dp-h b{font-size:15px}
@@ -138,22 +131,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .saved{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .saved-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
 .saved-row div{flex:1;min-width:0}.saved-row b{display:block;font-size:14px}.saved-row span{font-size:12px;color:var(--muted)}
-/* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
-.hero h1{font-size:30px;margin-top:6px}
-.kv{display:flex;flex-wrap:wrap;gap:22px;margin-top:16px}
-.kv div{display:flex;flex-direction:column}
-.kv b{font-family:var(--f-display);font-size:30px;line-height:1.1}
-.kv span{font-size:12px;color:var(--muted)}
-.verdict{background:var(--surface-2);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;align-self:start}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;align-self:flex-start}
 .pill.acc{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}.wk-head h2 .pill{vertical-align:middle;margin-left:4px}.nw{white-space:nowrap}
 .pill.good{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
 .pill.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
 .pill.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
-.phase-pill{display:inline-flex;gap:6px;align-items:center;margin-top:14px;font-size:13px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--text)}
-.phase-pill i{width:8px;height:8px;border-radius:50%;background:var(--ph)}
-.hero-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .imp{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:12px;border-radius:10px;border:1px solid var(--accent);background:var(--accent-soft);font-size:14px}
 .imp-row{display:flex;gap:8px}
 .imp-row input{flex:1;min-width:0}
@@ -259,7 +241,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wkr.cur{background:var(--accent-soft)}
 .wkr b{font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
-.chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-2)}
 .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
 .vol{display:flex;align-items:center;gap:8px;justify-content:flex-end;font-weight:600}
 .vol .bar{flex:1;margin:0;height:5px}
@@ -269,7 +250,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pace span{display:block;font-size:12px;color:var(--muted)}.pace b{font-family:var(--f-display);font-size:20px}
 .pace small{display:block;font-size:12px;color:var(--text-2);margin-top:2px}
 .how{margin-top:18px;font-size:14px;color:var(--text-2);border-top:1px solid var(--grid);padding-top:14px}.how summary{cursor:pointer;font-weight:600;color:var(--text)}.how ul{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px}.how b{color:var(--text)}
-@media (max-width:720px){.hero,.form{grid-template-columns:1fr}.hero h1{font-size:24px}.kv b{font-size:24px}.wkr{grid-template-columns:34px minmax(0,1fr) auto}.vol .bar{display:none}}
+@media (max-width:720px){.form{grid-template-columns:1fr}.wkr{grid-template-columns:34px minmax(0,1fr) auto}.vol .bar{display:none}}
 button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;text-align:left}
 .home{padding:28px 22px;background:linear-gradient(140deg,var(--accent-soft),var(--surface) 65%)}
 .home h1{font-size:34px;line-height:1.1;margin-top:10px;max-width:16ch}
@@ -279,11 +260,7 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
 .pv{display:flex;flex-direction:column;gap:12px}.pv-h{display:flex;gap:12px;align-items:center;justify-content:space-between}.pv-h .btn{flex:none;white-space:nowrap}.pv-h>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .pv-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.pv-l li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--border)}
 .pv-d{width:30px;flex:none;font-size:13px;color:var(--muted)}.pv-l .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}.pv-t{display:flex;flex-direction:column;min-width:0}.pv-t small{color:var(--text-2);font-size:13px}
-.home-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.feat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--text-2)}
-.feat b{color:var(--text);font-size:15px;margin-top:6px}
-.feat .ic{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;background:var(--c)}
-@media (max-width:720px){.home{padding:22px 16px}.home h1{font-size:27px}.home-feats{grid-template-columns:1fr}.home-cta .btn{flex:1 1 100%}}
+@media (max-width:720px){.home{padding:22px 16px}.home h1{font-size:27px}.home-cta .btn{flex:1 1 100%}}
 .date-box:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .install{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:10px;border:1px solid var(--border);background:var(--surface);cursor:pointer;width:100%;text-align:left;color:var(--text);font:inherit}
 .install:hover{background:var(--surface-2)}
@@ -318,8 +295,6 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
 .sbar .b svg,.sheet svg,.menu svg{width:13px;height:13px;flex:none}
 .hl{position:relative;z-index:1;outline:2.5px solid #d9541c;outline-offset:2px;animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{outline-offset:5px;outline-color:rgba(217,84,28,.45)}}
-.finger{position:absolute;width:22px;height:22px;border-radius:50%;background:rgba(217,84,28,.35);border:2px solid #d9541c;pointer-events:none;animation:tap 1.4s ease-in-out infinite;z-index:2}
-@keyframes tap{50%{transform:scale(.7)}}
 .menu{position:absolute;right:8px;bottom:44px;width:120px;background:rgba(255,255,255,.97);border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.2);overflow:hidden}
 .menu div{padding:7px 10px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;font-size:9.5px}
 .menu div:last-child{border:0}
@@ -352,7 +327,6 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
 .mv-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0}.mv-d{position:relative;display:grid;gap:1px;justify-items:center;padding:6px 0;border:1px solid var(--border);border-radius:6px;background:var(--surface);cursor:pointer;font-size:12px}.mv-d small{font-size:11px;color:var(--muted)}.mv-d i{position:absolute;top:1px;right:3px;font-style:normal;font-size:10px;color:var(--accent-ink)}.mv-d.on{border-color:var(--accent);background:var(--accent-soft)}.mv-d:disabled{opacity:.4;cursor:default}.mv-d.on:disabled{opacity:1}
 .fuel{font-size:13px;color:var(--text-2);background:var(--accent-soft);border-radius:10px;padding:8px 10px;margin:4px 0 0}
 .plus{display:grid;gap:14px}.tool{display:flex;gap:12px;align-items:center;justify-content:space-between}.tool>div{min-width:0}.tool .btn{flex:0 0 auto}.tool p{margin:2px 0 0}
-.howto summary{cursor:pointer;font-weight:600;font-size:14px}.howto ol{padding-left:20px;font-size:14px;color:var(--text-2);display:grid;gap:4px}.howto p{font-size:14px;margin:8px 0 0}
 .nutri{display:grid;gap:10px;padding:12px;border-radius:10px;background:var(--surface-2)}.nutri p{margin:2px 0 0;font-size:14px;color:var(--text-2)}
 .rec-x{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;padding:0 4px}
 .rec-add{display:flex;flex-wrap:wrap;gap:8px}.rec-add select,.rec-add input{min-height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:0 10px;font:inherit;font-size:16px}.rec-add input[type=text]{width:7em}.rec-msg.err{color:var(--bad)}
@@ -370,11 +344,7 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
 .inst-x{flex:none;width:34px;height:34px;border-radius:10px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
 .install-row{display:flex;align-items:center;gap:6px}.install-row .install{flex:1}
 .cal-top{display:flex;justify-content:flex-end;margin:-4px 0 8px}
-/* 1.24 : icônes par séance, carte du haut, jour J, renfo */
-.sic{flex:none;position:relative;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--v) 78%,#fff),var(--v) 45%,color-mix(in srgb,var(--v) 78%,#000));box-shadow:0 2px 8px color-mix(in srgb,var(--v) 38%,transparent)}
-.sic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}.sic .f{fill:currentColor;fill-opacity:.32;stroke:none}.sic .d{fill:currentColor;stroke:none}
-.sic.go{background:linear-gradient(135deg,#fff3b0,#ffcc1f 40%,#e09600 75%,#ffe07a);color:#3a2300;box-shadow:0 0 0 2px #e6a500,0 2px 14px rgba(255,190,20,.55)}.sic.go svg{stroke-width:1.8}.sic.go .f{fill-opacity:1}
-.sic.dn::after{content:"";position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:2px solid #fff;background:#14171a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9.5l2.6 2.500L13 6.500'/%3E%3C/svg%3E") center/100%}
+/* 1.24 : carte du haut, jour J, renfo (icônes, médaille et confettis : styles dans kit.js) */
 .s-head{display:flex;gap:12px;align-items:flex-start}.s-head>div{display:flex;flex-direction:column;gap:4px;min-width:0}
 .wkr .sic{width:36px;height:36px;border-radius:11px}.wkr .sic svg{width:23px;height:23px}.wkr .chips{gap:9px;align-items:center}
 .wkr.or{background:linear-gradient(90deg,rgba(255,200,30,.38),rgba(255,200,30,.06));border-left-color:#e6a500;border-radius:0 12px 12px 0}
@@ -387,10 +357,6 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
 .se{display:flex;gap:3px;align-items:end;height:54px}.se.x{gap:1px}.se i{border-radius:4px;background:var(--t-easy);height:38%;min-width:0}.se.x i{border-radius:2px}.se i.h{background:var(--c);height:100%}.se i.r{height:22%;background:var(--border)}
 .hc-p{display:flex;gap:3px;height:14px}.hc-p i{border-radius:4px;background:var(--surface-2);position:relative;overflow:hidden}.hc-p i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--accent)}
 .hc-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hc-k b{display:block;font:700 22px/1.1 var(--f-display);white-space:nowrap}.hc-k span{font-size:13px;color:var(--muted)}
-.gj{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 34%,rgba(255,255,255,.85),transparent 42%),linear-gradient(150deg,#fff0a0,#ffc91a 38%,#e39a00 78%,#ffdf70);color:#1c1500;border:2px solid #e6a500;box-shadow:0 6px 26px rgba(255,185,0,.35);text-align:center;gap:10px}.gj p{margin:0}.gj .m{color:#3d2e00;font-size:14px}.gj .big{font:700 44px/1.1 var(--f-display)}.gj .b{font-weight:650}
-.tr{width:150px;margin:0 auto;display:block;filter:drop-shadow(0 5px 6px rgba(110,65,0,.4))}
-.gj::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:45%;transform:skewX(-20deg);pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:sh 3.6s ease-in-out infinite}@keyframes sh{0%,45%{left:-60%}85%,100%{left:130%}}@media(prefers-reduced-motion:reduce){.gj::after{display:none}}
-.cf{position:fixed;z-index:99;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:cff 1.1s ease-out forwards}@keyframes cff{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 .midb{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:13px}.midb span{flex:1 1 160px;color:var(--text-2)}
 .esti{margin-top:12px;padding:14px;border-radius:10px;background:var(--surface-2)}.esti>span{font-size:13px;color:var(--muted)}.esti>b{display:block;font:700 28px/1.2 var(--f-display)}.esti p{margin:6px 0 0;font-size:13px;color:var(--text-2)}.esti svg{display:block;width:100%;max-width:360px;margin-top:8px}
 .ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ex>div{background:var(--surface);border-radius:12px;padding:12px;font-size:14px;min-width:0}.ex svg{width:100%;max-width:180px;display:block;margin:0 auto 6px}.ex p{margin:0}.ex .b{font-weight:650;line-height:1.25;overflow-wrap:break-word}
@@ -766,7 +732,6 @@ const fmtDur = (s) => { s = Math.round(s); const h = Math.floor(s / 3600); retur
 const fmtHM = (s) => { const m = Math.round(s / 60); return m >= 60 ? `${Math.floor(m / 60)} h ${pad(m % 60)}` : `${m} min`; };
 const fmt1 = (x) => (Math.round(x * 10) / 10).toLocaleString('fr-FR');
 const dm = (d) => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const parseTime0 = (t) => { t = String(t).trim().replace(/[hH'.,\s]+/g, ':').replace(/:+$/, ''); if (/^\d{3,6}$/.test(t)) t = t.length <= 4 ? t.slice(0, -2) + ':' + t.slice(-2) : t.slice(0, -4) + ':' + t.slice(-4, -2) + ':' + t.slice(-2); if (!/^\d{1,2}(:\d{1,2}){1,2}$/.test(t)) return NaN; return t.split(':').map(Number).reduce((a, b) => a * 60 + b, 0); };
 // Temps saisi : « 1h45 », « 1 h 45 », « 4h », « 52 », « 52 min », « 52'30 », « 1:45 », « 1:45:00 ».
 // Avec la distance (km) : « 1:45 » ou « 145 » deviennent 1 h 45 quand 1 min 45 s serait impossible (moins de 2:30/km).
@@ -1174,12 +1139,12 @@ return { weeks, P, rp, D, raceDate, maxLong, phases: ['rw', 'base', 'build', 'pe
 
 // ---------- state ----------
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { /* not supported */ }
-let plans = store.get('pb.plans', null);
+let plans = store.get('pb.plans', null) || {};
 let cur = store.get('pb.cur', null);
 const sundayIn = (weeks) => addDays(monday(today), weeks * 7 + 6);
-if (!plans) plans = {};
+const exampleCfg = (start) => ({ name: 'Semi de printemps', dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 9, cal: 1, start: key(start) });
 const makeExample = () => {
-const cfg = { name: 'Semi de printemps', dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 9, cal: 1, start: key(addDays(monday(today), -14)) };
+const cfg = exampleCfg(addDays(monday(today), -14));
 const fb = {};
 const p0 = buildPlan(cfg, {});
 const pattern = ['bien', 'facile', 'facile', 'bien', 'dur', 'bien'];
@@ -1204,8 +1169,10 @@ const allS = (plan) => plan.weeks.flatMap((w) => w.sessions);
 const curWeek = (plan) => Math.min(plan.weeks.length - 1, Math.max(0, Math.floor((monday(today) - plan.weeks[0].monday) / DAY / 7)));
 const startOf = (c, plan) => (c.startDay ? parse(c.startDay) : plan.weeks[0].monday);
 const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-const dShort = (d) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
-const dDay = (d) => cap(d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }));
+// Dates en français, un nom par format : 27 déc. · Dim. 27 déc. · dimanche · 27 décembre · 27 décembre 2026 · dimanche 27 décembre · Dimanche 27 déc.
+const dFmt = (o) => (d) => d.toLocaleDateString('fr-FR', o);
+const dShort = dFmt({ day: 'numeric', month: 'short' }), dDow = dFmt({ weekday: 'long' }), dMonth = dFmt({ day: 'numeric', month: 'long' }), dYear = dFmt({ day: 'numeric', month: 'long', year: 'numeric' }), dLong = dFmt({ weekday: 'long', day: 'numeric', month: 'long' });
+const dDay = (d) => cap(dFmt({ weekday: 'short', day: 'numeric', month: 'short' })(d)), dCard = (d) => cap(dFmt({ weekday: 'long', day: 'numeric', month: 'short' })(d));
 
 // ---------- rendering ----------
 const typeVar = (t) => `var(--t-${t === 'race' ? 'race' : t})`;
@@ -1226,8 +1193,9 @@ return `<li class="core"><span class="k">${k}</span><b>${esc(s.name)}</b><span c
 return s.repeat
 ? `<li class="rep"><span class="x">${s.repeat} fois</span>${s.steps.map((x) => `<span>${esc(x.name)} · ${durTxt(x.dur)}${x.target ? ` · <span class="tnum">${tgtTxt(x.target)}</span>` : x.note ? ` · ${esc(x.note)}` : ''}</span>`).join('')}</li>`
 : `<li><span>${esc(s.name)}${s.note ? ` <span class="note">(${esc(s.note)})</span>` : ''}</span><span class="tnum">${durTxt(s.dur)}</span>${s.target ? `<span class="t tnum">${isZ2(s) ? `Facile, tu peux parler · <span style="white-space:nowrap">environ ${tgtTxt(s.target)}${Z2}</span>` : tgtTxt(s.target)}</span>` : ''}</li>`; }).join(''); };
-const FB = [['facile', 'Facile'], ['bien', 'Bien'], ['dur', 'Dur'], ['ratee', 'Ratée']];
-let PL = null;
+const FB = [['facile', 'Facile'], ['bien', 'Bien'], ['dur', 'Dur'], ['ratee', 'Ratée']], fbTxt = (v) => FB.find((f) => f[0] === v)[1];
+let PL = null; // plan affiché
+const CAL_IC = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>';
 // Séances déplacées : P.moves = { idSéance: index du jour dans la semaine (0 = lundi) }. L'id ne change pas, les ressentis suivent.
 // P.moves = { idSéance: jours depuis le lundi de sa semaine d'origine (7+ = semaine suivante) ou 'x' = supprimée }.
 const applyMoves = (plan, mv) => { const weeks = plan.weeks, later = [];
@@ -1299,7 +1267,7 @@ const vmaRow = (P) => { if (P.example || !(P.cfg.v >= 3)) return ''; const v = v
 return `<div class="vt-row"><div><b style="font-size:14px">Test VMA</b><p class="note">${last ? `${Math.round(last * 100)} m · VMA ${fmt1(last)} km/h${two ? ` (premier test : ${fmt1(P.cfg.vma0)})` : ''}` : 'Pas encore fait'}</p></div>${vtOpen ? '' : `<button type="button" class="btn sm" data-vtopen="1">${v ? 'Modifier' : 'Entrer mon résultat'}</button>`}</div>
 ${vtOpen ? `<div class="vt">${vtInput('al', v)}<p class="note" role="status" style="margin-top:8px">Distance parcourue en 6 min. Ta VMA = distance ÷ 100.</p>${last ? `<button type="button" class="btn sm" data-vtdel="1" style="margin-top:8px">Supprimer mon ${two ? 'dernier ' : ''}score VMA</button>` : ''}</div>` : ''}`; };
 // Test VMA : la distance en 6 min recalcule les allures (à partir de cette semaine).
-const vmaBox = (s, P) => { if (s.type !== 'test' || !/^Test VMA/.test(s.title) || s.date > today || P.example) return '';
+const vmaBox = (s, P) => { if (!isVT(s) || s.date > today || P.example) return '';
 const v = vtOf(P, s.id);
 return `<div class="vt"><label class="note" for="vt-${s.id}">Distance parcourue en 6 min</label><div class="imp-row"><input id="vt-${s.id}" type="number" inputmode="numeric" min="600" max="2600" step="10" placeholder="1450" value="${v ? Math.round(v * 100) : ''}"><span class="u">m</span><button type="button" class="btn sm primary" data-vt="${s.id}">${v ? 'Mettre à jour' : 'Calculer'}</button></div>
 <p class="note" role="status">${v ? `VMA <b>${fmt1(v)} km/h</b>. ` : ''}${vtNote(P, s.id)}</p></div>`; };
@@ -1364,7 +1332,7 @@ if (O.st === 1) return `<div class="own">${steps}<h3>Combien ?</h3><div class="c
 ${O.t === 'quality' ? `<div class="col"><p><b>Tes blocs</b> <span class="note">facultatif</span></p><div class="g"><div class="nb"><button type="button" class="btn" data-ownn="-1" aria-label="Un bloc de moins">−</button><b class="tnum" aria-live="polite">${O.n} ×</b><button type="button" class="btn" data-ownn="1" aria-label="Un bloc de plus">+</button></div><input data-own="b" type="text" inputmode="decimal" autocomplete="off" placeholder="${O.u === 'm' ? '400' : '3'}" aria-label="Taille d'un bloc" value="${esc(O.b)}"></div><div class="g">${b('u', 'min', 'minutes')}${b('u', 'm', 'mètres')}</div></div>` : ''}${err}
 <div class="g">${back}<button type="button" class="btn primary" data-ownstep="1">Suivant</button></div></div>`;
 const fr = ownFree(P, w);
-return `<div class="own">${steps}<h3>Elle compte…</h3><div class="col">${fr.map((s) => b('r', s.id, `à la place de : ${esc(s.title)} (${s.date.toLocaleDateString('fr-FR', { weekday: 'long' })})`)).join('')}${b('r', '', 'en plus')}</div>
+return `<div class="own">${steps}<h3>Elle compte…</h3><div class="col">${fr.map((s) => b('r', s.id, `à la place de : ${esc(s.title)} (${dDow(s.date)})`)).join('')}${b('r', '', 'en plus')}</div>
 <div class="col"><p class="note">Ton ressenti</p><div class="g4">${FB.map(([k, l]) => b('fb', k, l)).join('')}</div></div>${err}<div class="g">${back}<button type="button" class="btn primary" data-ownsave="1">Enregistrer</button></div></div>`; };
 const ownStep = (P, n) => { if (n === 'x' || (n < 0 && own.st === 0)) { own = null; return; } own.msg = '';
 if (n > 0 && own.st === 1) { if (!isFinite(ownPace())) { own.msg = 'Entre une distance et une durée, par exemple 8 km et 45 min.'; return; }
@@ -1389,27 +1357,10 @@ return `<svg class="ladder" viewBox="0 0 360 112" role="img" aria-label="Échell
 const vtWhy = (s, P) => (!isVT(s) || !(P.cfg.novice || P.cfg.anc === 0) ? '' : `<div class="vtw"><b>C'est quoi ce test ?</b><p>Le <b>demi-Cooper</b> mesure ta VMA : la vitesse la plus rapide que tu tiens environ 6 min.</p>
 <div class="vtw-s"><div><b>15 min</b><span>de trot facile</span></div><i>→</i><div class="on"><b>6 min</b><span>le plus loin possible</span></div><i>→</i><div><b>÷ 100</b><span>1 000 m = 10 km/h</span></div></div>
 <p>Terrain plat ou piste. Être très essoufflé à la fin est normal. Douleur dans la poitrine ou vertige : arrête-toi. Un souci de santé ? Vois ton médecin avant.</p></div>`);
-// ---------- 1.24 : icônes par séance (la couleur dit l'effort, le dessin dit la séance) ----------
-const ICN = {
-f:['Footing','easy','<path class="f" d="M3 16.500V8c2 1.500 4.500 1 5.500-1.500l6 5.500 4 1c1.700.4 2.500 1.600 2.500 3.500z"/><path d="M3 16.500V8c2 1.500 4.500 1 5.500-1.500l6 5.500 4 1c1.700.4 2.500 1.600 2.500 3.500zM3 19.500h18M10.300 11.600l1.700-1.600M12.900 13.900l1.700-1.600"/>'],
-l:['Sortie longue','long','<path d="M7 19.800h10a3.200 3.200 0 0 0 0-6.400H7.300a3.100 3.100 0 0 1 0-6.200h3.200"/><circle class="d" cx="4.600" cy="19.800" r="2.200"/><path class="d" fill-rule="evenodd" d="M17.300 11.300c-2.600-2.600-3.900-4.400-3.900-6.100a3.900 3.900 0 0 1 7.800 0c0 1.700-1.300 3.500-3.900 6.100zM17.300 6.700a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z"/>'],
-s:['Seuil','q','<path class="f" d="M3.500 18a8.500 8.500 0 1 1 17 0z"/><path d="M3.500 18a8.500 8.500 0 1 1 17 0M12 17.500l3.800-5M7 12.600l.9.8M12 9.500v1"/><circle class="d" cx="12" cy="17.500" r="1.700"/>'],
-r:['Fractionné','q','<rect class="f" x="2" y="5.500" width="20" height="13" rx="6.500"/><rect x="2" y="5.500" width="20" height="13" rx="6.500"/><rect x="6" y="9.500" width="12" height="5" rx="2.500"/><path d="M12 14.500v4"/>'],
-a:['Variations','q','<path class="f" d="M2 19v-4l4-7 4 7 4-10 4 10 4-4v8z"/><path d="M2 15l4-7 4 7 4-10 4 10 4-4"/>'],
-v:['VMA','q','<path class="f" d="M13.500 2.500L5 13.500h6l-1 8 9-11.500h-6.200z"/><path d="M13.500 2.500L5 13.500h6l-1 8 9-11.500h-6.200z"/>'],
-t:['Test','test','<circle class="f" cx="12" cy="14" r="7.500"/><circle cx="12" cy="14" r="7.500"/><path d="M12 14V9.800M9.500 2.500h5M12 2.500v4M18.300 6.700l1.200 1.200"/>'],
-c:['Course','or','<path class="f" d="M7 2.500h4l2 6-3 1.500zM17 2.500h-4l-2 6 3 1.500z"/><path d="M7 2.500l3.200 7M17 2.500l-3.200 7M11 2.500l1 2.500 1-2.500M7 2.500h4M13 2.500h4"/><circle class="f" cx="12" cy="15.500" r="6"/><circle cx="12" cy="15.500" r="6"/><path class="d" d="M12 12.300l1 2 2.200.3-1.600 1.500.4 2.200-2-1.100-2 1.100.4-2.200-1.600-1.500 2.200-.3z"/>'],
-m:['Renfo','mu','<path class="f" d="M5 7h3v10H5zM16 7h3v10h-3z"/><path d="M5 7h3v10H5zM16 7h3v10h-3zM8 12h8M2.500 10v4M21.500 10v4"/>']};
-const VV={easy:'#138553',long:'#2567c4',q:'#d04c14',test:'#6a4fd0',mu:'#565e65',or:'#e09600'};
-const icon = (k, done, label) => `<span class="sic${done ? ' dn' : ''}${k === 'c' ? ' go' : ''}" style="--v:${VV[ICN[k][1]]}" role="img" aria-label="${esc((label || ICN[k][0]) + (done ? ', faite' : ''))}"${label ? ` title="${esc(label)}"` : ''}><svg viewBox="0 0 24 24">${ICN[k][2]}</svg></span>`;
+// Icônes (la couleur dit l'effort, le dessin dit la séance), médaille et confettis : communs avec Prépa Moorea, dans kit.js.
+const { icon, MEDAL, calm, ptOf, fete, esc } = window.Kit;
 const icOf = (s) => (s.type === 'race' || s.own === 'race' ? 'c' : s.type === 'test' ? 't' : s.type === 'long' ? 'l' : s.type === 'easy' ? 'f' : /^Seuil/.test(s.title) ? 's' : /^VMA/.test(s.title) ? 'v' : /^(Fractionné|Allure course|Rappel)/.test(s.title) ? 'r' : 'a');
 const isDone = (P, s) => !!P.fb[s.id] && P.fb[s.id] !== 'ratee';
-const MEDAL = '<svg class="tr" viewBox="0 0 160 150" role="img" aria-label="Médaille d\'or"><defs><linearGradient id="md1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".35" stop-color="#ffd02e"/><stop offset=".7" stop-color="#d98e00"/><stop offset="1" stop-color="#ffe27a"/></linearGradient><linearGradient id="md2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#f0a800"/><stop offset="1" stop-color="#b87400"/></linearGradient></defs><path d="M48 0h26l16 50-20 10z" fill="#c43d12"/><path d="M112 0H86L70 50l20 10z" fill="#e8622a"/><circle cx="80" cy="98" r="46" fill="url(#md2)"/><circle cx="80" cy="98" r="38" fill="url(#md1)" stroke="#a86a00" stroke-width="1.500"/><path d="M80 72l7.600 15.400 17 2.500-12.300 12 2.900 16.900L80 115.8l-15.200 8 2.900-16.900-12.300-12 17-2.500z" fill="#a86400"/></svg>';
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Confettis : partent de l'endroit touché (du bouton au clavier).
-const ptOf = (e, t) => { const q = t.getBoundingClientRect(); return e.detail ? [e.clientX, e.clientY] : [q.left + q.width / 2, q.top + q.height / 2]; };
-const fete = ([x, y]) => { if (calm) return; for (let i = 0; i < 30; i++) { const s = document.createElement('i'), a = Math.random() * 6.28, d = 70 + Math.random() * 130; s.className = 'cf';
-s.style.cssText = `left:${x}px;top:${y}px;background:var(--t-${['easy', 'quality', 'long', 'test'][i % 4]});--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d + 40}px;--r:${Math.random() * 500}deg`; document.body.append(s); setTimeout(() => s.remove(), 1200); } };
 // Dessin de la séance : durée de chaque bloc en largeur, intensité en hauteur.
 const segBar = (s) => { if (s.rw) return rwBar(s.rw); const out = [];
 const add = (x) => { const sec = x.dur.type === 'time' ? x.dur.s : x.dur.m / 1000 * x.est, k = x.kind === 'rest' && !x.target ? 'r' : x.kind === 'active' && !['Footing', 'Endurance', 'Accélération'].includes(x.name) ? 'h' : '', l = out[out.length - 1]; if (l && l[1] === k && k !== 'h') l[0] += sec; else out.push([sec, k]); };
@@ -1419,16 +1370,16 @@ let hcAsk = null;
 const heroHtml = (P, plan, all, verdict, ci, d0) => { const c = P.cfg, D = plan.D, days = Math.round((plan.raceDate - today) / DAY), n = plan.weeks.length, W = plan.weeks[ci];
 const dn = all.filter((s) => isDone(P, s)), km = Math.round(dn.reduce((a, s) => a + s.km, 0)), sec = dn.reduce((a, s) => a + s.sec, 0);
 const td = all.filter((s) => key(s.date) === key(today)), now = td.find((s) => !P.fb[s.id]) || td[0], s = now || all.find((x) => x.date > today && !P.fb[x.id]);
-const top = `<div class="hc-t"><h1>${esc(c.name || 'Mon plan')}</h1><span class="pill ${verdict[0]}">${verdict[1]}</span><p class="note" style="flex-basis:100%;margin:0">${D.label} · ${plan.raceDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })} · ${c.noGoal ? 'terminer en forme' : `objectif ${fmtDur(c.goal)}`}</p></div>`;
+const top = `<div class="hc-t"><h1>${esc(c.name || 'Mon plan')}</h1><span class="pill ${verdict[0]}">${verdict[1]}</span><p class="note" style="flex-basis:100%;margin:0">${D.label} · ${dYear(plan.raceDate)} · ${c.noGoal ? 'terminer en forme' : `objectif ${fmtDur(c.goal)}`}</p></div>`;
 if (days === 0) return `${top}<section class="card hc gj"><p class="m">C'est aujourd'hui</p>${MEDAL}<p class="big">${D.label}</p>${dn.length ? `<p>${dn.length} séance${dn.length > 1 ? 's' : ''}, ${km} km : le travail est fait.</p>` : ''}<p class="b">Pars doucement, profite.</p></section>`;
 const stats = `<div class="hc-k tnum"><div><b>${fmtHM(sec)}</b><span>temps total</span></div><div><b>${km} km</b><span>parcourus</span></div><div><b>${dn.length}</b><span>séance${dn.length > 1 ? 's' : ''} faite${dn.length > 1 ? 's' : ''}</span></div></div>`;
 if (days < 0) return `${top}<section class="card hc"><div class="hc-s"><b>Plan terminé</b></div><p class="m">Bravo pour le chemin parcouru.</p>${stats}</section>`;
-const mb = s && mainBlock(s), v = now && P.fb[now.id], dl = (d) => cap(d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }));
-const btns = !now || P.example && now.date > today ? '' : `<div class="hc-b">${hcAsk === now.id ? FB.slice(0, 3).map(([k, l]) => `<button type="button" class="btn" data-hcfb="${now.id}" data-v="${k}">${l}</button>`).join('') : v ? `<p${v === 'ratee' ? ' style="color:var(--muted)"' : ''}>${v === 'ratee' ? 'Séance ratée' : `✓ Séance faite · ${FB.find((f) => f[0] === v)[1]}`}</p><button type="button" class="btn sm" data-hcask="${now.id}">Modifier</button>` : `<button type="button" class="btn primary" data-hcask="${now.id}">C'est fait</button>`}</div>`;
+const mb = s && mainBlock(s), v = now && P.fb[now.id], dl = (d) => cap(dLong(d));
+const btns = !now || P.example && now.date > today ? '' : `<div class="hc-b">${hcAsk === now.id ? FB.slice(0, 3).map(([k, l]) => `<button type="button" class="btn" data-hcfb="${now.id}" data-v="${k}">${l}</button>`).join('') : v ? `<p${v === 'ratee' ? ' style="color:var(--muted)"' : ''}>${v === 'ratee' ? 'Séance ratée' : `✓ Séance faite · ${fbTxt(v)}`}</p><button type="button" class="btn sm" data-hcask="${now.id}">Modifier</button>` : `<button type="button" class="btn primary" data-hcask="${now.id}">C'est fait</button>`}</div>`;
 let i0 = 0; const phs = plan.phases.map((p) => { const w = Math.max(0, Math.min(1, (today < d0 ? 0 : ci + 1 - i0) / p.n)); i0 += p.n; return `<i style="flex:${p.n} 0 0;--w:${w * 100}%" title="${PHASE[p.k]}"></i>`; }).join('');
-return `${top}<section class="card hc"><div class="sp"><span class="m">${now ? `Aujourd'hui · ${today.toLocaleDateString('fr-FR', { weekday: 'long' })}` : s ? (today < d0 ? 'Première séance' : "Repos aujourd'hui · prochaine séance") : ''}</span><span class="hc-j">J-${days}</span></div>
+return `${top}<section class="card hc"><div class="sp"><span class="m">${now ? `Aujourd'hui · ${dDow(today)}` : s ? (today < d0 ? 'Première séance' : "Repos aujourd'hui · prochaine séance") : ''}</span><span class="hc-j">J-${days}</span></div>
 ${s ? `<button type="button" class="hc-s" data-goto="${s.id}">${now ? '' : `<span class="note">${dl(s.date)}</span>`}<b>${esc(s.title)}</b><span class="m tnum">${fmtHM(s.sec)}${mb ? ` · blocs à ${fmtPace(mb.target.fast)}-${fmtPace(mb.target.slow)}` : s.rw ? '' : ` · ≈ ${fmt1(s.km)} km`}</span></button>${s.steps.length ? segBar(s) : ''}${btns}<hr>` : ''}
-<div class="sp"><b>${today < d0 ? `Démarre le ${d0.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}` : `Semaine ${ci + 1} sur ${n}`}</b><span class="m">${PHASE[W.phase]}</span></div>
+<div class="sp"><b>${today < d0 ? `Démarre le ${dLong(d0)}` : `Semaine ${ci + 1} sur ${n}`}</b><span class="m">${PHASE[W.phase]}</span></div>
 <div class="hc-p" role="img" aria-label="Phases du plan : ${plan.phases.map((p) => PHASE[p.k]).join(', ')}">${phs}</div>${stats}</section>`; };
 
 // ---------- 1.25 : bilan de la semaine, frise, chaussures, fourchette (dessins dans kit.js) ----------
@@ -1495,7 +1446,7 @@ let best = null; for (let a = 0; a < 7; a++) for (let b = a + 1; b < 7; b++) { c
 return [addDays(w.monday, best[1]), addDays(w.monday, best[2])]; };
 const rfOf = (P, plan, w) => { const R = P.renfo; if (!R || !R.on) return []; return rfDays(plan, w).map((date, i) => ({ id: rfKey(w.monday, i), date })).filter((x) => key(x.date) >= (R.from || '') || (R.done || {})[x.id]); };
 const rfCard = (P, x) => { const R = P.renfo, done = !!(R.done || {})[x.id], open = openSteps.has(x.id), isT = key(x.date) === key(today);
-return `<div class="session ${isT ? 'today' : ''}" style="--c:var(--muted)"><div class="s-top all"><div class="s-head">${icon('m', done)}<div><span class="s-day">${cap(x.date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' }))}${isT ? ' · aujourd\'hui' : ''}</span><span class="s-title">Renforcement</span><span class="s-type">Environ 25 min · ${R.mat ? 'avec' : 'sans'} matos</span></div></div>
+return `<div class="session ${isT ? 'today' : ''}" style="--c:var(--muted)"><div class="s-top all"><div class="s-head">${icon('m', done)}<div><span class="s-day">${dCard(x.date)}${isT ? ' · aujourd\'hui' : ''}</span><span class="s-title">Renforcement</span><span class="s-type">Environ 25 min · ${R.mat ? 'avec' : 'sans'} matos</span></div></div>
 <button type="button" class="s-toggle" data-steps="${x.id}" aria-expanded="${open}">${open ? 'Masquer les exercices ▴' : 'Voir les 4 exercices ▾'}</button>
 ${open ? `<div class="ex">${rfSet(R, x.id).map((k) => `<div><svg data-rx="${k}" viewBox="0 -14 110 120" role="img" aria-label="${EXO[k].n}"></svg><p class="b">${EXO[k].n}</p><p class="note">${EXO[k].r}</p></div>`).join('')}</div><p class="note">${RFNOTE[R.mat ? 1 : 0]} En orange : ce qui travaille le plus. Une douleur ? Arrête.</p>` : ''}
 <div class="bt">${open && !done ? `<button type="button" class="btn sm" data-rfdraw="${x.id}">Nouveau tirage</button>` : ''}${done ? `<button type="button" class="btn sm" data-rfdone="${x.id}">✓ Fait · annuler</button>` : x.date <= today ? `<button type="button" class="btn sm primary" data-rfdone="${x.id}">C'est fait</button>` : ''}</div></div></div>`; };
@@ -1559,11 +1510,11 @@ const can = nx && !nx.novice && !nx.recovery && nx.wtr >= plan.D.taper && nx.wtr
 const offer = !nx ? '' : e ? `<p><b>Semaine ${nx.index + 1} allégée.</b> Séance rapide plus courte, footings raccourcis.</p><button type="button" class="btn sm" data-ease="undo" data-m="${nm}">Annuler</button>` : !bad ? '' : e === 0 ? `<p>Semaine ${nx.index + 1} inchangée.</p>` : can ? `<b>Alléger la semaine prochaine ?</b><div class="mv-acts"><button type="button" class="btn sm" data-ease="yes" data-m="${nm}">Oui, alléger</button><button type="button" class="btn sm" data-ease="no" data-m="${nm}">Non merci</button></div>` : nx.novice ? '<p>Prends un jour de repos de plus si tu en as besoin.</p>' : '<p>La semaine prochaine est déjà légère.</p>';
 return `<div class="card ck"><h2>Ta forme cette semaine</h2><div class="pn">${CQ.map(([q, o], i) => `<p>${q}</p><div class="pn-r" role="group" aria-label="${q}">${o.map((l, k) => `<button type="button" data-ck="${m}" data-i="${i}" data-k="${k}" aria-pressed="${a[i] === k}">${l}</button>`).join('')}</div>`).join('')}</div>${offer ? `<div class="ck-o">${offer}</div>` : ''}</div>`; };
 // Séance du plan remplacée par une séance perso : gardée en pâle, elle revient si la séance perso est supprimée.
-const rplCard = (s) => `<div class="session rpl" style="--c:${typeVar(s.type)}"><div class="s-head">${icon(icOf(s))}<div><span class="s-day">${cap(s.date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' }))}</span><span class="s-type">remplacée par ta séance</span><span class="s-title">${esc(s.title)}</span></div></div></div>`;
+const rplCard = (s) => `<div class="session rpl" style="--c:${typeVar(s.type)}"><div class="s-head">${icon(icOf(s))}<div><span class="s-day">${dCard(s.date)}</span><span class="s-type">remplacée par ta séance</span><span class="s-title">${esc(s.title)}</span></div></div></div>`;
 const sessionCard = (s, P) => {
 const v = P.fb[s.id], open = openSteps.has(s.id), isToday = key(s.date) === key(today);
 return `<div class="session ${isToday ? 'today' : ''}" style="--c:${typeVar(s.type)}"><div class="s-top">
-<div class="s-head">${icon(icOf(s), isDone(P, s))}<div><span class="s-day">${cap(s.date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' }))}${isToday ? ' · aujourd\'hui' : ''}${s.own ? ' · ta séance' : ''}</span>
+<div class="s-head">${icon(icOf(s), isDone(P, s))}<div><span class="s-day">${dCard(s.date)}${isToday ? ' · aujourd\'hui' : ''}${s.own ? ' · ta séance' : ''}</span>
 <span class="s-type">${s.own ? '' : `${s.rw ? 'Course/marche' : TYPE[s.type]} · `}<span class="tnum">${sMeta(s)}${s.own ? ` · ${fmtPace(s.sec / s.km)}/km` : ''}</span></span>
 <span class="s-title">${esc(s.title)}${vmaPill(s, P)}</span></div></div>${s.rw ? rwBar(s.rw) : ''}
 ${s.own ? '' : `<p class="s-desc">${esc(s.desc)}</p>${vtWhy(s, P)}
@@ -1602,7 +1553,7 @@ ${edit ? '' : '<div class="stp-bar" aria-hidden="true"><i></i><i></i><i></i></di
 <div class="dist-km" ${c.dist === 'autre' ? '' : 'hidden'}><input id="f-km-d" name="distKm" type="text" inputmode="decimal" autocomplete="off" placeholder="18" aria-label="Distance en km" value="${c.dist === 'autre' ? kmTxt(c.km) : ''}"><span>km</span></div><small>Autre : de 3 à 50 km, par exemple 7 ou 18.</small></div>
 <div class="field full"><span class="lbl">Peux-tu courir 30 min sans t'arrêter ?</span><div class="choice"><label><input type="radio" name="novice" value="0" ${c.novice ? '' : 'checked'}><span>Oui</span></label><label><input type="radio" name="novice" value="1" ${c.novice ? 'checked' : ''}><span>Pas encore</span></label></div><small data-nv ${c.novice ? '' : 'hidden'}>On commence en alternant course et marche, 3 sorties par semaine. Pas de chrono ni de kilomètres à donner. En cas de doute sur ta santé, parles-en à ton médecin avant de commencer.</small></div>
 <div class="field full" data-nh><span class="lbl">As-tu déjà couru cette distance ?</span><div class="choice"><label><input type="radio" name="first" value="0" ${c.first ? '' : 'checked'}><span>Oui</span></label><label><input type="radio" name="first" value="1" ${c.first ? 'checked' : ''}><span>Non, ce sera la première</span></label></div><small>Pour une première, la sortie longue monte plus doucement et reste sous la distance de la course</small></div>
-<div class="field"><label for="f-date">Date de la course</label><span class="date-box"><input id="f-date" name="raceDate" type="date" value="${c.raceDate}" required><span class="date-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span></span><small>Entre 6 et 30 semaines</small></div>
+<div class="field"><label for="f-date">Date de la course</label><span class="date-box"><input id="f-date" name="raceDate" type="date" value="${c.raceDate}" required><span class="date-ic" aria-hidden="true">${CAL_IC}</span></span><small>Entre 6 et 30 semaines</small></div>
 <div class="field" data-nh><label for="f-goal">Temps visé</label><input id="f-goal" name="goal" type="text" inputmode="decimal" autocomplete="off" placeholder="1,55" value="${isFinite(c.goal) && !c.noGoal ? fmtDur(c.goal) : ''}" ${c.noGoal ? 'disabled' : ''}><span class="t-ok" id="f-goal-ok"></span><small>Ex. 1,55 ou 1:55:30</small><label class="chk"><input type="checkbox" name="noGoal" ${c.noGoal ? 'checked' : ''}><span>Je ne vise pas de chrono</span></label></div>
 </div><div class="stp" data-stp="1"><span class="stp-t full">Ton niveau</span>
 <div class="field full" data-nh><span class="lbl">Ton meilleur chrono récent</span><div class="choice">${Object.entries(REF).map(([k, r]) => `<label><input type="radio" name="refDist" value="${k}" ${(c.refDist || '10k') === k ? 'checked' : ''}><span>${r[1]}</span></label>`).join('')}</div>
@@ -1613,7 +1564,7 @@ ${edit ? '' : '<div class="stp-bar" aria-hidden="true"><i></i><i></i><i></i></di
 </div><div class="stp" data-stp="2"><span class="stp-t full">Ton calendrier</span>
 <div class="field full"><span class="lbl">Mes jours de course</span><div class="daypick" id="f-days">${DOWS.map((d, i) => `<label><input type="checkbox" name="day" value="${i}" ${cDays.includes(i) ? 'checked' : ''}><span aria-label="${d}">${d[0]}</span></label>`).join('')}</div><small>De 2 à 6 jours. Touche un jour pour l'ajouter ou l'enlever.</small></div>
 <div class="field full"><span class="lbl">Jour de la sortie longue</span><div class="choice" id="f-long-day"></div><small id="f-days-sum"></small></div>
-${edit ? '' : `<div class="field full"><span class="lbl">Quand veux-tu commencer ?</span><div class="startpick"><label><input type="radio" name="startMode" value="now" ${startDef === 'now' ? 'checked' : ''}><span>Cette semaine, dès aujourd'hui</span></label><label><input type="radio" name="startMode" value="next" ${startDef === 'next' ? 'checked' : ''}><span>Lundi prochain (${addDays(monday(today), 7).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })})</span></label><label><input type="radio" name="startMode" value="date"><span>À partir du</span><input type="date" name="startDate" aria-label="Date de départ" min="${key(today)}" value="${key(addDays(monday(today), 7))}"></label></div><small>En milieu de semaine, la 1re semaine reste légère : pas de séance de qualité et un jour de repos entre deux sorties. Le vrai plan démarre le lundi suivant.</small></div>`}
+${edit ? '' : `<div class="field full"><span class="lbl">Quand veux-tu commencer ?</span><div class="startpick"><label><input type="radio" name="startMode" value="now" ${startDef === 'now' ? 'checked' : ''}><span>Cette semaine, dès aujourd'hui</span></label><label><input type="radio" name="startMode" value="next" ${startDef === 'next' ? 'checked' : ''}><span>Lundi prochain (${dMonth(addDays(monday(today), 7))})</span></label><label><input type="radio" name="startMode" value="date"><span>À partir du</span><input type="date" name="startDate" aria-label="Date de départ" min="${key(today)}" value="${key(addDays(monday(today), 7))}"></label></div><small>En milieu de semaine, la 1re semaine reste légère : pas de séance de qualité et un jour de repos entre deux sorties. Le vrai plan démarre le lundi suivant.</small></div>`}
 <div class="field full"><label for="f-name">Nom du plan</label><input id="f-name" name="pname" type="text" placeholder="Semi de Paris" value="${esc(c.name || '')}"></div>
 </div>
 </form>
@@ -1743,7 +1694,7 @@ let imp = null; // null, { open: true, msg }, ou { c } = plan lu, en attente de 
 const importShared = (c) => { imp = c ? { c } : { open: true, msg: 'Lien de plan illisible. Copie le lien en entier, il contient « #p= ».' }; view = 'home'; render();
 const b = app.querySelector('.imp'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
 const addImported = (c) => { imp = null; cur = 'p' + Date.now().toString(36); plans[cur] = { cfg: { ...c, name: String(c.name || '').slice(0, 60) }, fb: {} }; save(); sub = 'week'; weekIdx = monthIdx = null; goTo('plan'); };
-const impHtml = () => !imp ? '' : imp.c ? `<div class="imp" role="status"><span>Ajouter le plan <b>« ${esc(imp.c.name || 'partagé')} »</b> (${distOf(imp.c).label}, le ${parse(imp.c.raceDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}) sur cet appareil ?</span><div class="mv-acts"><button type="button" class="btn sm primary" data-imp="add">Ajouter</button><button type="button" class="btn sm" data-imp="cancel">Annuler</button></div></div>`
+const impHtml = () => !imp ? '' : imp.c ? `<div class="imp" role="status"><span>Ajouter le plan <b>« ${esc(imp.c.name || 'partagé')} »</b> (${distOf(imp.c).label}, le ${dYear(parse(imp.c.raceDate))}) sur cet appareil ?</span><div class="mv-acts"><button type="button" class="btn sm primary" data-imp="add">Ajouter</button><button type="button" class="btn sm" data-imp="cancel">Annuler</button></div></div>`
 : `<div class="imp"><label for="impL" class="note">Colle le lien du plan partagé</label><div class="imp-row"><input id="impL" type="url" autocomplete="off" placeholder="https://…#p=…"><button type="button" class="btn sm primary" data-imp="go">Importer</button></div>${imp.msg ? `<p class="err" role="alert">${esc(imp.msg)}</p>` : ''}</div>`;
 const REC = [['5k', '5 km', 5], ['10k', '10 km', 10], ['semi', 'Semi', 21.0975], ['marathon', 'Marathon', 42.195]];
 const NUTRI = (D) => [
@@ -1775,11 +1726,26 @@ ${rows ? `<div class="tm h"><span></span><span>Record</span><span>Récent</span>
 <button type="button" class="btn" style="width:100%;margin-top:12px" data-recopen="1" aria-expanded="${recOpen}">${recOpen ? 'Fermer' : 'Noter un temps'}</button>
 ${recOpen ? `<div class="rec-add" style="margin-top:12px"><select id="recK" aria-label="Distance">${REC.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><input id="recT" type="text" inputmode="decimal" placeholder="45:30" autocomplete="off" aria-label="Temps"><input id="recD" type="date" value="${key(today)}" max="${key(today)}" aria-label="Date"><button type="button" class="btn primary" data-recadd="1">Noter</button></div><p class="note rec-msg" role="status"></p>${lst ? `<div class="tm-l">${lst}</div>` : ''}` : ''}
 ${Math.abs(df) >= 0.01 ? `<div class="tm-r"><p>Ton ${cand.l === 'Semi' || cand.l === 'Marathon' ? cand.l.toLowerCase() : cand.l} récent est plus ${df > 0 ? 'lent' : 'rapide'} que ${refReal(c) && !c.ref0 ? 'ton chrono du plan' : 'le niveau de ton plan'}.</p><button type="button" class="btn sm" data-recal="${cand.k}" data-t="${cand.t}">Recaler mes allures dessus</button></div>` : ''}</section>`; };
+// Tuto montre Garmin : [image, cadrage ('top' = décalage de l'image, 'pos' = partie visible), en %, place de la bulle, zone à toucher (gauche, haut, largeur, hauteur en %), texte], ou une étape déjà dessinée.
+const GARMIN = [
+['g1-accueil.jpg?v=2', 'top', '85.1', 'up r', ['82.1', '85.7', '15.5', '9.0'], 'Ouvre l\'app <b>Garmin Connect</b>. Touche <b>Plus</b>, en bas à droite.'],
+['g2-plus.jpg', 'top', '5.7', '', ['1.0', '62.9', '98.1', '9.7'], 'Touche <b>Entraînement et planification</b>.'],
+['g3-planif.jpg', 'top', '32.7', '', ['1.0', '35.7', '98.1', '9.5'], 'Touche <b>Entraînements</b>.'],
+['g4-entrainements.jpg', 'top', '32.3', '', ['1.0', '44.7', '98.1', '9.5'], 'Touche <b>Créer un entraînement</b>.'],
+['g5-activite.jpg?v=2', 'top', '20', '', ['1.0', '20.4', '98.1', '9.5'], 'Choisis <b>Course à pied</b>.'],
+['g6-editeur.jpg?v=2', 'pos', '43.8', '', ['3.8', '45.0', '92.4', '9.9'], 'Touche une étape. Règle sa <b>durée</b> (par exemple 15 min, au lieu de « Appui sur touche Lap ») et sa <b>cible</b> : <b>Zone de fréquence cardiaque › Zone 2</b> pour l\'échauffement et le retour au calme, <b>Allure</b> avec la fourchette de la séance pour les blocs.'],
+['g6-editeur.jpg?v=2', 'pos', '100.0', 'up r', ['51.9', '85.0', '44.3', '5.9'], 'Fractionné ? Touche <b>Ajouter répét.</b> Mets dedans l\'effort (8 min) et la récup (2 min), puis le nombre de fois.'],
+['g6-editeur.jpg?v=2', 'pos', '0.0', '', ['21.0', '0.6', '56.2', '10'], 'Touche le nom en haut (« Entraînement course à pied (2) ») et remplace-le par celui de la séance, par exemple <b>S2 E1 3x9\' @4:40</b>. Puis touche <b>Enregistrer</b>, en haut à droite.'],
+['g7-envoi.jpg?v=2', 'top', '10', 'r', ['75.2', '11.3', '10.5', '8.4'], 'Ouvre la séance enregistrée. Touche l\'<b>icône d\'envoi</b>, en haut à droite, puis choisis ta montre.'],
+['g8-synchro.jpg?v=2', 'top', '40', 'r', ['68.1', '41.5', '12.9', '9.5'], 'Reviens sur l\'accueil et touche le bouton de <b>synchronisation</b>, à côté de ta montre. La séance arrive sur la montre.'],
+'<div class="gt-slide"><div class="gt-shot gt-draw"><div class="gt-wt"><div class="gt-wt-face"><span class="gt-wt-k">Entraînements</span><b>Seuil 3 × 8 min</b><span class="gt-wt-o">Faire l\'entraînement</span></div><span class="gt-wt-b up">MENU</span><span class="gt-wt-b st">START</span></div><span class="gt-dessin">Dessin</span></div><p>Sur la montre : <b>START</b> › <b>Course</b> › maintiens <b>MENU</b> › <b>Entraînements</b> › ta séance › <b>Faire l\'entraînement</b>. <b>START</b> pour partir : la montre te guide.</p></div>'];
+const garminHtml = () => GARMIN.map((x) => { if (typeof x === 'string') return x; const [img, k, y, side, [l, t, w, h], txt] = x;
+return `<div class="gt-slide"><div class="gt-shot"><img src="tuto-img/${img}" alt="" loading="lazy" decoding="async" style="${k === 'top' ? `position:absolute;left:0;top:${y}%;width:100%;height:auto` : `height:auto;object-fit:cover;object-position:50% ${y}%;aspect-ratio:4/5`}"><i class="gt-hl${side && ` ${side}`}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"><span>Touche ici</span></i></div><p>${txt}</p></div>`; }).join('');
 const plusHtml = (P, plan, all) => { const c = P.cfg, D = plan.D;
 return `<section class="card plus">
 <div class="gt-grp">Mettre mes séances…</div>
-<details class="gt-guide" id="watchTuto"><summary class="gt-gh"><span class="gt-gi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l1-3h4l1 3M9 18l1 3h4l1-3"/></svg></span><span class="gt-gt"><b>Sur ma montre, depuis le téléphone</b><small>11 étapes · sans ordinateur</small></span></summary><div class="gt-gb"><div class="gt-seg" role="tablist"><button type="button" class="on" data-gtos="g">Garmin</button><button type="button" data-gtos="a">Apple Watch</button></div><div class="gt-os" data-os="g"><div class="gt-car"><div class="gt-car-top"><span>Étape <b class="gt-cn">1</b> / 11</span><span>glisse ou touche Suivant</span></div><div class="gt-prog"><i class="gt-pg" style="width:9%"></i></div><div class="gt-track"><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g1-accueil.jpg?v=2" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:85.1%;width:100%;height:auto"><i class="gt-hl up r" style="left:82.1%;top:85.7%;width:15.5%;height:9.0%"><span>Touche ici</span></i></div><p>Ouvre l'app <b>Garmin Connect</b>. Touche <b>Plus</b>, en bas à droite.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g2-plus.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:5.7%;width:100%;height:auto"><i class="gt-hl" style="left:1.0%;top:62.9%;width:98.1%;height:9.7%"><span>Touche ici</span></i></div><p>Touche <b>Entraînement et planification</b>.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g3-planif.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:32.7%;width:100%;height:auto"><i class="gt-hl" style="left:1.0%;top:35.7%;width:98.1%;height:9.5%"><span>Touche ici</span></i></div><p>Touche <b>Entraînements</b>.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g4-entrainements.jpg" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:32.3%;width:100%;height:auto"><i class="gt-hl" style="left:1.0%;top:44.7%;width:98.1%;height:9.5%"><span>Touche ici</span></i></div><p>Touche <b>Créer un entraînement</b>.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g5-activite.jpg?v=2" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:20%;width:100%;height:auto"><i class="gt-hl" style="left:1.0%;top:20.4%;width:98.1%;height:9.5%"><span>Touche ici</span></i></div><p>Choisis <b>Course à pied</b>.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g6-editeur.jpg?v=2" alt="" loading="lazy" decoding="async" style="height:auto;object-fit:cover;object-position:50% 43.8%;aspect-ratio:4/5"><i class="gt-hl" style="left:3.8%;top:45.0%;width:92.4%;height:9.9%"><span>Touche ici</span></i></div><p>Touche une étape. Règle sa <b>durée</b> (par exemple 15 min, au lieu de « Appui sur touche Lap ») et sa <b>cible</b> : <b>Zone de fréquence cardiaque › Zone 2</b> pour l'échauffement et le retour au calme, <b>Allure</b> avec la fourchette de la séance pour les blocs.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g6-editeur.jpg?v=2" alt="" loading="lazy" decoding="async" style="height:auto;object-fit:cover;object-position:50% 100.0%;aspect-ratio:4/5"><i class="gt-hl up r" style="left:51.9%;top:85.0%;width:44.3%;height:5.9%"><span>Touche ici</span></i></div><p>Fractionné ? Touche <b>Ajouter répét.</b> Mets dedans l'effort (8 min) et la récup (2 min), puis le nombre de fois.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g6-editeur.jpg?v=2" alt="" loading="lazy" decoding="async" style="height:auto;object-fit:cover;object-position:50% 0.0%;aspect-ratio:4/5"><i class="gt-hl" style="left:21.0%;top:0.6%;width:56.2%;height:10%"><span>Touche ici</span></i></div><p>Touche le nom en haut (« Entraînement course à pied (2) ») et remplace-le par celui de la séance, par exemple <b>S2 E1 3x9' @4:40</b>. Puis touche <b>Enregistrer</b>, en haut à droite.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g7-envoi.jpg?v=2" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:10%;width:100%;height:auto"><i class="gt-hl r" style="left:75.2%;top:11.3%;width:10.5%;height:8.4%"><span>Touche ici</span></i></div><p>Ouvre la séance enregistrée. Touche l'<b>icône d'envoi</b>, en haut à droite, puis choisis ta montre.</p></div><div class="gt-slide"><div class="gt-shot"><img src="tuto-img/g8-synchro.jpg?v=2" alt="" loading="lazy" decoding="async" style="position:absolute;left:0;top:40%;width:100%;height:auto"><i class="gt-hl r" style="left:68.1%;top:41.5%;width:12.9%;height:9.5%"><span>Touche ici</span></i></div><p>Reviens sur l'accueil et touche le bouton de <b>synchronisation</b>, à côté de ta montre. La séance arrive sur la montre.</p></div><div class="gt-slide"><div class="gt-shot gt-draw"><div class="gt-wt"><div class="gt-wt-face"><span class="gt-wt-k">Entraînements</span><b>Seuil 3 × 8 min</b><span class="gt-wt-o">Faire l'entraînement</span></div><span class="gt-wt-b up">MENU</span><span class="gt-wt-b st">START</span></div><span class="gt-dessin">Dessin</span></div><p>Sur la montre : <b>START</b> › <b>Course</b> › maintiens <b>MENU</b> › <b>Entraînements</b> › ta séance › <b>Faire l'entraînement</b>. <b>START</b> pour partir : la montre te guide.</p></div></div><div class="gt-car-nav"><button type="button" class="btn gt-prev" disabled>‹ Précédent</button><button type="button" class="btn primary gt-next">Suivant ›</button></div></div><details class="gt-hint"><summary>Ça ne marche pas ?</summary><div><span><b>La séance n'arrive pas</b> : ouvre Garmin Connect, la montre à côté, et attends la synchro (ou tire l'écran vers le bas).</span><span><b>Les noms changent un peu</b> selon l'app et la montre : parfois <b>Mes entraînements</b>.</span><span><b>Pas de bouton START</b> : sur certaines montres, c'est <b>GPS</b>.</span></div></details></div><div class="gt-os" data-os="a" hidden><ol class="gt-stp"><li>Sur la montre : app <b>Exercice</b> › <b>Course extérieure</b> › <b>•••</b> › <b>Créer un entraînement</b> › <b>Personnalisé</b>.</li><li>Ajoute l'échauffement, puis les blocs <b>Travail</b> et <b>Récupération</b> avec une alerte d'allure, puis le retour au calme.</li><li>Il faut watchOS 9 ou plus.</li></ol></div></div></details>
-<details class="gt-guide"><summary class="gt-gh"><span class="gt-gi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span class="gt-gt"><b>Dans le calendrier de l'iPhone</b><small>3 étapes · toutes les séances à venir</small></span></summary><div class="gt-gb"><ol class="gt-stp"><li>Une seule fois : app Calendrier › Calendriers › <b>Ajouter un calendrier</b>, nomme-le <b>Prépa</b>.</li><li>Télécharge les séances, puis touche <b>Tout ajouter</b> et choisis <b>Prépa</b>.<button type="button" class="btn primary" data-ics="1">Télécharger le calendrier</button></li><li>Séance déplacée ? Supprime le calendrier <b>Prépa</b> (toutes ses séances partent d'un coup), recrée-le, puis télécharge à nouveau.</li></ol></div></details>
+<details class="gt-guide" id="watchTuto"><summary class="gt-gh"><span class="gt-gi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l1-3h4l1 3M9 18l1 3h4l1-3"/></svg></span><span class="gt-gt"><b>Sur ma montre, depuis le téléphone</b><small>11 étapes · sans ordinateur</small></span></summary><div class="gt-gb"><div class="gt-seg" role="tablist"><button type="button" class="on" data-gtos="g">Garmin</button><button type="button" data-gtos="a">Apple Watch</button></div><div class="gt-os" data-os="g"><div class="gt-car"><div class="gt-car-top"><span>Étape <b class="gt-cn">1</b> / 11</span><span>glisse ou touche Suivant</span></div><div class="gt-prog"><i class="gt-pg" style="width:9%"></i></div><div class="gt-track">${garminHtml()}</div><div class="gt-car-nav"><button type="button" class="btn gt-prev" disabled>‹ Précédent</button><button type="button" class="btn primary gt-next">Suivant ›</button></div></div><details class="gt-hint"><summary>Ça ne marche pas ?</summary><div><span><b>La séance n'arrive pas</b> : ouvre Garmin Connect, la montre à côté, et attends la synchro (ou tire l'écran vers le bas).</span><span><b>Les noms changent un peu</b> selon l'app et la montre : parfois <b>Mes entraînements</b>.</span><span><b>Pas de bouton START</b> : sur certaines montres, c'est <b>GPS</b>.</span></div></details></div><div class="gt-os" data-os="a" hidden><ol class="gt-stp"><li>Sur la montre : app <b>Exercice</b> › <b>Course extérieure</b> › <b>•••</b> › <b>Créer un entraînement</b> › <b>Personnalisé</b>.</li><li>Ajoute l'échauffement, puis les blocs <b>Travail</b> et <b>Récupération</b> avec une alerte d'allure, puis le retour au calme.</li><li>Il faut watchOS 9 ou plus.</li></ol></div></div></details>
+<details class="gt-guide"><summary class="gt-gh"><span class="gt-gi">${CAL_IC}</span><span class="gt-gt"><b>Dans le calendrier de l'iPhone</b><small>3 étapes · toutes les séances à venir</small></span></summary><div class="gt-gb"><ol class="gt-stp"><li>Une seule fois : app Calendrier › Calendriers › <b>Ajouter un calendrier</b>, nomme-le <b>Prépa</b>.</li><li>Télécharge les séances, puis touche <b>Tout ajouter</b> et choisis <b>Prépa</b>.<button type="button" class="btn primary" data-ics="1">Télécharger le calendrier</button></li><li>Séance déplacée ? Supprime le calendrier <b>Prépa</b> (toutes ses séances partent d'un coup), recrée-le, puis télécharge à nouveau.</li></ol></div></details>
 <div class="tool"><div><b>Partager le plan</b><p class="note">Envoie un lien : la personne retrouve le même plan (sans tes ressentis).</p></div><button type="button" class="btn sm" data-share="1">Partager</button></div>
 </section>
 ${P.example ? '' : '<section class="card"><h2>Mes chaussures</h2><p class="note" style="margin:4px 0 14px">Les km viennent des séances cochées.</p><div id="shoes"></div></section>'}
@@ -1802,13 +1768,13 @@ const daysSheet = (P) => { const sc = schedAt(P.cfg, nextMonday()), late = today
 return `<section class="card osheet" id="sheet"><h2 style="font-size:17px">Changer mes jours</h2>
 <div class="field"><span class="lbl">Mes jours de course</span><div class="daypick">${DOWS.map((d, i) => `<label><input type="checkbox" name="sday" value="${i}" ${sc.days.includes(i) ? 'checked' : ''}><span aria-label="${d}">${d[0]}</span></label>`).join('')}</div></div>
 <div class="field"><span class="lbl">Jour de la sortie longue</span><div class="choice" id="s-long" data-long="${sc.longDow}"></div><small id="s-sum"></small></div>
-<div class="field"><span class="lbl">À partir de quand ?</span><div class="startpick"><label><input type="radio" name="sfrom" value="next" checked><span>Lundi prochain (${nextMonday().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })})</span></label>${late ? '' : `<label><input type="radio" name="sfrom" value="now"><span>Dès aujourd'hui (jours restants de la semaine)</span></label>`}</div></div>
+<div class="field"><span class="lbl">À partir de quand ?</span><div class="startpick"><label><input type="radio" name="sfrom" value="next" checked><span>Lundi prochain (${dMonth(nextMonday())})</span></label>${late ? '' : `<label><input type="radio" name="sfrom" value="now"><span>Dès aujourd'hui (jours restants de la semaine)</span></label>`}</div></div>
 <div class="mv-acts"><button type="button" class="btn sm primary" data-sapply="days">Appliquer</button><button type="button" class="btn sm" data-sheet="close">Annuler</button></div>
 <p class="note">Les semaines passées ne bougent pas. Tes ressentis restent.</p><span class="err" id="s-err" role="alert"></span></section>`; };
 const goalSheet = (P, D) => { const c = P.cfg, gd = goalPre ? goalPre.k : c.refDist || '10k', gt = goalPre ? goalPre.t : c.refTime ?? c.ref10k;
 return `<section class="card osheet" id="sheet"><h2 style="font-size:17px">${goalPre ? 'Recaler mes allures' : midAsk ? 'Le chrono de ta course récente' : 'Mon objectif'}</h2>${goalPre ? '<p class="note">Ton temps récent est déjà rempli. Rien ne change tant que tu ne touches pas Appliquer.</p>' : ''}${midAsk ? '<p class="note">Il remplace le test de mi-plan, qui devient une séance légère.</p>' : ''}
 <div class="form"><div class="field"><label for="g-goal">Temps visé</label><input id="g-goal" name="ggoal" type="text" inputmode="decimal" autocomplete="off" value="${c.noGoal ? '' : fmtDur(c.goal)}" ${c.noGoal ? 'disabled' : ''}><span class="t-ok" id="g-goal-ok"></span><label class="chk"><input type="checkbox" name="gno" ${c.noGoal ? 'checked' : ''}><span>Je ne vise pas de chrono</span></label></div>
-<div class="field"><label for="g-date">Date de la course</label><span class="date-box"><input id="g-date" name="gdate" type="date" value="${c.raceDate}" min="${key(addDays(today, 7))}"><span class="date-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span></span></div>
+<div class="field"><label for="g-date">Date de la course</label><span class="date-box"><input id="g-date" name="gdate" type="date" value="${c.raceDate}" min="${key(addDays(today, 7))}"><span class="date-ic" aria-hidden="true">${CAL_IC}</span></span></div>
 <div class="field full"><span class="lbl">Meilleur chrono récent</span><div class="choice">${Object.entries(REF).map(([k, r]) => `<label><input type="radio" name="grefd" value="${k}" ${gd === k ? 'checked' : ''}><span>${r[1]}</span></label>`).join('')}</div>
 <input name="greft" type="text" inputmode="decimal" autocomplete="off" aria-label="Temps réalisé" value="${fmtDur(gt)}"><span class="t-ok" id="g-ref-ok"></span></div></div>
 <div class="banner" id="g-prev" role="status"></div>
@@ -1933,10 +1899,10 @@ const phaseVar = (k) => `var(--ph-${k})`;
 let body = '';
 if (sub === 'week') {
 const reg = W.easedW ? ['down', 'Semaine allégée à ta demande : séance rapide plus courte, footings raccourcis.'] : W.forced ? ['force', `Semaine allégée automatiquement : ${W.why}.`] : W.level > 0 ? ['up', `Programme durci d'un cran : ${W.why}.`] : W.level < 0 ? ['down', `Programme allégé d'un cran : ${W.why}.`] : W.recovery ? ['', 'Semaine allégée prévue : le corps assimile le travail des 3 semaines précédentes.'] : null;
-const done = W.sessions.filter((s) => P.fb[s.id] && P.fb[s.id] !== 'ratee').reduce((a, s) => a + s.km, 0);
+const done = W.sessions.filter((s) => isDone(P, s)).reduce((a, s) => a + s.km, 0);
 body = `${vmaTop(P, all)}<section class="card">
 <div class="wk-head"><button type="button" class="icon-btn" data-wk="${weekIdx - 1}" ${weekIdx ? '' : 'disabled'} aria-label="Semaine précédente">‹</button>
-<div><h2>Semaine ${weekIdx + 1}/${plan.weeks.length}${weekIdx === ci ? (today < d0 ? ` <span class="pill acc">démarre ${(d0 - today) / DAY < 7 ? d0.toLocaleDateString('fr-FR', { weekday: 'long' }) : 'le ' + dShort(d0)}</span>` : ' <span class="pill good">en cours</span>') : ''}</h2><div class="sub">${dShort(W.monday)} → ${dShort(addDays(W.monday, 6))} · <span class="nw">${W.novice ? `Course/marche · étape ${W.stage + 1}/9` : `${PHASE[W.phase]} · ${W.km} km`}</span></div></div>
+<div><h2>Semaine ${weekIdx + 1}/${plan.weeks.length}${weekIdx === ci ? (today < d0 ? ` <span class="pill acc">démarre ${(d0 - today) / DAY < 7 ? dDow(d0) : 'le ' + dShort(d0)}</span>` : ' <span class="pill good">en cours</span>') : ''}</h2><div class="sub">${dShort(W.monday)} → ${dShort(addDays(W.monday, 6))} · <span class="nw">${W.novice ? `Course/marche · étape ${W.stage + 1}/9` : `${PHASE[W.phase]} · ${W.km} km`}</span></div></div>
 <button type="button" class="icon-btn" data-wk="${weekIdx + 1}" ${weekIdx < plan.weeks.length - 1 ? '' : 'disabled'} aria-label="Semaine suivante">›</button></div>
 ${weekIdx !== ci ? `<div class="wk-back"><button type="button" class="btn sm" data-wk="${ci}">Revenir à cette semaine</button></div>` : ''}
 <div class="bar"><i style="width:${Math.min(100, (done / Math.max(1, W.km)) * 100)}%"></i></div>
@@ -1944,8 +1910,8 @@ ${W.repeat ? `<div class="regul up"><b>On refait cette étape</b> · c'est norma
 ${delWarn(P, plan, ci)}
 <div class="sessions">${[...W.sessions.map((s) => [s.date, sessionCard(s, P)]), ...W.rpl.map((s) => [s.date, rplCard(s)]), ...rfOf(P, plan, W).map((x) => [x.date, rfCard(P, x)])].sort((a, b) => a[0] - b[0]).map((x) => x[1]).join('')}</div>
 ${ownHtml(P, plan, W, ci, d0)}
-${W.removed && W.removed.length ? `<div class="mv-removed">${W.removed.map((s) => `<span>Supprimée : <b>${esc(s.title)}</b> (${s.origDate.toLocaleDateString('fr-FR', { weekday: 'long' })})</span><button type="button" class="btn sm" data-mvundo="${s.id}">Rétablir</button>`).join('')}</div>` : ''}
-${W.rested.length ? `<div class="mv-removed">${W.rested.map((r) => `<span>Repos à la place de <b>${esc(r.was)}</b> (${r.s.date.toLocaleDateString('fr-FR', { weekday: 'long' })})</span>${r.s.date >= today ? `<button type="button" class="btn sm" data-swundo="${r.s.id}">Rétablir</button>` : ''}`).join('')}</div>` : ''}
+${W.removed && W.removed.length ? `<div class="mv-removed">${W.removed.map((s) => `<span>Supprimée : <b>${esc(s.title)}</b> (${dDow(s.origDate)})</span><button type="button" class="btn sm" data-mvundo="${s.id}">Rétablir</button>`).join('')}</div>` : ''}
+${W.rested.length ? `<div class="mv-removed">${W.rested.map((r) => `<span>Repos à la place de <b>${esc(r.was)}</b> (${dDow(r.s.date)})</span>${r.s.date >= today ? `<button type="button" class="btn sm" data-swundo="${r.s.id}">Rétablir</button>` : ''}`).join('')}</div>` : ''}
 </section>${rfBox(P, W)}${instBanner(P)}`;
 } else if (sub === 'cal') {
 const first = new Date(plan.weeks[0].monday.getFullYear(), plan.weeks[0].monday.getMonth(), 1), last = new Date(plan.raceDate.getFullYear(), plan.raceDate.getMonth(), 1);
@@ -1955,14 +1921,14 @@ const m = months[monthIdx], byDay = new Map(); all.forEach((s) => { const k = ke
 let cells = ''; const end = new Date(m.getFullYear(), m.getMonth() + 1, 0);
 for (let d = monday(m); d <= end || d.getDay() !== 1; d = addDays(d, 1)) {
 const inM = d.getMonth() === m.getMonth(), k = key(d);
-cells += `<div class="cal-d${inM ? '' : ' out'}${k === key(today) ? ' today' : ''}${k === key(plan.raceDate) ? ' race' : ''}" data-day="${k}"><span class="n">${d.getDate()}</span>${inM ? (byDay.get(k) || []).map((s) => `<button type="button" class="cal-s ${P.fb[s.id] && P.fb[s.id] !== 'ratee' ? 'done' : ''}" style="--c:${typeVar(s.type)}" data-goto="${s.id}"${canMoveCal(s, P) ? ' draggable="true" data-calmv="1"' : ''} title="${esc(s.title)}">${P.fb[s.id] && P.fb[s.id] !== 'ratee' ? '✓ ' : ''}<em>${s.rw ? 'C/M' : TYPE[s.type].replace('Sortie longue', 'SL')} </em>${s.rw ? Math.round(s.sec / 60) + ' min' : Math.round(s.km) + ' km'}</button>`).join('') : ''}</div>`;
+cells += `<div class="cal-d${inM ? '' : ' out'}${k === key(today) ? ' today' : ''}${k === key(plan.raceDate) ? ' race' : ''}" data-day="${k}"><span class="n">${d.getDate()}</span>${inM ? (byDay.get(k) || []).map((s) => `<button type="button" class="cal-s ${isDone(P, s) ? 'done' : ''}" style="--c:${typeVar(s.type)}" data-goto="${s.id}"${canMoveCal(s, P) ? ' draggable="true" data-calmv="1"' : ''} title="${esc(s.title)}">${isDone(P, s) ? '✓ ' : ''}<em>${s.rw ? 'C/M' : TYPE[s.type].replace('Sortie longue', 'SL')} </em>${s.rw ? Math.round(s.sec / 60) + ' min' : Math.round(s.km) + ' km'}</button>`).join('') : ''}</div>`;
 }
 let list = '', lastWk = '';
 all.filter((s) => s.date.getMonth() === m.getMonth() && s.date.getFullYear() === m.getFullYear()).forEach((s) => {
 const wk = key(monday(s.date));
 if (wk !== lastWk) { const wi = plan.weeks.find((w) => key(w.monday) === wk); list += `<div class="cal-sep">Semaine ${wi.index + 1} · du ${dm(wi.monday)}</div>`; lastWk = wk; }
 const v = P.fb[s.id];
-list += `<button type="button" class="cal-row" style="--c:${typeVar(s.type)}" data-goto="${s.id}"><span class="d">${cap(s.date.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' }))}</span><span class="r"><b>${esc(s.title)}</b><small>${v ? (v === 'ratee' ? '✗ Ratée' : `✓ Faite · ressenti ${FB.find((f) => f[0] === v)[1].toLowerCase()}`) : sMeta(s)}</small></span></button>`;
+list += `<button type="button" class="cal-row" style="--c:${typeVar(s.type)}" data-goto="${s.id}"><span class="d">${cap(s.date.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' }))}</span><span class="r"><b>${esc(s.title)}</b><small>${v ? (v === 'ratee' ? '✗ Ratée' : `✓ Faite · ressenti ${fbTxt(v).toLowerCase()}`) : sMeta(s)}</small></span></button>`;
 });
 body = `${P.example ? '' : `<div class="cal-top"><button type="button" class="btn sm" data-sheet="days" aria-expanded="${sheet === 'days'}">Changer mes jours</button></div>`}${sheet === 'days' ? daysSheet(P) : ''}<section class="card">
 <div class="cal-head"><button type="button" class="icon-btn" data-mo="${monthIdx - 1}" ${monthIdx ? '' : 'disabled'} aria-label="Mois précédent">‹</button><h2>${cap(m.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }))}</h2><button type="button" class="icon-btn" data-mo="${monthIdx + 1}" ${monthIdx < months.length - 1 ? '' : 'disabled'} aria-label="Mois suivant">›</button></div>
@@ -2004,19 +1970,17 @@ ${P.example ? `<button type="button" class="btn sm" data-go="edit" style="justif
 ${sheet === 'goal' ? goalSheet(P, D) : ''}
 ${offer ? `<section class="card shift"><b>Tu as décalé ${TYPE_DE[offer.type]} du ${DOWS[offer.from].toLowerCase()} au ${DOWS[offer.to].toLowerCase()} ${offer.n} fois.</b>
 <div class="daypick ro">${DOWS.map((d, i) => `<span class="${offer.days.includes(i) ? 'on' : ''}${i === offer.longDay ? ' lg' : ''}">${d[0]}</span>`).join('')}</div>
-<p class="note">Passer à ces jours pour la suite du plan, à partir du lundi ${offer.nextMon.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })} : ${daysTxt(offer.days, offer.longDay)}. Les semaines passées et celle-ci ne bougent pas.</p>
+<p class="note">Passer à ces jours pour la suite du plan, à partir du lundi ${dMonth(offer.nextMon)} : ${daysTxt(offer.days, offer.longDay)}. Les semaines passées et celle-ci ne bougent pas.</p>
 <div class="mv-acts"><button type="button" class="btn sm primary" data-shift="yes">Oui, pour la suite</button><button type="button" class="btn sm" data-shift="no">Non, juste cette fois</button></div></section>` : ''}
 ${ao ? adjCard(ao, plan) : ''}${go2 || ''}
 <nav class="seg" role="tablist" aria-label="Vues du plan">${[['week', 'Semaine'], ['cal', 'Calendrier'], ['prog', 'Programme'], ['paces', 'Allures'], ['plus', 'Plus']].map(([k, l]) => `<button type="button" role="tab" data-sub="${k}" class="${sub === k ? 'on' : ''}" aria-selected="${sub === k}">${l}</button>`).join('')}</nav>
 ${body}`;
-app._plan = plan;
 rxRun();
 sheetUi();
 if (sub === 'plus') shoeBox.bind(document.getElementById('shoes'));
 if (sub === 'plus' && window.Course) window.Course.mount(document.getElementById('course'), { key: 'pb.course.' + cur, raceKm: D.km, raceName: c.name });
 if (sub === 'plus' && watchOpen) { const w = document.getElementById('watchTuto'); if (w) { w.open = true; w.scrollIntoView(); } watchOpen = false; }
 }
-
 
 const SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
@@ -2069,10 +2033,10 @@ if (id) { const P = plans[id], c = P.cfg, plan = planOf(P);
 const ci = curWeek(plan);
 const nx = allS(plan).find((s) => s.date >= today && !P.fb[s.id]);
 const d0 = startOf(c, plan), started = today >= d0;
-resume = `<button type="button" class="resume" data-open="${id}"><span class="note">Reprendre</span><b>${esc(c.name || distOf(c).label)} · ${started ? `semaine ${ci + 1} sur ${plan.weeks.length}` : `démarre le ${d0.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`}</b>${nx ? `<span class="note">${key(nx.date) === key(today) ? 'Aujourd\'hui' : 'Prochaine séance : ' + dDay(nx.date).toLowerCase()}, ${esc(nx.title)}</span>` : ''}<span class="go">›</span></button>`; }
+resume = `<button type="button" class="resume" data-open="${id}"><span class="note">Reprendre</span><b>${esc(c.name || distOf(c).label)} · ${started ? `semaine ${ci + 1} sur ${plan.weeks.length}` : `démarre le ${dMonth(d0)}`}</b>${nx ? `<span class="note">${key(nx.date) === key(today) ? 'Aujourd\'hui' : 'Prochaine séance : ' + dDay(nx.date).toLowerCase()}, ${esc(nx.title)}</span>` : ''}<span class="go">›</span></button>`; }
 app.innerHTML = `
 <section class="card home${saved.length ? ' back' : ''}">
-${saved.length ? `<h1>Bonjour</h1>${resume}${saved.length > 1 ? `<h2 class="saved-h">Mes autres plans</h2><div class="saved">${saved.filter((x) => x !== id).map((id) => { const p = plans[id]; return `<div class="saved-row"><div><b>${esc(p.cfg.name || distOf(p.cfg).label)}${p.example ? ' · exemple' : ''}</b><span>${distOf(p.cfg).label} · ${parse(p.cfg.raceDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })} · ${p.cfg.noGoal ? 'sans chrono' : `objectif ${fmtDur(p.cfg.goal)}`}</span></div><button type="button" class="btn sm" data-open="${id}">Ouvrir</button><button type="button" class="btn sm" data-del="${id}" aria-label="Supprimer ce plan">Suppr.</button></div>`; }).join('')}</div>` : ''}
+${saved.length ? `<h1>Bonjour</h1>${resume}${saved.length > 1 ? `<h2 class="saved-h">Mes autres plans</h2><div class="saved">${saved.filter((x) => x !== id).map((id) => { const p = plans[id]; return `<div class="saved-row"><div><b>${esc(p.cfg.name || distOf(p.cfg).label)}${p.example ? ' · exemple' : ''}</b><span>${distOf(p.cfg).label} · ${dYear(parse(p.cfg.raceDate))} · ${p.cfg.noGoal ? 'sans chrono' : `objectif ${fmtDur(p.cfg.goal)}`}</span></div><button type="button" class="btn sm" data-open="${id}">Ouvrir</button><button type="button" class="btn sm" data-del="${id}" aria-label="Supprimer ce plan">Suppr.</button></div>`; }).join('')}</div>` : ''}
 <div class="home-cta"><button type="button" class="btn lg" data-go="new">Créer un nouveau plan</button></div>
 <p class="note">Plan sur mesure du 5 km au marathon, gratuit, sans compte. Tes plans restent sur cet appareil. On t'a envoyé un plan ? <button type="button" class="linkbtn" data-go="import" aria-expanded="${!!imp}">Importer un lien</button></p>` : `<h1>Ton plan d'entraînement sur&nbsp;mesure, en&nbsp;2&nbsp;minutes</h1>
 <p class="home-sub">Réponds à quelques questions sur ta course et ton niveau : le plan se construit semaine par semaine, avec des allures calculées pour toi, et s'ajuste ensuite à tes ressentis.</p>
@@ -2086,8 +2050,7 @@ ${saved.length ? '' : previewHtml()}`;
 }
 
 // Accueil (1.16) : aperçu d'une vraie semaine, tirée du plan exemple (semi en 1:55).
-const previewHtml = () => { const cfg = { dist: 'semi', raceDate: key(sundayIn(13)), goal: parseTime('1:55:00'), ref10k: parseTime('52:30'), refDist: '10k', refTime: parseTime('52:30'), weekKm: 25, runs: 3, longDay: 6, startLong: 10, anc: 1, v: 9, cal: 1, start: key(monday(today)) };
-const plan = buildPlan(cfg, {}), wi = Math.min(5, plan.weeks.length - 1), W = plan.weeks[wi];
+const previewHtml = () => { const plan = buildPlan(exampleCfg(monday(today)), {}), wi = Math.min(5, plan.weeks.length - 1), W = plan.weeks[wi];
 return `<section class="card pv"><div class="pv-h"><div><b>Aperçu d'un vrai plan</b><span class="note">Semi-marathon en 1:55 · semaine ${wi + 1} sur ${plan.weeks.length}</span></div><button type="button" class="btn sm" data-go="example">Tout voir</button></div>
 <ul class="pv-l">${W.sessions.map((x) => `<li style="--c:${typeVar(x.type)}"><span class="pv-d">${cap(x.date.toLocaleDateString('fr-FR', { weekday: 'short' }).replace('.', ''))}</span><span class="dot"></span><span class="pv-t"><b>${esc(x.title)}</b><small>${x.rw ? 'Course/marche' : TYPE[x.type]} · <span class="tnum">${sMeta(x)}</span></small></span></li>`).join('')}</ul></section>`; };
 
@@ -2101,7 +2064,7 @@ if (!el) { el = document.createElement('style'); el.id = 'pbAccent'; document.he
 if (k === 'orange') { el.textContent = ''; return; }
 const v = (fill, on, ink, dark) => `--accent:${fill};--accent-ink:${ink};--on-accent:${on};--accent-soft:${fill}${dark ? '26' : '1c'};--tab-on:${k === 'onyx' ? (dark ? 'rgba(255,255,255,.12)' : 'rgba(15,25,35,.08)') : fill + (dark ? '33' : '59')}`;
 const L = v(c[1], c[2], c[3], false), Dk = v(c[4], c[5], c[6], true);
-el.textContent = `:root{${L}}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${Dk}}}:root[data-theme="dark"]{${Dk}}`; };
+el.textContent = `:root{${L}}@media (prefers-color-scheme:dark){:root{${Dk}}}`; };
 paintAccent();
 // Calendrier style iPhone sur ordi (1.15) : sur téléphone, on garde le calendrier natif.
 const dpFine = matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -2173,7 +2136,7 @@ app.querySelector('.cal-out').hidden = true; pendingMove = null; };
 const calStop = () => { calPick = null; app.querySelectorAll('.cal-d.drop').forEach((c) => c.classList.remove('drop')); app.querySelectorAll('.cal-s.picked').forEach((b) => b.classList.remove('picked'));
 app.querySelectorAll('.picking').forEach((c) => c.classList.remove('picking')); const bar = app.querySelector('.cal-pick'); if (bar) bar.hidden = true; };
 const calDrop = (cell) => { const s = calPick; if (!s || !cell.classList.contains('drop')) return false; const P = plans[cur]; P.moves = P.moves || {};
-const to = dayIn(weekOfS(s), new Date(cell.dataset.day + 'T00:00:00')); calStop(); const out = app.querySelector('.cal-out');
+const to = dayIn(weekOfS(s), parse(cell.dataset.day)); calStop(); const out = app.querySelector('.cal-out');
 proposeMove(P, s, to, out); if (out.isConnected && !out.hidden) out.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return true; };
 app.addEventListener('click', (e) => { const t = e.target;
 if (calSkipClick) { calSkipClick = false; e.preventDefault(); e.stopPropagation(); return; }
@@ -2189,6 +2152,7 @@ app.addEventListener('dragstart', (e) => { const cs = e.target.closest && e.targ
 app.addEventListener('dragover', (e) => { if (calPick && e.target.closest && e.target.closest('.cal-d.drop')) e.preventDefault(); });
 app.addEventListener('drop', (e) => { const cell = e.target.closest && e.target.closest('.cal-d.drop'); if (!cell) return; e.preventDefault(); calDrop(cell); });
 app.addEventListener('dragend', () => { if (calPick) setTimeout(() => { const o = app.querySelector('.cal-out'); if (calPick && (!o || o.hidden)) calStop(); }, 50); });
+const showSheet = () => { render(); const b = document.getElementById('sheet'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
 const NOROOM = 'Pas de place la semaine prochaine : tous les jours sont déjà pris.';
 const showLink = (t, url) => { t.insertAdjacentHTML('afterend', `<input class="share-l" readonly value="${esc(url)}" aria-label="Lien du plan">`); const i = t.nextElementSibling; i.focus(); i.select(); t.textContent = 'Copie ce lien :'; };
 app.addEventListener('click', (e) => {
@@ -2210,7 +2174,7 @@ if (d.mvreset) { delete P.moves[s.id]; save(); render(); return; }
 if (d.mvdel) { if (!t.dataset.confirm) { t.dataset.confirm = '1'; t.textContent = 'Confirmer la suppression ?'; t.classList.add('danger'); return; } P.moves[s.id] = 'x'; save(); render(); return; }
 if (d.mvnext) { if (!pushNext(P, s)) { const o = t.closest('.move').querySelector('.mv-out'); o.innerHTML = `<p>${NOROOM}</p>`; o.hidden = false; return; } save(); render(); return; }
 proposeMove(P, s, Number(d.to), t.closest('.move').querySelector('.mv-out')); return; }
-if (d.sheet) { midAsk = false; goalPre = null; sheet = d.sheet === 'close' || sheet === d.sheet ? null : d.sheet; render(); const b = document.getElementById('sheet'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+if (d.sheet) { midAsk = false; goalPre = null; sheet = d.sheet === 'close' || sheet === d.sheet ? null : d.sheet; showSheet(); return; }
 if (d.sapply) { const P = plans[cur], box = document.getElementById('sheet'), err = box.querySelector('#s-err');
 if (d.sapply === 'days') { const ds = Array.from(box.querySelectorAll('[name=sday]:checked')).map((x) => Number(x.value)).sort((a, b) => a - b), L = Number(box.querySelector('[name=slong]:checked').value);
 if (ds.length < 2 || ds.length > 6) { err.textContent = 'Choisis entre 2 et 6 jours de course.'; return; }
@@ -2246,7 +2210,7 @@ setVma(P, id, vm); vtOpen = false; save(); render(); return; }
 if (d.vtuse) { setVma(plans[cur], d.vtk, Number(d.vtuse), d.own === '1'); vtOpen = false; save(); render(); return; }
 if (d.vtx) { const t = vtDue(PL); plans[cur].vtX = t ? t.id : true; save(); render(); return; }
 if (d.vtdel) { delVma(plans[cur]); vtOpen = false; save(); render(); return; }
-if (d.mid) { midAsk = true; goalPre = null; sheet = 'goal'; render(); const b = document.getElementById('sheet'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+if (d.mid) { midAsk = true; goalPre = null; sheet = 'goal'; showSheet(); return; }
 if (d.vtopen) { vtOpen = true; render(); const i = document.getElementById('vt-al'); if (i) i.focus(); return; }
 if (d.blkopen) { blkUi = { id: d.blkopen, i: -1, avg: false, msg: '' }; renderAt(`[data-steps="${d.blkopen}"],[data-owndel="${d.blkopen}"]`); const f = app.querySelector(`[data-blkv="${d.blkopen}"]`); if (f) f.focus({ preventScroll: true }); return; }
 if (d.blk) { const i = Number(d.i), same = blkUi.id === d.blk && blkUi.i === i; blkUi = { id: d.blk, i: same ? -1 : i, avg: false, msg: '' }; renderAt(`[data-blk="${d.blk}"]`); if (!e.detail) { const b = app.querySelector(`[data-blk="${d.blk}"][data-i="${i}"]`); if (b) b.focus({ preventScroll: true }); } return; }
@@ -2269,7 +2233,7 @@ if (d.recadd) { const k = document.getElementById('recK').value, tt = parseTime(
 if (!isFinite(tt) || tt < 600) return bad('Exemples : 45,30, 1,52 ou 1:52:10.'); if (!/^\d{4}-\d{2}-\d{2}$/.test(dd) || parse(dd) > today) return bad('Choisis la date de ta course.');
 const T = timesOf(), top = T[k].length && T[k].every((x) => tt < x.t), pt = ptOf(e, t); if (!T[k].some((x) => x.t === tt && x.d === dd)) T[k].push({ t: tt, d: dd }); timesSet(T); recOpen = false; renderAt('#times'); if (top) fete(pt); return; }
 if (d.recdel) { const T = timesOf(); T[d.recdel] = T[d.recdel].filter((x) => !(x.t === Number(d.t) && x.d === d.d)); timesSet(T); renderAt('#times'); return; }
-if (d.recal) { goalPre = { k: d.recal, t: Number(d.t) }; midAsk = false; sheet = 'goal'; render(); const b = document.getElementById('sheet'); if (b) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+if (d.recal) { goalPre = { k: d.recal, t: Number(d.t) }; midAsk = false; sheet = 'goal'; showSheet(); return; }
 if (d.go === 'import') { imp = imp ? null : { open: true }; render(); const i = document.getElementById('impL'); if (i) i.focus(); return; }
 if (d.imp) { if (d.imp === 'cancel') { imp = null; render(); return; }
 if (d.imp === 'add') { if (imp && imp.c) addImported(imp.c); return; }
@@ -2294,7 +2258,7 @@ if (d.rfon || d.rfmat != null || d.rfdraw || d.rfdone) { const P = plans[cur], R
 if (d.rfon) { R.on = !R.on; if (R.on) R.from = key(today); } else if (d.rfmat != null) R.mat = Number(d.rfmat); else if (d.rfdraw) rfSet(R, d.rfdraw, true);
 else { R.done = R.done || {}; if (R.done[d.rfdone]) delete R.done[d.rfdone]; else { rfSet(R, d.rfdone); R.done[d.rfdone] = 1; ok = true; } }
 save(); render(); if (ok) fete(pt); return; }
-if (d.goto) { const plan = app._plan, w = plan.weeks.find((x) => x.sessions.some((s) => s.id === d.goto)); weekIdx = w.index; sub = 'week'; openSteps.add(d.goto); render(); window.scrollTo(0, 0); return; }
+if (d.goto) { const w = PL.weeks.find((x) => x.sessions.some((s) => s.id === d.goto)); weekIdx = w.index; sub = 'week'; openSteps.add(d.goto); render(); window.scrollTo(0, 0); return; }
 if (d.go === 'new') { goTo('new'); return; }
 if (d.go === 'edit') { goTo('edit'); return; }
 if (d.go === 'plan') { view = 'plan'; render(); return; }
