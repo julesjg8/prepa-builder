@@ -169,7 +169,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .session{background:var(--surface-2);border:1px solid var(--border);border-top:3px solid var(--c);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .session.today{box-shadow:0 0 0 2px var(--accent) inset}
 .s-day{font-size:12px;color:var(--muted)}
-.s-type{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2)}
+.s-type{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:12px;color:var(--text-2)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
 .s-title{font-weight:650;font-size:15px}
 .ladder{display:block;width:100%;max-width:520px;margin:6px 0 14px}
@@ -198,6 +198,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .own-b{width:100%;margin-top:12px;min-height:46px}.own{display:grid;gap:14px;margin-top:12px;max-width:520px;padding:14px;border:1px solid var(--accent);border-radius:12px}.own h3{margin:0;font-size:17px}.own .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}.own .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.own .g4 .btn{padding:4px;font-size:13px}
 .own .d7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.own .d7 .btn{padding:2px;font-size:12px;flex-direction:column;gap:0;line-height:1.25}.own .d7 small{font-weight:400;opacity:.85}.own .btn:not(.primary){background:var(--surface-2);border-color:var(--border);color:var(--text)}.own .btn[aria-pressed=true]:not(.primary){background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 1px var(--accent)}.own .btn:disabled{opacity:.4;cursor:default}
 .own .stp3{display:flex;gap:6px}.own .stp3 i{flex:1;height:5px;border-radius:3px;background:var(--grid)}.own .stp3 i.on{background:var(--accent)}.own .nb{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;gap:4px}.own .nb .btn{padding:0;font-size:18px}.own .col{display:grid;gap:8px}.own .err:empty{display:none}
+.rx{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--good-ink);margin:2px 0 0}.rx svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.rx span{min-width:0}.rx .linkbtn{color:var(--btn-ink);margin-left:auto;min-height:40px;padding:0 4px;font-size:13px}
+.mt-mk{display:flex;flex-wrap:wrap;gap:8px}.mt-mk button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:600 14px/1 var(--f-body);cursor:pointer}.mt-mk button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:var(--on-accent)}
+.mt-sts{padding:2px 16px}.mt-st{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:16px 0}.mt-st+.mt-st{border-top:1px solid var(--grid)}.mt-st .n{grid-row:1/4;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--f-display);background:var(--surface-2);color:var(--muted)}.mt-st.on .n{background:var(--fill);color:var(--on-accent)}.mt-st.ok .n{background:var(--good-ink);color:var(--on-c)}.mt-st b{font-size:16px}.mt-st p{margin:0}.mt-st>.linkbtn{justify-self:start}.mt-st .linkbtn{min-height:40px;font-size:14px}#mtK{flex:1;width:0;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);font:inherit;font-size:16px}.mt-bt .imp-row{flex:1 1 100%;min-width:0;max-width:100%}
+.mt-bt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:8px}.mt-bt .btn{min-height:44px;text-decoration:none}.mt-ok{margin:0;padding:14px 0;border-top:1px solid var(--grid);font-weight:650;color:var(--good-ink)}.mt-nt{margin:0;font-size:13px;color:var(--text-2);padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 15%,transparent)}
+.mt-ask,.mt-off{display:grid;gap:8px}.mt-ask{border-color:var(--accent)}.mt-ask p{margin:0}.mt-ask .btn{width:100%;min-height:46px;justify-content:space-between;text-align:left}.mt-off{padding:0 0 14px}.mt-off .btn{min-height:44px}.mt-off .linkbtn{min-height:40px}
+.mt-al{border-color:var(--accent)}.mt-al h2{font-size:18px}.mt-al p{margin:2px 0 0}.mt-al .p3+p{margin-top:12px}.paces.p3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.p3 .pace{padding:10px 8px}.p3 .pace b{font-size:15px;white-space:nowrap}.p3 .pace small{font-size:12px;white-space:nowrap;text-decoration:line-through;min-height:18px}
+.mt-tu .gt-gi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mt-tu .gt-car{width:100%;max-width:400px;margin:0 auto}.mt-im{flex:0 0 100%;width:100%;aspect-ratio:4/5;scroll-snap-align:start;background:var(--fill)}.mt-tu .gt-track{border-radius:14px;gap:0}
+.tm-w{border-color:var(--accent)}.tm-w .rx{margin-top:12px}
 .session.rpl{opacity:.6;border-top-style:dashed}
 .tm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr);gap:2px 10px;padding:12px 0;border-top:1px solid var(--grid);align-items:start}.tm.h{border:0;padding:0 0 6px;font-size:12px;color:var(--muted)}.tm b{font-size:16px;display:block}.tm .k{font-weight:650}.tm small{font-size:12px;color:var(--muted)}.tm .gp{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:8px;font-size:12px;color:var(--text-2)}.tm .gp u{display:block;height:8px;border-radius:4px;background:var(--grid);overflow:hidden}.tm .gp u i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 30%,transparent),var(--accent))}
 .tm-l{display:grid;gap:0;margin-top:12px}.tm-l div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;border-top:1px solid var(--grid);min-height:44px}.tm-l button{min-width:44px;min-height:44px}.tm-r{margin-top:14px;padding:12px;border-radius:10px;background:var(--accent-soft);display:grid;gap:10px;justify-items:start}.tm-r p{margin:0}
@@ -383,6 +391,7 @@ button.brand{background:none;border:0;padding:0;color:inherit;cursor:pointer;tex
 <main class="wrap" id="app"></main>
 <footer class="legal-foot wrap"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html#sante">Avertissement santé</a><button type="button" class="news-b" id="newsBtn">Quoi de neuf · 1.28</button></footer>
 <script src="kit.js?v=128"></script>
+<script src="montre.js?v=129"></script>
 <script>
 // Transfert et sauvegarde (1.16) : tout ce que l'app garde sur l'appareil (clés « pb. »)
 // part dans un lien « #t= » (changement d'adresse du site) ou dans un fichier de sauvegarde.
@@ -414,7 +423,7 @@ var clean = function (v, depth, free) {
 };
 var validPlan = function (p) { return p && typeof p === 'object' && p.cfg && typeof p.cfg === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(p.cfg.raceDate || '') && /^\d{4}-\d{2}-\d{2}$/.test(p.cfg.start || '')
   && (/^(5k|10k|semi|marathon)$/.test(p.cfg.dist) || p.cfg.dist === 'autre' && p.cfg.km >= 3 && p.cfg.km <= 50); };
-var progress = function (p) { return ['fb', 'held', 'blk', 'own'].reduce(function (a, k) { return a + Object.keys(p[k] || {}).length; }, 0); };
+var progress = function (p) { return ['fb', 'held', 'blk', 'own', 'act'].reduce(function (a, k) { return a + Object.keys(p[k] || {}).length; }, 0); };
 
 // Fusion : ajoute ce qui manque, garde la version la plus avancée d'un même plan, le meilleur record.
 var merge = function (data) {
@@ -1230,8 +1239,8 @@ const DOW3 = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 const MK = window.MoveKit;
 const weekOfS = (s) => PL.weeks.find((x) => x.sessions.includes(s));
 const dayIn = (w, d) => Math.round((d - w.monday) / DAY);
-const mvItems = (w, P) => w.sessions.map((x) => ({ s: x, id: x.id, day: dayIn(w, x.date), hard: x.type !== 'easy', fixed: !!P.fb[x.id] || !!x.own || x.type === 'race' || x.date < today, label: TYPE[x.type] }));
-const moveHtml = (s, P) => { if (s.type === 'race' || s.own || P.fb[s.id] || !PL || !MK) return '';
+const mvItems = (w, P) => w.sessions.map((x) => ({ s: x, id: x.id, day: dayIn(w, x.date), hard: x.type !== 'easy', fixed: noted(P, x) || !!x.own || x.type === 'race' || x.date < today, label: TYPE[x.type] }));
+const moveHtml = (s, P) => { if (s.type === 'race' || s.own || noted(P, s) || !PL || !MK) return '';
 const w = weekOfS(s); if (!w) return '';
 const at = dayIn(w, s.date), w2 = PL.weeks[w.index + 1], hasNext = w2 && key(monday(w2.monday)) !== key(monday(PL.raceDate));
 return `<details class="move"><summary>${s.moved ? `Déplacée (prévue ${s.origDate.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric' })}) · changer` : 'Déplacer cette séance'}</summary>
@@ -1243,7 +1252,7 @@ const toVal = (s, d) => Math.round((d - monday(s.origDate)) / DAY);
 const pushNext = (P, s) => { const w = weekOfS(s), w2 = PL.weeks[w.index + 1]; if (!w2) return false;
 const sl = MK.slot(mvItems(w2, P), dayIn(w, s.date), s.type !== 'easy', 0); if (!sl) return false;
 P.moves[s.id] = toVal(s, addDays(w2.monday, sl.day)); return true; };
-const canMoveCal = (s, P) => !!MK && !!PL && !s.own && s.type !== 'race' && !P.fb[s.id] && s.date >= today && !!weekOfS(s);
+const canMoveCal = (s, P) => !!MK && !!PL && !s.own && s.type !== 'race' && !noted(P, s) && s.date >= today && !!weekOfS(s);
 let pendingMove = null;
 const proposeMove = (P, s, to, box) => { const w = weekOfS(s), items = mvItems(w, P), minDay = Math.max(0, dayIn(w, today));
 const r = MK.place(items, s.id, to, minDay);
@@ -1270,10 +1279,11 @@ const vtOf = (P, id) => (P.cfg.vts || {})[id];
 const vtDue = (plan) => allS(plan).filter((s) => isVT(s) && s.date <= today).pop(); // dernier test VMA arrivé à sa date
 const vtId = (k) => { if (k !== 'top' && k !== 'al') return k; const t = vtDue(PL) || allS(PL).find(isVT); return t ? t.id : Object.keys(plans[cur].cfg.vts || {}).sort().pop() || key(today) + '-test'; };
 const vmaPill = (s, P) => { const v = vtOf(P, s.id); return !isVT(s) || s.date > today || P.example ? '' : v ? `<span class="pill good">VMA ${fmt1(v)}</span>` : '<span class="pill acc">À remplir</span>'; };
-const vtInput = (id, v) => `<div class="imp-row" style="margin-top:10px"><input id="vt-${id}" type="number" inputmode="numeric" min="600" max="2600" step="10" placeholder="1450" value="${v ? Math.round(v * 100) : ''}" aria-label="Distance parcourue en 6 min, en mètres"><span class="u">m</span><button type="button" class="btn sm primary" data-vt="${id}">${v ? 'Mettre à jour' : 'Calculer'}</button></div>`;
+const vtInput = (id, v, m) => `<div class="imp-row" style="margin-top:10px"><input id="vt-${id}" type="number" inputmode="numeric" min="600" max="2600" step="10" placeholder="1450" value="${v ? Math.round(v * 100) : m || ''}" aria-label="Distance parcourue en 6 min, en mètres"><span class="u">m</span><button type="button" class="btn sm primary" data-vt="${id}">${v ? 'Mettre à jour' : 'Calculer'}</button></div>`;
+const vtmOf = (P, id) => (P.vtm || {})[id], vtmTxt = (P, id) => (vtmOf(P, id) ? `<p class="rx">${MT_IC}<span>${vtmOf(P, id).toLocaleString('fr-FR')} m mesurés par ta montre. Touche Calculer si c'est juste.</span></p>` : '');
 const vmaTop = (P, all) => { if (P.example || !(P.cfg.v >= 3) || PL.raceDate <= today) return ''; const t = vtDue(PL); if (!t || vtOf(P, t.id) || P.vtX === t.id || (P.vtX === true && t === all.find(isVT)) || P.fb[t.id] === 'ratee') return '';
 return `<section class="card vt vt-top"><div class="vt-h"><div><h2>Ton test VMA : combien de mètres en 6 min ?</h2><p class="sub" style="margin-top:4px">Regarde ta montre ou compte les tours de piste.</p></div><button type="button" class="inst-x" data-vtx="1" aria-label="Masquer">×</button></div>
-${vtInput('top')}<p class="note" role="status" style="margin-top:8px">${vtNote(P, t.id)}</p></section>`; };
+${vtInput('top', 0, vtmOf(P, t.id))}${vtmTxt(P, t.id)}<p class="note" role="status" style="margin-top:8px">${vtNote(P, t.id)}</p></section>`; };
 // Ce que change le test : tout (débutant, ou test pris comme référence), l'allure VMA (1er test) ou les progrès (tests suivants).
 const vtNote = (P, id) => { const c = P.cfg, ks = Object.keys(c.vts || {}).sort(), own = c.ref0 || c.novice && c.refTime === 4500, i = ks.indexOf(id);
 if (own) return 'Ta VMA = distance ÷ 100. Elle règle toutes tes allures à partir de cette semaine.';
@@ -1285,10 +1295,10 @@ ${vtOpen ? `<div class="vt">${vtInput('al', v)}<p class="note" role="status" sty
 // Test VMA : la distance en 6 min recalcule les allures (à partir de cette semaine).
 const vmaBox = (s, P) => { if (!isVT(s) || s.date > today || P.example) return '';
 const v = vtOf(P, s.id);
-return `<div class="vt"><label class="note" for="vt-${s.id}">Distance parcourue en 6 min</label><div class="imp-row"><input id="vt-${s.id}" type="number" inputmode="numeric" min="600" max="2600" step="10" placeholder="1450" value="${v ? Math.round(v * 100) : ''}"><span class="u">m</span><button type="button" class="btn sm primary" data-vt="${s.id}">${v ? 'Mettre à jour' : 'Calculer'}</button></div>
+return `<div class="vt"><label class="note" for="vt-${s.id}">Distance parcourue en 6 min</label><div class="imp-row"><input id="vt-${s.id}" type="number" inputmode="numeric" min="600" max="2600" step="10" placeholder="1450" value="${v ? Math.round(v * 100) : vtmOf(P, s.id) || ''}"><span class="u">m</span><button type="button" class="btn sm primary" data-vt="${s.id}">${v ? 'Mettre à jour' : 'Calculer'}</button></div>${v ? '' : vtmTxt(P, s.id)}
 <p class="note" role="status">${v ? `VMA <b>${fmt1(v)} km/h</b>. ` : ''}${vtNote(P, s.id)}</p></div>`; };
 // 1.24 : test de mi-plan au choix pour les coureurs de plus de 3 ans (une course récente est plus précise que 6 min de test).
-const midBox = (s, P) => (!s.mid || P.cfg.anc !== 2 || P.cfg.novice || P.example || P.fb[s.id] || vtOf(P, s.id) || weekOfS(s) && weekOfS(s).monday < monday(today) ? '' : `<div class="midb"><b>Au choix</b><span>Fais ce test, ou entre le chrono d'une course récente.</span><button type="button" class="btn sm" data-mid="1">J'ai un chrono récent</button></div>`);
+const midBox = (s, P) => (!s.mid || P.cfg.anc !== 2 || P.cfg.novice || P.example || noted(P, s) || vtOf(P, s.id) || weekOfS(s) && weekOfS(s).monday < monday(today) ? '' : `<div class="midb"><b>Au choix</b><span>Fais ce test, ou entre le chrono d'une course récente.</span><button type="button" class="btn sm" data-mid="1">J'ai un chrono récent</button></div>`);
 // Bloc principal d'une séance : le premier bloc répété avec une allure.
 const mainBlock = (s) => { const r = s.steps.find((x) => x.repeat && x.steps[0].target && x.steps[0].name !== 'Accélération'); return r ? r.steps[0] : null; };
 // ---------- 1.27 : temps par bloc ----------
@@ -1337,7 +1347,7 @@ const ownNum = (x) => Number(String(x).trim().replace(',', '.'));
 const ownMin = (x) => { const m = /^(\d{1,2})\s*[:hH]\s*(\d{2})$/.exec(String(x).trim()); return m ? m[1] * 60 + Number(m[2]) : ownNum(x); };
 const ownPace = () => { const k = ownNum(own.km), m = ownMin(own.min), p = m * 60 / k; return k >= 0.5 && k <= 100 && m >= 3 && m <= 900 && p >= 120 && p <= 1500 ? p : NaN; };
 const ownPaceTxt = () => { const p = ownPace(); return isFinite(p) ? `Allure moyenne : ${fmtPace(p)}/km` : own.km && own.min ? 'Vérifie la distance et la durée.' : ''; };
-const ownFree = (P, w) => w.sessions.filter((s) => !s.own && s.type !== 'race' && !P.fb[s.id]);
+const ownFree = (P, w) => w.sessions.filter((s) => !s.own && s.type !== 'race' && !noted(P, s));
 const ownHtml = (P, plan, w, ci, d0) => { if (P.example || w.index > ci || today < d0) return '';
 if (!own || own.w !== w.index) return '<button type="button" class="btn own-b" data-ownopen="1">J\'ai fait ma propre séance</button>';
 const O = own, b = (k, v, l, dis) => `<button type="button" class="btn" data-ownset="${k}" data-v="${v}" aria-pressed="${String(O[k]) === String(v)}"${dis ? ' disabled' : ''}>${l}</button>`, back = '<button type="button" class="btn" data-ownstep="-1">Retour</button>', err = `<p class="err" role="alert">${O.msg || ''}</p>`;
@@ -1358,7 +1368,7 @@ own.st += Number(n); };
 const ownSave = (P) => { if (!own.fb) { own.msg = 'Choisis ton ressenti.'; return null; } const p = ownPace(); if (!isFinite(p)) { own.st = 1; own.msg = 'Entre une distance et une durée.'; return null; }
 const id = `${own.d}-own${Date.now().toString(36)}`, x = own.t === 'quality' ? ownNum(own.b) : 0, o = { d: own.d, t: own.t, km: Math.round(ownNum(own.km) * 100) / 100, s: Math.round(ownMin(own.min) * 60) };
 if (x > 0) Object.assign(o, { n: own.n, b: x, u: own.u }); if (own.r) o.r = own.r; P.own = { ...(P.own || {}), [id]: o }; P.fb[id] = own.fb; own = null; return id; };
-const ownDel = (P, id) => { delete P.own[id]; ['fb', 'notes', 'held', 'blk'].forEach((k) => { if (P[k]) delete P[k][id]; }); if (P.pain && P.pain[id]) { painUndo(P, id); delete P.pain[id]; } };
+const ownDel = (P, id) => { const a = (P.act || {})[id]; if (a) { P.mtx = [...(P.mtx || []), ...a.i.split('+')]; delete P.act[id]; } delete P.own[id]; ['fb', 'notes', 'held', 'blk'].forEach((k) => { if (P[k]) delete P[k][id]; }); if (P.pain && P.pain[id]) { painUndo(P, id); delete P.pain[id]; } };
 // 1.21 : lexique des séances. Dans l'onglet Allures, sous l'échelle.
 const GLOSS = [['Footing', 'f', 'Course lente, tu peux parler. La base de tout.'], ['Sortie longue', 'l', 'La plus longue de la semaine, en aisance. Habitue le corps à la durée.'], ['Seuil', 's', 'Soutenu mais tenable environ 1 h. Tu parles par mots isolés.'], ['Variations', 'a', 'Accélérations courtes (1 à 4 min) à l\'allure 5 ou 10 km, puis trot pour récupérer. Anciennement « fartlek ».'], ['Fractionné', 'r', 'Répétitions à l\'allure 5 km (600 à 1200 m), récupération en trottinant.'], ['VMA', 'v', 'Très vite, sur 30 s à 2 min. Ta VMA, c\'est l\'allure que tu tiens environ 6 min à fond.'], ['Allure course', 'r', 'Le rythme de ton objectif, pour le mémoriser avant le jour J.'], ['Test VMA', 't', '6 min le plus loin possible. La distance ÷ 100 donne ta VMA en km/h. Aussi appelé « demi-Cooper ».'], ['Activation', 'a', 'Courte séance avant la course : quelques accélérations pour réveiller les jambes, sans fatigue.'], ['Renforcement', 'm', 'Des exercices de force et des sauts, en plus de la course. À activer dans Semaine.']];
 // 1.21 : échelle des allures, de la plus lente à la plus rapide, placées selon leur vitesse réelle.
@@ -1376,7 +1386,10 @@ const vtWhy = (s, P) => (!isVT(s) || !(P.cfg.novice || P.cfg.anc === 0) ? '' : `
 // Icônes (la couleur dit l'effort, le dessin dit la séance), médaille et confettis : communs avec Prépa Moorea, dans kit.js.
 const { icon, MEDAL, calm, ptOf, fete, esc } = window.Kit;
 const icOf = (s) => (s.type === 'race' || s.own === 'race' ? 'c' : s.type === 'test' ? 't' : s.type === 'long' ? 'l' : s.type === 'easy' ? 'f' : /^Seuil/.test(s.title) ? 's' : /^VMA/.test(s.title) ? 'v' : /^(Fractionné|Allure course|Rappel)/.test(s.title) ? 'r' : 'a');
-const isDone = (P, s) => !!P.fb[s.id] && P.fb[s.id] !== 'ratee';
+// Une course reçue de la montre vaut une séance faite, avec ses vrais km et sa vraie durée.
+const actOf = (P, s) => (P.act || {})[s.id], kmOf = (P, s) => (actOf(P, s) || s).km, secOf = (P, s) => (actOf(P, s) ? actOf(P, s).s : s.sec);
+const noted = (P, s) => !!(P.fb[s.id] || actOf(P, s)); // déjà courue ou notée : elle ne bouge plus
+const isDone = (P, s) => (P.fb[s.id] ? P.fb[s.id] !== 'ratee' : !!actOf(P, s));
 // Dessin de la séance : durée de chaque bloc en largeur, intensité en hauteur.
 const segBar = (s) => { if (s.rw) return rwBar(s.rw); const out = [];
 const add = (x) => { const sec = x.dur.type === 'time' ? x.dur.s : x.dur.m / 1000 * x.est, k = x.kind === 'rest' && !x.target ? 'r' : x.kind === 'active' && !['Footing', 'Endurance', 'Accélération'].includes(x.name) ? 'h' : '', l = out[out.length - 1]; if (l && l[1] === k && k !== 'h') l[0] += sec; else out.push([sec, k]); };
@@ -1384,17 +1397,17 @@ s.steps.forEach((x) => { if (!x.repeat) add(x); else if (isAcc(x)) add({ kind: '
 return `<div class="se${out.length > 18 ? ' x' : ''}" style="--c:${typeVar(s.type)}" aria-hidden="true">${out.map(([w, k]) => `<i class="${k}" style="flex:${Math.round(w)} 0 0"></i>`).join('')}</div>`; };
 let hcAsk = null;
 const heroHtml = (P, plan, all, verdict, ci, d0) => { const c = P.cfg, D = plan.D, days = Math.round((plan.raceDate - today) / DAY), n = plan.weeks.length, W = plan.weeks[ci];
-const dn = all.filter((s) => isDone(P, s)), km = Math.round(dn.reduce((a, s) => a + s.km, 0)), sec = dn.reduce((a, s) => a + s.sec, 0);
-const td = all.filter((s) => key(s.date) === key(today)), now = td.find((s) => !P.fb[s.id]) || td[0], s = now || all.find((x) => x.date > today && !P.fb[x.id]);
+const dn = all.filter((s) => isDone(P, s)), km = Math.round(dn.reduce((a, s) => a + kmOf(P, s), 0)), sec = dn.reduce((a, s) => a + secOf(P, s), 0);
+const td = all.filter((s) => key(s.date) === key(today)), now = td.find((s) => !P.fb[s.id]) || td[0], s = now || all.find((x) => x.date > today && !noted(P, x)), got = now && actOf(P, now);
 const top = `<div class="hc-t"><h1>${esc(c.name || 'Mon plan')}</h1><span class="pill ${verdict[0]}">${verdict[1]}</span><p class="note" style="flex-basis:100%;margin:0">${D.label} · ${dYear(plan.raceDate)} · ${c.noGoal ? 'terminer en forme' : `objectif ${fmtDur(c.goal)}`}</p></div>`;
 if (days === 0) return `${top}<section class="card hc gj"><p class="m">C'est aujourd'hui</p>${MEDAL}<p class="big">${D.label}</p>${dn.length ? `<p>${dn.length} séance${dn.length > 1 ? 's' : ''}, ${km} km : le travail est fait.</p>` : ''}<p class="b">Pars doucement, profite.</p></section>`;
 const stats = `<div class="hc-k tnum"><div><b>${fmtHM(sec)}</b><span>temps total</span></div><div><b>${km} km</b><span>parcourus</span></div><div><b>${dn.length}</b><span>séance${dn.length > 1 ? 's' : ''} faite${dn.length > 1 ? 's' : ''}</span></div></div>`;
 if (days < 0) return `${top}<section class="card hc"><div class="hc-s"><b>Plan terminé</b></div><p class="m">Bravo pour le chemin parcouru.</p>${stats}</section>`;
 const mb = s && mainBlock(s), v = now && P.fb[now.id], dl = (d) => cap(dLong(d));
-const btns = !now || P.example && now.date > today ? '' : `<div class="hc-b">${hcAsk === now.id ? FB.slice(0, 3).map(([k, l]) => `<button type="button" class="btn" data-hcfb="${now.id}" data-v="${k}">${l}</button>`).join('') : v ? `<p${v === 'ratee' ? ' style="color:var(--muted)"' : ''}>${v === 'ratee' ? 'Séance ratée' : `✓ Séance faite · ${fbTxt(v)}`}</p><button type="button" class="btn sm" data-hcask="${now.id}">Modifier</button>` : `<button type="button" class="btn primary" data-hcask="${now.id}">C'est fait</button>`}</div>`;
+const btns = !now || P.example && now.date > today ? '' : `<div class="hc-b">${hcAsk === now.id || got && !v ? `${FB.slice(0, 3).map(([k, l]) => `<button type="button" class="btn" data-hcfb="${now.id}" data-v="${k}">${l}</button>`).join('')}` : v ? `<p${v === 'ratee' ? ' style="color:var(--muted)"' : ''}>${v === 'ratee' ? 'Séance ratée' : `✓ Séance faite · ${fbTxt(v)}`}</p><button type="button" class="btn sm" data-hcask="${now.id}">Modifier</button>` : `<button type="button" class="btn primary" data-hcask="${now.id}">C'est fait</button>`}</div>`;
 let i0 = 0; const phs = plan.phases.map((p) => { const w = Math.max(0, Math.min(1, (today < d0 ? 0 : ci + 1 - i0) / p.n)); i0 += p.n; return `<i style="flex:${p.n} 0 0;--w:${w * 100}%" title="${PHASE[p.k]}"></i>`; }).join('');
 return `${top}<section class="card hc"><div class="sp"><span class="m">${now ? `Aujourd'hui · ${dDow(today)}` : s ? (today < d0 ? 'Première séance' : "Repos aujourd'hui · prochaine séance") : ''}</span><span class="hc-j">J-${days}</span></div>
-${s ? `<button type="button" class="hc-s" data-goto="${s.id}">${now ? '' : `<span class="note">${dl(s.date)}</span>`}<b>${esc(s.title)}</b><span class="m tnum">${fmtHM(s.sec)}${mb ? ` · blocs à ${fmtPace(mb.target.fast)}-${fmtPace(mb.target.slow)}` : s.rw ? '' : ` · ≈ ${fmt1(s.km)} km`}</span></button>${s.steps.length ? segBar(s) : ''}${btns}<hr>` : ''}
+${s ? `<button type="button" class="hc-s" data-goto="${s.id}">${now ? '' : `<span class="note">${dl(s.date)}</span>`}<b>${esc(s.title)}</b><span class="m tnum">${got ? mtMeta(got) : fmtHM(s.sec)}${got ? '' : mb ? ` · blocs à ${fmtPace(mb.target.fast)}-${fmtPace(mb.target.slow)}` : s.rw ? '' : ` · ≈ ${fmt1(s.km)} km`}</span></button>${s.steps.length ? segBar(s) : ''}${got && !v ? `<p class="rx">${MT_IC}<span>Reçue de ta montre. Ton ressenti ?</span></p>` : ''}${btns}<hr>` : ''}
 <div class="sp"><b>${today < d0 ? `Démarre le ${dLong(d0)}` : `Semaine ${ci + 1} sur ${n}`}</b><span class="m">${PHASE[W.phase]}</span></div>
 <div class="hc-p" role="img" aria-label="Phases du plan : ${plan.phases.map((p) => PHASE[p.k]).join(', ')}">${phs}</div>${stats}</section>`; };
 
@@ -1404,11 +1417,12 @@ const gaugeOf = (c, D) => { if (c.novice || c.noGoal || !isFinite(c.goal)) retur
 // Bilan : dès que la dernière séance de la semaine est notée (sinon le dimanche à 18 h), puis tout le lundi. Au moins une séance faite.
 const recapOf = (P, plan, d0) => { if (P.example) return null; const th = monday(today), sun = today.getDay() === 0, mo = +today === +th, m = mo ? addDays(th, -7) : th;
 const w = plan.weeks.find((x) => key(x.monday) === key(m)); if (!w || !w.sessions.length || w.wtr === 0) return null; const dn = w.sessions.filter((s) => isDone(P, s));
-if (!dn.length || (!mo && !(sun && new Date().getHours() >= 18) && !w.sessions.every((s) => P.fb[s.id]))) return null;
-const days = Array(7).fill(0); dn.forEach((s) => { days[(s.date.getDay() + 6) % 7] += s.km; });
-return { w, top: `Semaine ${w.index + 1} sur ${plan.weeks.length}`, big: `${pl(dn.length, 'séance')} sur ${w.sessions.length}`, km: days, lines: [[`${Math.round(dn.reduce((a, s) => a + s.km, 0))} km${dn.some((s) => s.own) ? '' : ' prévus'}`, `dans les séances cochées`], ['Ressenti :', FB.map(([k, l]) => [dn.filter((s) => P.fb[s.id] === k).length, l.toLowerCase()]).filter((x) => x[0]).map((x) => x.join(' ')).join(', '), true]] }; };
+if (!dn.length || (!mo && !(sun && new Date().getHours() >= 18) && !w.sessions.every((s) => noted(P, s)))) return null;
+const days = Array(7).fill(0); dn.forEach((s) => { days[(s.date.getDay() + 6) % 7] += kmOf(P, s); });
+const real = dn.every((s) => s.own || actOf(P, s)) && dn.some((s) => actOf(P, s));
+return { w, top: `Semaine ${w.index + 1} sur ${plan.weeks.length}`, big: `${pl(dn.length, 'séance')} sur ${w.sessions.length}`, km: days, lines: [[`${Math.round(dn.reduce((a, s) => a + kmOf(P, s), 0))} km${real || dn.some((s) => s.own || actOf(P, s)) ? '' : ' prévus'}`, real ? 'mesurés par ta montre' : 'dans les séances cochées'], ...(dn.some((s) => P.fb[s.id]) ? [['Ressenti :', FB.map(([k, l]) => [dn.filter((s) => P.fb[s.id] === k).length, l.toLowerCase()]).filter((x) => x[0]).map((x) => x.join(' ')).join(', '), true]] : [])] }; };
 let recapW = null;
-const friseOf = (P, plan, all, ci, d0) => { const D = plan.D, n = plan.weeks.length, days = Math.round((plan.raceDate - today) / DAY), W = plan.weeks[ci], full = today.getDay() === 0 && days > 0 && W.sessions.length && W.sessions.every((s) => P.fb[s.id]);
+const friseOf = (P, plan, all, ci, d0) => { const D = plan.D, n = plan.weeks.length, days = Math.round((plan.raceDate - today) / DAY), W = plan.weeks[ci], full = today.getDay() === 0 && days > 0 && W.sessions.length && W.sessions.every((s) => noted(P, s));
 const done = days < 0 ? n : today < d0 ? 0 : ci + (full ? 1 : 0), marks = {};
 const longs = all.filter((s) => s.type === 'long' && !s.rw && !s.own), top = longs.length ? longs.reduce((b, s) => (s.km > b.km ? s : b)) : null, wi = (s) => plan.weeks.findIndex((w) => w.sessions.includes(s));
 if (top) marks[wi(top)] = ['l', `${fmt1(top.km)} km`];
@@ -1418,7 +1432,7 @@ return `<div class="kt-r" style="margin:14px 0 6px"><b>${k ? `${pl(k, 'semaine')
 ${Kit.frise({ n, done, cur: days < 0 ? -1 : done, curTxt: today < d0 ? 'Départ' : full ? 'Demain' : 'En cours', marks, skip, name: D.label, label: `Chemin de ${n} semaines : ${k} faites, ${left} à venir, puis ${D.label}` })}`; };
 // Chaussures : communes à tous les plans. Les km viennent des séances cochées.
 const shoeBox = Kit.shoes({ load: () => store.get('pb.shoes', null), save: (v) => store.set('pb.shoes', v) });
-const shoeSync = (P, all) => { if (P.example) return; shoeBox.sync(all.filter((s) => isDone(P, s)).map((s) => ({ id: `${cur}|${s.id}`, km: Math.round(s.km * 10) / 10, label: `${Math.round(s.km)} km, ${dShort(s.date)}` })), `${cur}|`, true); };
+const shoeSync = (P, all) => { if (P.example) return; shoeBox.sync(all.filter((s) => isDone(P, s)).map((s) => ({ id: `${cur}|${s.id}`, km: Math.round(kmOf(P, s) * 10) / 10, label: `${Math.round(kmOf(P, s))} km, ${dShort(s.date)}` })), `${cur}|`, true); };
 // Nouveautés affichées une fois après une mise à jour. Une petite correction (1.25.1) ne s'ajoute pas ici.
 const NEWS = [
 { v: '1.28', d: '27 déc.', items: [['r', 'Allure course mieux dosée', 'Nouveaux plans : la dose suit ton ancienneté'], ['f', 'Tes km mieux suivis', 'Nouveaux plans, dès 40 km par semaine'], ['t', 'Plus lisible', 'Textes, boutons et couleurs revus partout']], fix: 5, old: 'Allure course mieux dosée, km mieux suivis, appli plus lisible' },
@@ -1507,8 +1521,8 @@ if (hit) { w.km = Math.round(w.sessions.reduce((a, s) => a + s.km, 0)); if (ids.
 return plan; };
 const planOf = (P) => { const plan = buildPlan(P.cfg, fbOf(P)); applyMoves(plan, P.moves || {}); return applyOwn(applyCare(plan, P), P); };
 // Séance visée : celle déjà remplacée par cette douleur, sinon la première séance rapide (ou test) à venir et pas encore notée.
-const painTo = (P, s) => { const old = Object.keys(P.swap || {}).find((id) => P.swap[id].from === s.id); if (old) { const r = PL.weeks.flatMap((w) => w.rested).find((x) => x.s.id === old), t = r ? r.s : allS(PL).find((x) => x.id === old); return t && t.date >= today && !P.fb[old] ? t : null; }
-return [...allS(PL), ...PL.weeks.flatMap((w) => w.rested.map((r) => r.s))].sort((a, b) => a.date - b.date).find((x) => (x.type === 'quality' || x.type === 'test' || (P.swap || {})[x.id]) && x.date > s.date && x.date >= today && !P.fb[x.id]) || null; };
+const painTo = (P, s) => { const old = Object.keys(P.swap || {}).find((id) => P.swap[id].from === s.id); if (old) { const r = PL.weeks.flatMap((w) => w.rested).find((x) => x.s.id === old), t = r ? r.s : allS(PL).find((x) => x.id === old); return t && t.date >= today && !noted(P, t) ? t : null; }
+return [...allS(PL), ...PL.weeks.flatMap((w) => w.rested.map((r) => r.s))].sort((a, b) => a.date - b.date).find((x) => (x.type === 'quality' || x.type === 'test' || (P.swap || {})[x.id]) && x.date > s.date && x.date >= today && !noted(P, x)) || null; };
 const painUndo = (P, from) => Object.keys(P.swap || {}).forEach((id) => { if (P.swap[id].from === from && !P.fb[id] && painTo(P, { id: from })) delete P.swap[id]; });
 const painHtml = (s, P) => { if (s.type === 'race' || s.date > today) return ''; const x = (P.pain || {})[s.id];
 const btn = `<div class="pn-r"><button type="button" class="pn-b" data-pain="${s.id}" aria-pressed="${!!x}">J'ai eu une douleur</button></div>${!P.example && x && painStop(P, PL).includes(s.id) ? '<div class="pn-stop" role="alert"><b>Arrête de courir et consulte</b><span>Douleur 2 séances de suite.</span></div>' : ''}`; if (!x) return `<div class="pn">${btn}</div>`;
@@ -1523,24 +1537,24 @@ const painStop = (P, plan) => { const pn = P.pain || {}, run = allS(plan).filter
 return run.filter((s, i) => i && pn[s.id] && pn[run[i - 1].id]).map((s) => s.id); };
 const stopHtml = () => `<section class="card stopc" role="alert"><h2>Arrête de courir et consulte</h2><p>Douleur 2 séances de suite. Vois un médecin ou un kiné avant de reprendre.</p><button type="button" class="btn" data-painok="1">Je n'ai plus mal</button></section>`;
 const checkHtml = (P, plan, w) => { const m = key(w.monday), a = (P.check || {})[m] || [-1, -1, -1], nx = plan.weeks[w.index + 1], nm = nx && key(nx.monday), e = (P.ease || {})[nm], bad = a.filter((v) => v === 2).length >= 2;
-const can = nx && !nx.novice && !nx.recovery && nx.wtr >= plan.D.taper && nx.wtr > 0 && nx.sessions.some((s) => s.type !== 'long' && s.type !== 'race' && !P.fb[s.id] && s.date >= today);
+const can = nx && !nx.novice && !nx.recovery && nx.wtr >= plan.D.taper && nx.wtr > 0 && nx.sessions.some((s) => s.type !== 'long' && s.type !== 'race' && !noted(P, s) && s.date >= today);
 const offer = !nx ? '' : e ? `<p><b>Semaine ${nx.index + 1} allégée.</b> Séance rapide plus courte, footings raccourcis.</p><button type="button" class="btn sm" data-ease="undo" data-m="${nm}">Annuler</button>` : !bad ? '' : e === 0 ? `<p>Semaine ${nx.index + 1} inchangée.</p>` : can ? `<b>Alléger la semaine prochaine ?</b><div class="mv-acts"><button type="button" class="btn sm" data-ease="yes" data-m="${nm}">Oui, alléger</button><button type="button" class="btn sm" data-ease="no" data-m="${nm}">Non merci</button></div>` : nx.novice ? '<p>Prends un jour de repos de plus si tu en as besoin.</p>' : '<p>La semaine prochaine est déjà légère.</p>';
 return `<div class="card ck"><h2>Ta forme cette semaine</h2><div class="pn">${CQ.map(([q, o], i) => `<p>${q}</p><div class="pn-r" role="group" aria-label="${q}">${o.map((l, k) => `<button type="button" data-ck="${m}" data-i="${i}" data-k="${k}" aria-pressed="${a[i] === k}">${l}</button>`).join('')}</div>`).join('')}</div>${offer ? `<div class="ck-o">${offer}</div>` : ''}</div>`; };
 // Séance du plan remplacée par une séance perso : gardée en pâle, elle revient si la séance perso est supprimée.
 const rplCard = (s) => `<div class="session rpl" style="--c:${typeVar(s.type)}"><div class="s-head">${icon(icOf(s))}<div><span class="s-day">${dCard(s.date)}</span><span class="s-type">remplacée par ta séance</span><span class="s-title">${esc(s.title)}</span></div></div></div>`;
 const sessionCard = (s, P) => {
-const v = P.fb[s.id], open = openSteps.has(s.id), isToday = key(s.date) === key(today);
+const v = P.fb[s.id], open = openSteps.has(s.id), isToday = key(s.date) === key(today), got = actOf(P, s);
 return `<div class="session ${isToday ? 'today' : ''}" style="--c:${typeVar(s.type)}"><div class="s-top">
 <div class="s-head">${icon(icOf(s), isDone(P, s))}<div><span class="s-day">${dCard(s.date)}${isToday ? ' · aujourd\'hui' : ''}${s.own ? ' · ta séance' : ''}</span>
-<span class="s-type">${s.own ? '' : `${s.rw ? 'Course/marche' : TYPE[s.type]} · `}<span class="tnum">${sMeta(s)}${s.own ? ` · ${fmtPace(s.sec / s.km)}/km` : ''}</span></span>
+<span class="s-type">${s.own ? '' : `${s.rw ? 'Course/marche' : TYPE[s.type]} · `}<span class="tnum${got && !s.own ? ' nw' : ''}">${got ? mtMeta(got) : sMeta(s)}${s.own ? ` · ${fmtPace(s.sec / s.km)}/km` : ''}</span></span>
 <span class="s-title">${esc(s.title)}${vmaPill(s, P)}</span></div></div>${s.rw ? rwBar(s.rw) : ''}
-${s.own ? '' : `<p class="s-desc">${esc(s.desc)}</p>${vtWhy(s, P)}
+${s.own ? mtLine(s, P) : `<p class="s-desc">${esc(s.desc)}</p>${vtWhy(s, P)}${mtLine(s, P)}
 <button type="button" class="s-toggle" data-steps="${s.id}" aria-expanded="${open}">${open ? 'Masquer les étapes ▴' : 'Voir les étapes ▾'}</button>`}
 ${open && !s.own ? `<ul class="steps">${stepsHtml(s.steps)}</ul>` : ''}
 ${P.cfg.nutri && !s.own ? fuelTxt(s) : ''}
 ${vmaBox(s, P)}${midBox(s, P)}
 ${moveHtml(s, P)}${blkBox(s, P)}${s.own ? `<button type="button" class="s-toggle" style="color:var(--muted)" data-owndel="${s.id}">Supprimer cette séance</button>` : ''}</div>
-${s.type === 'race' ? '' : `<div class="fb"><span class="q">${v ? 'Ton ressenti' : s.date <= today ? 'Séance faite ? Note ton ressenti' : 'À noter après la séance'}</span>${FB.map(([k, l]) => `<button type="button" data-fb="${s.id}" data-v="${k}" class="${v === k ? 'on' : ''}" aria-pressed="${v === k}" ${s.date > today ? 'disabled' : ''}>${l}</button>`).join('')}${painHtml(s, P)}${s.date <= today ? `<textarea class="fb-note" data-note="${s.id}" rows="2" maxlength="500" placeholder="Un mot sur ta séance (facultatif)" aria-label="Ressenti écrit">${esc((P.notes || {})[s.id] || '')}</textarea>` : ''}</div>`}
+${s.type === 'race' ? '' : `<div class="fb"><span class="q">${v ? 'Ton ressenti' : got ? 'Note ton ressenti' : s.date <= today ? 'Séance faite ? Note ton ressenti' : 'À noter après la séance'}</span>${FB.map(([k, l]) => `<button type="button" data-fb="${s.id}" data-v="${k}" class="${v === k ? 'on' : ''}" aria-pressed="${v === k}" ${s.date > today && !got ? 'disabled' : ''}>${l}</button>`).join('')}${painHtml(s, P)}${s.date <= today ? `<textarea class="fb-note" data-note="${s.id}" rows="2" maxlength="500" placeholder="Un mot sur ta séance (facultatif)" aria-label="Ressenti écrit">${esc((P.notes || {})[s.id] || '')}</textarea>` : ''}</div>`}
 </div>`;
 };
 
@@ -1691,7 +1705,7 @@ const icsFold = (l) => { const out = []; while (l.length > 70) { out.push(l.slic
 const icsDay = (d) => key(d).replace(/-/g, '');
 const plainSteps = (steps) => steps.map((x) => (x.repeat ? `${x.repeat} x [ ${x.steps.map((y) => `${y.name} ${durTxt(y.dur)}${y.target ? ' ' + tgtTxt(y.target) : ''}`).join(' / ')} ]` : `${x.name} ${durTxt(x.dur)}${isZ2(x) ? ' zone 2 (fréquence cardiaque)' : ''}${x.target ? (isZ2(x) ? ' environ ' : ' ') + tgtTxt(x.target) : ''}`)).join('\n');
 const downloadIcs = () => { const P = plans[cur], all = allS(PL), now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-const ev = all.filter((s) => s.date >= today && !s.own && !P.fb[s.id]).map((s) => ['BEGIN:VEVENT', `UID:${s.id}-${cur}@prepa-builder`, `DTSTAMP:${now}`, `SEQUENCE:${Math.floor(Date.now() / 1000)}`,
+const ev = all.filter((s) => s.date >= today && !s.own && !noted(P, s)).map((s) => ['BEGIN:VEVENT', `UID:${s.id}-${cur}@prepa-builder`, `DTSTAMP:${now}`, `SEQUENCE:${Math.floor(Date.now() / 1000)}`,
 `DTSTART;VALUE=DATE:${icsDay(s.date)}`, `DTEND;VALUE=DATE:${icsDay(addDays(s.date, 1))}`, `SUMMARY:${icsEsc(`${s.title}`)}`,
 `DESCRIPTION:${icsEsc(`${s.desc}${s.steps.length ? '\n\n' + plainSteps(s.steps) : ''}`)}`, 'TRANSP:TRANSPARENT', 'END:VEVENT'].map(icsFold).join('\r\n'));
 const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Prepa Builder//FR', 'METHOD:PUBLISH', 'X-WR-CALNAME:Prépa', ...ev, 'END:VCALENDAR'].join('\r\n') + '\r\n';
@@ -1732,11 +1746,12 @@ const rows = REC.map(([k, l]) => { const mineT = T[k], plan0 = rf && rf.k === k 
 const best = all.reduce((b, x) => (x.t < b.t ? x : b)), last = mineT.filter(isRecent).sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : a.t - b.t))[0] || (plan0 && rfNew ? plan0 : null);
 const when = (x) => (x.plan ? 'chrono du plan' : agoTxt(x.d)), gap = last ? last.t - best.t : 0;
 return `<div class="tm"><span class="k">${l}</span><div><b class="tnum">${fmtDur(best.t)}</b><small>${when(best)}</small></div><div><b class="tnum">${last ? fmtDur(last.t) : '–'}</b><small>${last ? (last === best && !last.plan ? 'ton record !' : when(last)) : 'rien depuis 3 mois'}</small></div>${last ? `<div class="gp"><u><i style="width:${Math.max(4, 100 - gap / best.t * 400)}%"></i></u><span class="tnum">${gap ? `+${fmtDur(gap)}` : 'au top'}</span></div>` : ''}</div>`; }).join('');
+const won = REC.some(([k]) => T[k].some((x) => x.w && mtFresh(x.d) && T[k].every((y) => y.t >= x.t)));
 const lst = REC.flatMap(([k, l]) => T[k].slice().sort((a, b) => (a.d < b.d ? 1 : -1)).map((x) => `<div><span class="tnum">${l} · <b>${fmtDur(x.t)}</b> · ${parse(x.d).toLocaleDateString('fr-FR')}</span><button type="button" class="rec-x" data-recdel="${k}" data-t="${x.t}" data-d="${x.d}" aria-label="Supprimer ${l} en ${fmtDur(x.t)}">×</button></div>`)).join('');
 // Le temps récent le plus frais, s'il s'écarte d'au moins 1 % du chrono du plan.
 const cand = P.example ? null : REC.flatMap(([k, l]) => T[k].filter(isRecent).map((x) => ({ k, l, ...x }))).sort((a, b) => (a.d < b.d ? 1 : -1))[0], df = cand && PL.raceDate > today && !PL.weeks[curWeek(PL)].novice ? to10k(cand.t, cand.k) / c.ref10k - 1 : 0;
-return `<section class="card" id="times"><h2>Mes temps</h2><p class="note" style="margin:4px 0 12px">Récent = moins de 3 mois.</p>
-${rows ? `<div class="tm h"><span></span><span>Record</span><span>Récent</span></div>${rows}` : '<p class="note">Aucun temps noté.</p>'}
+return `<section class="card${won ? ' tm-w' : ''}" id="times"><h2>Mes temps</h2><p class="note" style="margin:4px 0 12px">Récent = moins de 3 mois.</p>
+${rows ? `<div class="tm h"><span></span><span>Record</span><span>Récent</span></div>${rows}` : '<p class="note">Aucun temps noté.</p>'}${won ? `<p class="rx">${MT_IC}<span>Nouveau record, reçu de ta montre</span></p>` : ''}
 <button type="button" class="btn" style="width:100%;margin-top:12px" data-recopen="1" aria-expanded="${recOpen}">${recOpen ? 'Fermer' : 'Noter un temps'}</button>
 ${recOpen ? `<div class="rec-add" style="margin-top:12px"><select id="recK" aria-label="Distance">${REC.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><input id="recT" type="text" inputmode="decimal" placeholder="45:30" autocomplete="off" aria-label="Temps"><input id="recD" type="date" value="${key(today)}" max="${key(today)}" aria-label="Date"><button type="button" class="btn primary" data-recadd="1">Noter</button></div><p class="note rec-msg" role="status"></p>${lst ? `<div class="tm-l">${lst}</div>` : ''}` : ''}
 ${Math.abs(df) >= 0.01 ? `<div class="tm-r"><p>Ton ${cand.l === 'Semi' || cand.l === 'Marathon' ? cand.l.toLowerCase() : cand.l} récent est plus ${df > 0 ? 'lent' : 'rapide'} que ${refReal(c) && !c.ref0 ? 'ton chrono du plan' : 'le niveau de ton plan'}.</p><button type="button" class="btn sm" data-recal="${cand.k}" data-t="${cand.t}">Recaler mes allures dessus</button></div>` : ''}</section>`; };
@@ -1825,14 +1840,16 @@ return hit; };
 // Allures qui suivent les progrès (plans 1.13+). Deux dernières séances rapides notées « facile » : proposer d'accélérer de 2 %
 // (2 à 3 % et 9 s/km au plus si une allure plus rapide a été notée), 2 semaines au moins entre deux, 3 au plus sans nouveau chrono, ni en affûtage ni en course/marche.
 // Deux « dur » après un ajustement : proposer de revenir en arrière. Choix des seuils : le mien.
-const adjOffer = (P, plan) => { const c = P.cfg; if (!(c.v >= 3) || P.example) return null;
+const lastTwo = (P, plan) => { const c = P.cfg; if (!(c.v >= 3) || P.example) return null;
 const W = plan.weeks[curWeek(plan)]; if (!W || W.novice || W.wtr < plan.D.taper) return null;
 const adj = c.adj || [], last = adj[adj.length - 1], since = last ? last.d : '';
 const two = allS(plan).filter((x) => x.type === 'quality' && !x.eased && P.fb[x.id] && x.date <= today && key(x.date) > since && mainBlock(x)).slice(-2);
 if (two.length < 2) return null;
 const ids = two.map((x) => x.id).join('|'); if ((P.adjNo || []).includes(ids)) return null;
+return { two, ids, adj, last, full: adj.length >= 3 || !!last && (today - parse(last.d)) / DAY < 14 }; };
+const adjOffer = (P, plan) => { const x2 = lastTwo(P, plan); if (!x2) return null; const { two, ids, last } = x2;
 if (two.every((x) => P.fb[x.id] === 'dur') && last) return { kind: 'down', s: -last.s, ids };
-if (!two.every((x) => P.fb[x.id] === 'facile') || adj.length >= 3 || (last && (today - parse(last.d)) / DAY < 14)) return null;
+if (!two.every((x) => P.fb[x.id] === 'facile') || x2.full) return null;
 const thr = midR(plan.P.threshold), base = Math.round(thr * 0.02);
 let held = null, sh = base;
 two.forEach((x) => { const h = (P.held || {})[x.id]; if (typeof h !== 'number') return; const t = midR(mainBlock(x).target);
@@ -1881,6 +1898,111 @@ const pacesNote = (c, plan) => { const n = (c.adj || []).length; if (!(c.v >= 3)
 const thr0 = midR(pacesOf(c, false).threshold), eq10 = eq10k(c) * (thr0 + adjSec(c)) / thr0, left = 3 - n;
 return `<div class="regul up"><b>Tes allures ont accéléré ${n} fois</b> (${-adjSec(c)} s/km plus vite) · ≈ ${fmtDur(Math.round(eq10))} sur 10 km. ${left > 0 ? `Encore ${left} ajustement${left > 1 ? 's' : ''} possible${left > 1 ? 's' : ''} sans nouveau chrono.` : 'Pour aller plus loin, refais un chrono.'}
 <button type="button" class="btn sm" data-adj="reset" style="margin-top:8px">${c.vma ? 'Revenir à mon test VMA' : 'Revenir à mon chrono'}</button></div>`; };
+// ---------- 1.29 : montre (lecture et calculs dans montre.js, ici les écrans et le plan) ----------
+// P.act = { idSéance: course reçue { i, d, km, s, hr, dev, b: blocs remplis par la montre, w: tours encore à lire } }. P.fb reste seul à régler la suite du plan.
+// P.mtq = sorties sans séance (l'app demande), P.mtx = sorties à ne plus proposer, P.mta = dernier passage, P.mt0 = premier passage avec des courses, P.vtm = { idTest: mètres mesurés, à confirmer }.
+// P.auto = dernier changement d'allures venu de la montre : { k, d, from, prev, next, on, sid, ids }. Annulable.
+const MT = window.Montre && window.Montre.on() ? window.Montre : null;
+const MT_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="3.5"/><path d="M9 6l.6-3h4.8L15 6M9 18l.6 3h4.8l.6-3M9.6 12l1.7 1.7 3.2-3.4"/></svg>';
+const MT_DAYS = 10; // au-delà de 10 jours, une vieille course ne pose plus de question et ne change plus les allures (mon choix)
+const mtFresh = (d) => d >= key(addDays(today, -MT_DAYS));
+const mtMeta = (a) => [`${kmTxt(a.km)} km`, fmtHM(a.s), a.hr && `${a.hr} bpm`].filter(Boolean).map((x) => x.replace(/ /g, '\u00a0')).join('\u00a0· ');
+const mtLine = (s, P) => { const a = actOf(P, s); return a ? `<p class="rx">${MT_IC}<span>Reçue de ta montre${a.dev ? ` · ${esc(a.dev)}` : ''}${a.d !== key(s.date) ? ` · courue ${dDow(parse(a.d))}` : ''}</span>${s.date <= today ? `<button type="button" class="linkbtn" data-mtfix="${s.id}">Changer</button>` : ''}</p>` : ''; };
+const mtSess = (P, plan) => allS(plan).map((s) => ({ id: s.id, d: key(s.date), km: s.km, s: s.sec, race: s.type === 'race' || s.own === 'race', taken: !!actOf(P, s) || P.fb[s.id] === 'ratee' }));
+// Blocs prévus, avec la récup qui suit chacun. null si la séance n'a pas de blocs à remplir.
+const mtWant = (s, B) => { const out = []; s.steps.forEach((x) => { const st = x.repeat ? x.steps : [x]; for (let i = 0; i < (x.repeat || 1); i++) st.forEach((y) => { const t = y.dur.type === 'time';
+if (!isZ2(x) && !isAcc(x) && y.kind === 'active' && (y.target || s.own) && !['Footing', 'Endurance', 'Accélération'].includes(y.name)) out.push({ ...(t ? { s: y.dur.s } : { m: y.dur.m }), gap: 0 });
+else if (out.length) { const l = out[out.length - 1]; l.gap += t ? y.dur.s : y.dur.m / 1000 * y.est; if (!t) l.soft = true; } }); }); return out.length === B.n ? out : null; };
+const mtNeed = (P, s) => { const B = blkOf(s); return s.type === 'test' ? !vtOf(P, s.id) : !!B && !(P.blk || {})[s.id] && typeof (P.held || {})[s.id] !== 'number'; };
+const mtPut = (P, s, r) => { P.act = { ...(P.act || {}), [s.id]: { i: r.i, d: r.d, km: r.km, s: r.s, ...(r.e > r.s * 1.02 ? { e: r.e } : {}), ...(r.hr ? { hr: r.hr } : {}), ...(r.dev ? { dev: r.dev } : {}), ...(r.race ? { race: 1 } : {}), ...(mtNeed(P, s) ? { w: 1 } : {}) } }; };
+// Range les nouvelles sorties. Une sortie déjà rangée est mise à jour si la montre a envoyé la suite (retour au calme enregistré à part).
+const mtPlace = (P, plan, list) => { const has = (i, r) => i.split('+').some((x) => r.i.split('+').includes(x)), fresh = [];
+list.forEach((r) => { if ((P.mtx || []).some((i) => has(i, r))) return; const sid = Object.keys(P.act || {}).find((k) => has(P.act[k].i, r)), q = (P.mtq || []).findIndex((x) => has(x.i, r));
+if (sid) { const a = P.act[sid], s = allS(plan).find((x) => x.id === sid); if (a.i !== r.i && s && r.i.length > a.i.length) { const n = a.b; mtPut(P, s, r); if (n) P.act[sid].b = 1; } }
+else if (q >= 0) P.mtq[q] = r; else fresh.push(r); });
+const { set, free } = MT.match(fresh, mtSess(P, plan)); allS(plan).forEach((s) => { if (set[s.id]) { mtPut(P, s, set[s.id]); if (s.type === 'race' || s.own === 'race' || set[s.id].race) mtRace(P, plan, s.id, P.act[s.id]); } });
+const ask = free.filter((r) => mtFresh(r.d)); if (ask.length) P.mtq = [...(P.mtq || []), ...ask]; P.mtq = (P.mtq || []).filter((r) => mtFresh(r.d)); };
+// Tours lus : remplit les blocs, le test VMA ou le test 10 km. Ce que le coureur a déjà écrit n'est jamais remplacé.
+const mtFill = (P, plan, s, L) => { const a = actOf(P, s); if (!a) return; delete a.w; if (!mtNeed(P, s)) return;
+if (isVT(s)) { const m = MT.six(L); if (m) mtVma(P, plan, s, m); return; }
+if (s.type === 'test') { const t = MT.effort(L, 10000); if (t) mtTime(P, plan, '10k', t, a, s.id); return; }
+const B = blkOf(s), W = mtWant(s, B), g = W && MT.glue(L, W); if (!g) return;
+const v = Array.from({ length: B.n }, (_, i) => (g[i] ? Math.round(B.m ? g[i].s * W[i].m / g[i].m : g[i].s / g[i].m * 1000) : 0)); if (!B.many) P.blk = { ...(P.blk || {}), [s.id]: v };
+if (B.same && g.length >= B.n / 2) P.held = { ...(P.held || {}), [s.id]: Math.round(blkMean(B, v)) }; a.b = 1; };
+// ---------- records et allures ----------
+const AK = ['refDist', 'refTime', 'ref10k', 'adj', 'ref0', 'vma', 'vma0', 'vts', 'goal'];
+const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const withA = (c, x) => ({ ...c, ...Object.fromEntries(Object.entries(x).map(([k, v]) => [k, v === null ? undefined : v])) });
+// Change les allures à partir de lundi, en gardant de quoi annuler. Rien si la course tombe avant.
+const mtAuto = (P, plan, k, nc, x) => { const from = key(nextMonday()); if (nextMonday() >= monday(plan.raceDate)) return false;
+const ks = AK.filter((a) => !same(P.cfg[a], nc[a])); if (!ks.length) return true; const pick = (c) => Object.fromEntries(ks.map((a) => [a, c[a] ?? null]));
+P.auto = { k, d: key(today), from, prev: pick(P.cfg), next: pick(nc), on: true, ...x }; applyFrom(P, withA({}, P.auto.next), from); return true; };
+const mtSwitch = (P, on) => { const a = P.auto; if (!a || a.on === on) return; const m = key(monday(today)); applyFrom(P, withA({}, on ? a.next : a.prev), a.from > m ? a.from : m); a.on = on; if (a.k === 'vma') { if (on) delete P.vtX; else P.vtX = a.sid; } };
+const mtSlower = (a, b) => ['threshold', 'interval', 'vma'].some((k) => midR(b[k]) > midR(a[k]) + 1);
+// Test VMA lu sur la montre. S'il ralentit les allures ou contredit la course, il est seulement proposé : le coureur décide.
+const mtVma = (P, plan, s, m) => { const c = P.cfg, vm = Math.round(m / 10) / 10, first = !Object.keys(c.vts || {}).some((k) => k !== s.id), own = c.ref0 || c.novice && c.refTime === 4500, nc = { ...c, ...vtsPatch(c, { ...(c.vts || {}), [s.id]: vm }), adj: [] };
+const hold = !mtFresh(actOf(P, s).d) || (first ? !own && !vOk(c.ref10k, vm) : mtSlower(pacesOf(c), pacesOf(nc))); if (hold || !mtAuto(P, plan, 'vma', nc, { sid: s.id })) P.vtm = { ...(P.vtm || {}), [s.id]: m }; };
+// Un temps de course ou de test : record à jour, et allures plus rapides s'il est meilleur d'au moins 1 %. Jamais plus lentes.
+const mtTime = (P, plan, k, t, a, sid) => { const T = timesOf(); t = Math.round(t); if (!T[k].some((x) => x.d === a.d && Math.abs(x.t - t) <= t * 0.01)) { T[k].push({ t, d: a.d, w: 1 }); timesSet(T); a.rec = { k, t }; }
+const c = P.cfg, W = plan.weeks[curWeek(plan)], r = to10k(t, k); if (!(c.v >= 3) || !mtFresh(a.d) || W.novice || r < 1800 || r > 5400) return; const thr0 = midR(pacesOf(c, false).threshold);
+if (r > eq10k(c) * (thr0 + adjSec(c)) / thr0 * 0.99) return; const nc = { ...c, refDist: k, refTime: t, ref10k: r }; delete nc.adj; delete nc.ref0; keepVma(nc); if (c.noGoal) nc.goal = noGoalT(nc); mtAuto(P, plan, 'ref', nc, { sid }); };
+const recOf = (km) => REC.find(([, , d]) => km / d >= 0.985 && km / d <= 1.035);
+const mtRace = (P, plan, sid, a) => { const r = recOf(a.km); if (r) mtTime(P, plan, r[0], a.e && a.e < a.s * 1.15 ? a.e : a.s, a, sid); };
+// Deux séances de suite courues plus vite que la fourchette, sans les trouver dures : allures 2 % plus rapides.
+const mtFast = (P, plan) => { const x = MT && P.act ? lastTwo(P, plan) : null; if (!x || x.full) return; const ok = (s) => { const a = actOf(P, s), h = (P.held || {})[s.id]; return a && a.b && !['dur', 'ratee'].includes(P.fb[s.id]) && typeof h === 'number' && h < mainBlock(s).target.fast; };
+if (!x.two.every(ok)) return; const c = P.cfg, s = Math.round(midR(plan.P.threshold) * 0.02); if (mtAuto(P, plan, 'adj', { ...c, adj: [...x.adj, { d: key(today), s: -s }] }, { ids: x.ids })) P.adjNo = [...(P.adjNo || []), x.ids]; };
+// Visible jusqu'à la fin de la première semaine concernée, et seulement si le coureur n'a pas changé ses réglages depuis.
+const mtShow = (P) => { const a = P.auto, x = a && (a.on ? a.next : a.prev); return a && key(today) <= key(addDays(parse(a.from), 6)) && Object.keys(x).every((k) => same(P.cfg[k], x[k])) ? a : null; };
+const mtRows = (c) => { const p = pacesOf(c), f = (a, b) => `${fmtPace(a)}-${fmtPace(b)}`; return [['easy', 'Footing', f(p.easy - 15, p.easy + 15)], ['quality', 'Seuil', f(p.threshold.fast, p.threshold.slow)], ['quality', 'VMA', f(p.vma.fast, p.vma.slow)]]; };
+const mtCardA = (P) => { const a = P.example ? null : mtShow(P); if (!a) return ''; const N = mtRows(withA(P.cfg, a.next)), O = mtRows(withA(P.cfg, a.prev)), late = a.from <= key(today);
+return `<section class="card mt-al" id="mtal"><div class="tool"><h2>Tes allures</h2><button type="button" class="btn sm" data-mtauto="${a.on ? 0 : 1}">${a.on ? 'Annuler' : 'Remettre'}</button></div><p class="note">${{ vma: 'Ton test VMA, reçu de ta montre', ref: 'Ton nouveau temps, reçu de ta montre', adj: '2 séances plus rapides que prévu' }[a.k]}</p>
+<div class="paces p3">${N.map(([t, l, v], i) => `<div class="pace" style="--c:${typeVar(t)}"><span>${l}</span><b class="tnum">${a.on ? v : O[i][2]}</b><small class="tnum">${a.on && O[i][2] !== v ? O[i][2] : ''}</small></div>`).join('')}</div><p class="note" role="status">${a.on ? `${late ? 'Depuis' : 'Dès'} lundi. Tes semaines passées ne bougent pas.` : 'Tes allures restent comme avant.'}</p></section>`; };
+// ---------- l'app hésite ----------
+const mtDay = (d) => { const n = Math.round((today - parse(d)) / DAY); return n < 7 ? `de ${dDow(parse(d))}` : `du ${dMonth(parse(d))}`; };
+const mtRaceQ = (r, plan) => { const x = recOf(r.km); return x && r.s / r.km < midR(plan.P.threshold) * 1.12 ? x : null; };
+const mtAsk = (P, plan) => { const r = MT && !P.example ? (P.mtq || [])[0] : null; if (!r) return ''; const sess = mtSess(P, plan), all = allS(plan), b = (v, l) => `<button type="button" class="btn" data-mtq="${v}"><span>${l}</span><span aria-hidden="true">›</span></button>`, rc = mtRaceQ(r, plan);
+return `<section class="card mt-ask" id="mtask"><b>Course ${mtDay(r.d)} · ${kmTxt(r.km)} km · ${fmtHM(r.s)}</b><p class="note">C'était laquelle ?</p>${MT.choices(r, sess).map((c) => { const s = all.find((x) => x.id === c.id); return b(s.id, `${esc(s.title)}${/min|km| m$/.test(s.title) ? '' : ` ${fmtHM(s.sec)}`}${c.d === r.d ? '' : ` (${dDow(s.date)})`}`); }).join('')}${rc ? b('race', `Une course : ${rc[1].toLowerCase()}`) : ''}${b('+', 'Une séance en plus')}${b('x', 'Ne pas la compter')}</section>`; };
+const mtAnswer = (P, v) => { const r = P.mtq.shift(), plan = PL; if (v === 'x') { P.mtx = [...(P.mtx || []), ...r.i.split('+')]; return; }
+if (v === '+' || v === 'race') { const id = `${r.d}-own${Date.now().toString(36)}`; P.own = { ...(P.own || {}), [id]: { d: r.d, t: v === 'race' ? 'race' : 'easy', km: r.km, s: r.s } }; P.act = { ...(P.act || {}), [id]: { i: r.i, d: r.d, km: r.km, s: r.s, ...(r.e ? { e: r.e } : {}), ...(r.hr ? { hr: r.hr } : {}), ...(r.dev ? { dev: r.dev } : {}), own: 1 } };
+if (v === 'race' || r.race) mtRace(P, plan, id, P.act[id]); return; }
+const s = allS(plan).find((x) => x.id === v), w = s && weekOfS(s); if (!s) return; if (key(s.date) !== r.d && !s.own && !w.sessions.some((x) => x !== s && key(x.date) === r.d)) { P.moves = { ...(P.moves || {}), [s.id]: Math.round((parse(r.d) - monday(s.origDate)) / DAY) }; mtPut(P, s, r); P.act[s.id].mv = 1; }
+else mtPut(P, s, r); if (r.race) mtRace(P, plan, s.id, P.act[s.id]); };
+// « Changer » : la course quitte la séance, avec ce que la montre y avait rempli, et l'app redemande.
+const mtUndo = (P, id) => { const a = P.act[id]; if (P.auto && P.auto.on && P.auto.sid === id) { mtSwitch(P, false); delete P.auto; delete P.vtX; } if (a.rec) { const T = timesOf(); T[a.rec.k] = T[a.rec.k].filter((x) => !(x.w && x.t === a.rec.t && x.d === a.d)); timesSet(T); }
+if (a.b) ['blk', 'held'].forEach((k) => { if (P[k]) delete P[k][id]; }); if (P.vtm) delete P.vtm[id]; if (a.mv && P.moves) delete P.moves[id]; delete P.act[id]; if (a.own) ownDel(P, id); return a; };
+const mtFix = (P, id) => { const a = mtUndo(P, id); P.mtq = [{ i: a.i, d: a.d, km: a.km, s: a.s, e: a.e || a.s, hr: a.hr || 0, dev: a.dev || '', ...(a.race ? { race: true } : {}) }, ...(P.mtq || []).filter((x) => x.i !== a.i)]; };
+// ---------- passage chez Intervals.icu : à l'ouverture, puis au retour dans l'app (toutes les 5 min au plus) ----------
+let mtBusy = false;
+const mtFree = () => view !== 'new' && view !== 'edit' && !sheet && !own && !recOpen && !tutoEl && !calPick && !document.querySelector('.kt-voile,.xf-ov') && !/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName);
+const mtSync = async (now) => { const id = cur, P0 = plans[id], inf = MT ? MT.info() : {}; if (!MT || !MT.linked() || mtBusy || !P0 || P0.example || (!now && inf.p === id && Date.now() - (inf.at || 0) < 3e5)) return; mtBusy = true;
+// L'historique d'une montre arrive parfois en retard : tout est relu pendant une semaine, puis seulement les derniers jours.
+try { const from = P0.mta && P0.mt0 && P0.mt0 < key(addDays(today, -7)) ? key(addDays(parse(P0.mta), -MT_DAYS - 2)) : P0.cfg.start, a0 = P0.cfg.startDay || P0.cfg.start, z0 = P0.cfg.raceDate < key(today) ? P0.cfg.raceDate : key(today), { list, mute } = a0 > z0 ? { list: [] } : await MT.runs(from < a0 ? a0 : from, z0);
+let P = plans[id]; if (!P) return; mtPlace(P, planOf(P), list.filter((r) => r.d >= a0 && r.d <= z0)); P.mta = key(today); if (list.length && !P.mt0) P.mt0 = P.mta; save();
+for (const sid of Object.keys(P.act || {}).filter((k) => P.act[k].w)) { const L = await MT.laps(P.act[sid].i); P = plans[id]; if (!P || !MT.linked()) return; const plan = planOf(P), s = allS(plan).find((x) => x.id === sid); if (P.act[sid]) { if (s) mtFill(P, plan, s, L); else delete P.act[sid].w; } }
+mtFast(P, planOf(P)); save(); const last = [...list].sort((a, b) => (a.d < b.d ? 1 : -1))[0]; MT.setInfo({ p: id, at: Date.now(), st: mute ? 'mute' : '', ...(last ? { last: last.d } : {}) }); }
+catch (e) { if (e.k === 'perdu') MT.setInfo({ st: 'perdu' }); else if (!e.k) throw e; } finally { mtBusy = false; if (mtFree()) renderAt('.wk-head,.set-back'); } };
+// ---------- Paramètres › Ma montre, et la page pour la connecter ----------
+let mtOff = false, mtMsg = '';
+const mtMark = () => MT.info().b || 'Garmin', mtName = (b) => (b === 'Autre' ? 'Ta montre' : b);
+const mtSet = () => { if (!MT) return ''; const f = MT.info(), on = MT.linked(), b = mtName(mtMark());
+return `<div class="tool"><div><b>${on ? 'Ma montre · reliée ✓' : 'Ma montre'}</b><p class="note">${!on ? (f.st === 'perdu' ? 'La connexion s\'est coupée. Relie ta montre à nouveau.' : 'Tes séances se remplissent toutes seules.') : f.st === 'mute' ? `${b} ne partage plus tes courses. Note tes séances à la main.` : `${b} · ${f.last ? `dernière séance ${dDay(parse(f.last)).toLowerCase()}` : 'aucune séance pour l\'instant'}`}</p></div>${on ? `<button type="button" class="btn sm" data-mtoff="1" aria-expanded="${mtOff}">Déconnecter</button>` : '<button type="button" class="btn sm primary" data-go="montre">Connecter</button>'}</div>${on && mtOff ? '<div class="mt-off"><b>Et les séances déjà reçues ?</b><button type="button" class="btn" data-mtoff="keep">Les garder dans mon plan</button><button type="button" class="btn danger" data-mtoff="wipe">Les effacer aussi</button><button type="button" class="linkbtn" data-mtoff="0">Annuler</button></div>' : ''}`; };
+// Efface ce que la montre a rempli, dans tous les plans. Les ressentis restent.
+const mtWipe = () => mine().forEach((k) => { const P = plans[k]; Object.keys(P.act || {}).forEach((id) => mtUndo(P, id)); ['act', 'mtq', 'mtx', 'mta', 'mt0', 'vtm', 'auto'].forEach((x) => delete P[x]); });
+const MARKS = ['Garmin', 'Coros', 'Polar', 'Suunto', 'Apple Watch', 'Autre'], MT_ERR = { refus: 'Tu as refusé l\'accès. Rien n\'a changé.', case: 'Laisse la case des activités cochée, sinon l\'app ne voit pas tes courses.', reseau: 'Pas de réseau. Réessaie dans un instant.', ailleurs: 'La demande est trop vieille. Touche Autoriser à nouveau.', echange: 'La connexion n\'a pas marché. Touche Autoriser à nouveau.', cle: 'Clé refusée. Copie-la en entier et réessaie.', service: 'Intervals.icu ne répond pas. Réessaie dans un instant.', memoire: 'Ton navigateur bloque l\'enregistrement (navigation privée ?).' };
+const mtSteps = (b) => { const ap = b === 'Apple Watch', au = b === 'Autre', S = MT.site; return [['Un compte gratuit', 'Sur Intervals.icu, le site qui fait le lien avec ta montre.', 'Créer mon compte', `${S}/signup`, 'J\'en ai déjà un'],
+[ap ? 'L\'app relais' : 'Ta montre', ap ? 'Installe Intervals.icu Companion sur ton iPhone, puis active l\'envoi des séances et des tours.' : `Coche « Télécharger les activités » dans le bloc ${au ? 'de ta marque (Huawei, Amazfit, Wahoo…)' : b}.${mine().some((k) => plans[k].cfg.start < key(today)) ? '<br>Plan déjà commencé ? Demande aussi ton historique, au même endroit.' : ''}`, ap ? 'Voir l\'app' : au ? 'Relier ma montre' : `Relier ma ${b}`, ap ? 'https://apps.apple.com/app/id6739638454' : `${S}/settings/connections`, 'C\'est déjà fait'],
+MT.perso() ? ['Ta clé', 'Sur Intervals.icu : paramètres, tout en bas, « Developer Settings ». Copie la clé API et colle-la ici. Elle reste sur cet appareil, ne la donne à personne.', 'Relier'] : ['Ton accord', 'L\'app lit tes courses, rien d\'autre.', 'Autoriser']]; };
+// Le tuto en images, à la couleur de l'app. Son fichier n'est chargé que si on l'ouvre.
+let mtTuOn = false;
+const mtTuto = () => { const box = document.getElementById('mttuto'); if (!box || MT.perso()) return;
+box.innerHTML = `<details class="gt-guide mt-tu"${mtTuOn ? ' open' : ''}><summary class="gt-gh"><span class="gt-gi">${MT_IC}</span><span class="gt-gt"><b>Comment faire, en images</b><small>7 images</small></span></summary><div class="gt-gb"><div class="gt-car"><div class="gt-car-top"><span>Image <b class="gt-cn">1</b> / 7</span><span>glisse ou touche Suivant</span></div><div class="gt-prog"><i class="gt-pg" style="width:14%"></i></div><div class="gt-track" tabindex="0" aria-label="Tuto en 7 images">${'<div class="mt-im"></div>'.repeat(7)}</div><div class="gt-car-nav"><button type="button" class="btn gt-prev" disabled>Précédent</button><button type="button" class="btn primary gt-next">Suivant</button></div></div></div></details>`;
+const de = box.firstChild, draw = () => { if (de.isConnected && window.TutoMontre) de.querySelectorAll('.mt-im').forEach((el, i) => window.TutoMontre.image(el, i, colorKey())); };
+const load = () => { mtTuOn = de.open; if (!de.open || de.dataset.ok) return; de.dataset.ok = '1'; if (window.TutoMontre) { draw(); return; } const s = document.createElement('script'); s.src = 'tuto-montre.js?v=129'; s.onload = draw; s.onerror = () => { delete de.dataset.ok; s.remove(); }; document.head.append(s); };
+de.addEventListener('toggle', load); load(); };
+const renderMontre = () => { const f = MT.info(), b = mtMark(), on = MT.linked(), n = on ? 3 : Math.min(2, f.n || 0), nt = f.st === 'mute' ? `${mtName(b)} ne partage plus tes courses avec l'app.` : b === 'Garmin' ? 'Garmin pourrait couper cette connexion plus tard. L\'app te le dira ici.' : b === 'Apple Watch' ? 'Pas encore essayé avec une vraie Apple Watch.' : '';
+app.innerHTML = `<button type="button" class="btn sm set-back" data-go="montre-x">‹ Retour</button><h1 style="font-size:26px">Connecter ma montre</h1><div class="mt-mk" role="group" aria-label="Ta montre">${MARKS.map((x) => `<button type="button" data-mtb="${x}" aria-pressed="${x === b}">${x}</button>`).join('')}</div><div id="mttuto"></div>
+<section class="card mt-sts">${mtSteps(b).map((s, i) => `<div class="mt-st ${i < n ? 'ok' : i === n ? 'on' : ''}"><span class="n">${i < n ? '✓' : i + 1}</span><b>${s[0]}</b><p class="note">${s[1]}</p>${i === n ? `<div class="mt-bt">${s[3] ? `<a class="btn primary" href="${s[3]}" target="_blank" rel="noopener" data-mtn="${i + 1}">${s[2]}</a><button type="button" class="linkbtn" data-mtn="${i + 1}">${s[4]}</button>` : MT.perso() ? `<a class="btn" href="${MT.site}/settings" target="_blank" rel="noopener">Voir ma clé</a><div class="imp-row"><input id="mtK" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta clé" aria-label="Ta clé Intervals.icu"><button type="button" class="btn primary" data-mtkey="1">${s[2]}</button></div>` : `<button type="button" class="btn primary" data-mtgo="1">${s[2]}</button>`}</div>` : i < n && !on ? `<button type="button" class="linkbtn" data-mtn="${i}">Revoir</button>` : ''}</div>`).join('')}${on ? '<p class="mt-ok">Montre reliée. Tes séances arrivent toutes seules.</p>' : ''}</section>
+${mtMsg ? `<p class="err" role="alert">${mtMsg}</p>` : ''}${on ? `<button type="button" class="btn primary" style="width:100%;min-height:46px" data-go="montre-ok">Voir mon plan</button>` : ''}${nt ? `<p class="mt-nt">${nt}</p>` : ''}`; mtTuto(); };
 function renderPlan() {
 fixVma(plans[cur]);
 const P = plans[cur], c = P.cfg, plan = planOf(P), D = plan.D; PL = plan;
@@ -1892,12 +2014,12 @@ const days = Math.round((plan.raceDate - today) / DAY);
 const verdict = verdictOf(c, D);
 const all = allS(plan);
 recapW = recapOf(P, plan, d0); shoeSync(P, all); const worn = P.example ? null : shoeBox.worn()[0];
-const next = all.find((s) => s.date >= today && !P.fb[s.id] && s.type !== 'race') || all.find((s) => s.type === 'race');
+const next = all.find((s) => s.date >= today && !noted(P, s) && s.type !== 'race') || all.find((s) => s.type === 'race');
 const phaseVar = (k) => `var(--ph-${k})`;
 let body = '';
 if (sub === 'week') {
 const reg = W.easedW ? ['down', 'Semaine allégée à ta demande : séance rapide plus courte, footings raccourcis.'] : W.forced ? ['force', `Semaine allégée automatiquement : ${W.why}.`] : W.level > 0 ? ['up', `Programme durci d'un cran : ${W.why}.`] : W.level < 0 ? ['down', `Programme allégé d'un cran : ${W.why}.`] : W.recovery ? ['', 'Semaine allégée prévue : le corps assimile le travail des 3 semaines précédentes.'] : null;
-const done = W.sessions.filter((s) => isDone(P, s)).reduce((a, s) => a + s.km, 0);
+const done = W.sessions.filter((s) => isDone(P, s)).reduce((a, s) => a + kmOf(P, s), 0);
 body = `${vmaTop(P, all)}<section class="card">
 <div class="wk-head"><button type="button" class="icon-btn" data-wk="${weekIdx - 1}" ${weekIdx ? '' : 'disabled'} aria-label="Semaine précédente">‹</button>
 <div><h2>Semaine ${weekIdx + 1}/${plan.weeks.length}${weekIdx === ci ? (today < d0 ? ` <span class="pill acc">démarre ${(d0 - today) / DAY < 7 ? dDow(d0) : 'le ' + dShort(d0)}</span>` : ' <span class="pill good">en cours</span>') : ''}</h2><div class="sub">${dShort(W.monday)} → ${dShort(addDays(W.monday, 6))} · <span class="nw">${W.novice ? `Course/marche · étape ${W.stage + 1}/9` : `${PHASE[W.phase]} · ${W.km} km`}</span></div></div>
@@ -1919,14 +2041,14 @@ const m = months[monthIdx], byDay = new Map(); all.forEach((s) => { const k = ke
 let cells = ''; const end = new Date(m.getFullYear(), m.getMonth() + 1, 0);
 for (let d = monday(m); d <= end || d.getDay() !== 1; d = addDays(d, 1)) {
 const inM = d.getMonth() === m.getMonth(), k = key(d);
-cells += `<div class="cal-d${inM ? '' : ' out'}${k === key(today) ? ' today' : ''}${k === key(plan.raceDate) ? ' race' : ''}" data-day="${k}"><span class="n">${d.getDate()}</span>${inM ? (byDay.get(k) || []).map((s) => `<button type="button" class="cal-s ${isDone(P, s) ? 'done' : ''}" style="--c:${typeVar(s.type)}" data-goto="${s.id}"${canMoveCal(s, P) ? ' draggable="true" data-calmv="1"' : ''} title="${esc(s.title)}">${isDone(P, s) ? '✓ ' : ''}<em>${s.rw ? 'C/M' : TYPE[s.type].replace('Sortie longue', 'SL')} </em>${s.rw ? Math.round(s.sec / 60) + ' min' : Math.round(s.km) + ' km'}</button>`).join('') : ''}</div>`;
+cells += `<div class="cal-d${inM ? '' : ' out'}${k === key(today) ? ' today' : ''}${k === key(plan.raceDate) ? ' race' : ''}" data-day="${k}"><span class="n">${d.getDate()}</span>${inM ? (byDay.get(k) || []).map((s) => `<button type="button" class="cal-s ${isDone(P, s) ? 'done' : ''}" style="--c:${typeVar(s.type)}" data-goto="${s.id}"${canMoveCal(s, P) ? ' draggable="true" data-calmv="1"' : ''} title="${esc(s.title)}">${isDone(P, s) ? '✓ ' : ''}<em>${s.rw ? 'C/M' : TYPE[s.type].replace('Sortie longue', 'SL')} </em>${s.rw ? Math.round(secOf(P, s) / 60) + ' min' : Math.round(kmOf(P, s)) + ' km'}</button>`).join('') : ''}</div>`;
 }
 let list = '', lastWk = '';
 all.filter((s) => s.date.getMonth() === m.getMonth() && s.date.getFullYear() === m.getFullYear()).forEach((s) => {
 const wk = key(monday(s.date));
 if (wk !== lastWk) { const wi = plan.weeks.find((w) => key(w.monday) === wk); list += `<div class="cal-sep">Semaine ${wi.index + 1} · du ${dm(wi.monday)}</div>`; lastWk = wk; }
 const v = P.fb[s.id];
-list += `<button type="button" class="cal-row" style="--c:${typeVar(s.type)}" data-goto="${s.id}"><span class="d">${cap(s.date.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' }))}</span><span class="r"><b>${esc(s.title)}</b><small>${v ? (v === 'ratee' ? '✗ Ratée' : `✓ Faite · ressenti ${fbTxt(v).toLowerCase()}`) : sMeta(s)}</small></span></button>`;
+list += `<button type="button" class="cal-row" style="--c:${typeVar(s.type)}" data-goto="${s.id}"><span class="d">${cap(s.date.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' }))}</span><span class="r"><b>${esc(s.title)}</b><small>${v ? (v === 'ratee' ? '✗ Ratée' : `✓ Faite · ressenti ${fbTxt(v).toLowerCase()}`) : actOf(P, s) ? `✓ Reçue de ta montre · ${mtMeta(actOf(P, s))}` : sMeta(s)}</small></span></button>`;
 });
 body = `${P.example ? '' : `<div class="cal-top"><button type="button" class="btn sm" data-sheet="days" aria-expanded="${sheet === 'days'}">Changer mes jours</button></div>`}${sheet === 'days' ? daysSheet(P) : ''}<section class="card">
 <div class="cal-head"><button type="button" class="icon-btn" data-mo="${monthIdx - 1}" ${monthIdx ? '' : 'disabled'} aria-label="Mois précédent">‹</button><h2>${cap(m.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }))}</h2><button type="button" class="icon-btn" data-mo="${monthIdx + 1}" ${monthIdx < months.length - 1 ? '' : 'disabled'} aria-label="Mois suivant">›</button></div>
@@ -1969,7 +2091,7 @@ ${offer ? `<section class="card shift"><b>Tu as décalé ${TYPE_DE[offer.type]} 
 <div class="daypick ro">${DOWS.map((d, i) => `<span class="${offer.days.includes(i) ? 'on' : ''}${i === offer.longDay ? ' lg' : ''}">${d[0]}</span>`).join('')}</div>
 <p class="note">Passer à ces jours pour la suite du plan, à partir du lundi ${dMonth(offer.nextMon)} : ${daysTxt(offer.days, offer.longDay)}. Les semaines passées et celle-ci ne bougent pas.</p>
 <div class="mv-acts"><button type="button" class="btn sm primary" data-shift="yes">Oui, pour la suite</button><button type="button" class="btn sm" data-shift="no">Non, juste cette fois</button></div></section>` : ''}
-${ao ? adjCard(ao, plan) : ''}${go2 || ''}
+${mtAsk(P, plan)}${sub === 'week' || sub === 'paces' ? mtCardA(P) : ''}${ao ? adjCard(ao, plan) : ''}${go2 || ''}
 <nav class="seg" role="tablist" aria-label="Vues du plan">${[['week', 'Semaine'], ['cal', 'Calendrier'], ['prog', 'Programme'], ['paces', 'Allures'], ['plus', 'Plus']].map(([k, l]) => `<button type="button" role="tab" data-sub="${k}" class="${sub === k ? 'on' : ''}" aria-selected="${sub === k}">${l}</button>`).join('')}</nav>
 ${body}`;
 rxRun();
@@ -2027,7 +2149,7 @@ const saved = mine(), id = saved.includes(lastMine) ? lastMine : saved[0];
 let resume = '';
 if (id) { const P = plans[id], c = P.cfg, plan = planOf(P);
 const ci = curWeek(plan);
-const nx = allS(plan).find((s) => s.date >= today && !P.fb[s.id]);
+const nx = allS(plan).find((s) => s.date >= today && !noted(P, s));
 const d0 = startOf(c, plan), started = today >= d0;
 resume = `<button type="button" class="resume" data-open="${id}"><span class="note">Reprendre</span><b>${esc(c.name || distOf(c).label)} · ${started ? `semaine ${ci + 1} sur ${plan.weeks.length}` : `démarre le ${dMonth(d0)}`}</b>${nx ? `<span class="note">${key(nx.date) === key(today) ? 'Aujourd\'hui' : 'Prochaine séance : ' + dDay(nx.date).toLowerCase()}, ${esc(nx.title)}</span>` : ''}<span class="go">›</span></button>`; }
 app.innerHTML = `
@@ -2112,7 +2234,7 @@ ${planPart}
 <section class="card set">
 <div class="tool" style="border-top:0"><div><b>Couleur de l'app</b><p class="note">Pour tous tes plans. Les couleurs des séances ne changent pas.</p></div></div>
 <div class="swatches" role="radiogroup" aria-label="Couleur de l'app">${Object.entries(COLORS).map(([key, c]) => `<button type="button" class="sw${key === k ? ' on' : ''}" role="radio" aria-checked="${key === k}" data-color="${key}" style="--c:${c[1]}"><i></i>${c[0]}</button>`).join('')}</div>
-${standalone ? '' : `<div class="tool"><div><b>Installer sur l'écran d'accueil</b><p class="note">Tuto en 5 étapes : l'app s'ouvre comme une vraie.</p></div><button type="button" class="btn sm" data-go="tuto">Voir</button></div>`}
+${mtSet()}${standalone ? '' : `<div class="tool"><div><b>Installer sur l'écran d'accueil</b><p class="note">Tuto en 5 étapes : l'app s'ouvre comme une vraie.</p></div><button type="button" class="btn sm" data-go="tuto">Voir</button></div>`}
 <div class="tool"><div><b>Sauvegarder mes plans</b><p class="note">Un fichier avec tous tes plans, ressentis et records, à garder si tu changes de téléphone.</p></div><button type="button" class="btn sm" data-xf="save">Télécharger</button></div>
 <div class="tool"><div><b>Restaurer une sauvegarde</b><p class="note">Ajoute les plans d'un fichier de sauvegarde. Ceux déjà ici sont gardés.</p></div><button type="button" class="btn sm" data-xf="load">Choisir le fichier</button></div>
 </section>
@@ -2120,7 +2242,7 @@ ${standalone ? '' : `<div class="tool"><div><b>Installer sur l'écran d'accueil<
 sheetUi(); }
 // Redessine sans faire sauter la page : l'élément touché reste au même endroit de l'écran, même si une carte s'ajoute plus haut.
 const renderAt = (sel) => { const y = () => { const el = app.querySelector(sel); return el ? el.getBoundingClientRect().top : null; }, a = y(); render(); const b = y(); if (a !== null && b !== null && Math.abs(b - a) > 1) window.scrollBy({ top: b - a, behavior: 'instant' }); };
-function render() { document.getElementById('newBtn').style.display = view === 'home' || !plans[cur] && view === 'plan' ? 'none' : ''; if (view === 'settings') renderSettings(); else if (view === 'home' || !plans[cur] && view === 'plan') renderHome(); else if (view === 'plan') renderPlan(); else renderSetup(view === 'edit'); }
+function render() { document.getElementById('newBtn').style.display = view === 'home' || !plans[cur] && view === 'plan' ? 'none' : ''; if (view === 'settings') renderSettings(); else if (view === 'montre' && MT) renderMontre(); else if (view === 'home' || !plans[cur] && view === 'plan') renderHome(); else if (view === 'plan') renderPlan(); else renderSetup(view === 'edit'); }
 
 // Déplacer depuis le calendrier : appui long (iPhone), ctrl-clic ou glisser-déposer (ordinateur), puis le nouveau jour.
 let calPick = null, calSkipClick = false, calTimer = null;
@@ -2155,7 +2277,7 @@ const showSheet = () => { render(); const b = document.getElementById('sheet'); 
 const NOROOM = 'Pas de place la semaine prochaine : tous les jours sont déjà pris.';
 const showLink = (t, url) => { t.insertAdjacentHTML('afterend', `<input class="share-l" readonly value="${esc(url)}" aria-label="Lien du plan">`); const i = t.nextElementSibling; i.focus(); i.select(); t.textContent = 'Copie ce lien :'; };
 app.addEventListener('click', (e) => {
-const t = e.target.closest('button');
+const t = e.target.closest('button,a[data-mtn]');
 if (!t) return;
 const d = t.dataset;
 if (d.sub) { sub = d.sub; render(); return; }
@@ -2179,7 +2301,7 @@ if (d.sapply === 'days') { const ds = Array.from(box.querySelectorAll('[name=sda
 if (ds.length < 2 || ds.length > 6) { err.textContent = 'Choisis entre 2 et 6 jours de course.'; return; }
 const now = box.querySelector('[name=sfrom]:checked').value === 'now', dow = dowOf(today);
 // Dès aujourd'hui : coupe la semaine en cours (demain si une séance du jour est déjà notée).
-const cut = now ? dow + (allS(PL).some((x) => key(x.date) === key(today) && P.fb[x.id]) ? 1 : 0) : 0;
+const cut = now ? dow + (allS(PL).some((x) => key(x.date) === key(today) && noted(P, x)) ? 1 : 0) : 0;
 const fromD = now && cut < 7 ? monday(today) : nextMonday(), from = key(fromD), fromDay = key(addDays(fromD, now && cut < 7 ? cut : 0));
 P.cfg.sched = [...(P.cfg.sched || []).filter((x) => x.from < from), { from, days: ds, longDay: L, ...(now && cut && cut < 7 ? { cut } : {}) }];
 dropMovesFrom(P, fromDay); }
@@ -2236,7 +2358,7 @@ if (d.recal) { goalPre = { k: d.recal, t: Number(d.t) }; midAsk = false; sheet =
 if (d.go === 'import') { imp = imp ? null : { open: true }; render(); const i = document.getElementById('impL'); if (i) i.focus(); return; }
 if (d.imp) { if (d.imp === 'cancel') { imp = null; render(); return; }
 if (d.imp === 'add') { if (imp && imp.c) addImported(imp.c); return; }
-const v = document.getElementById('impL').value.trim(); if (!v) { imp = { open: true, msg: 'Colle d\'abord le lien.' }; render(); return; }
+const v = document.getElementById('impL').value.trim(); if (/^(ma )?montre$/i.test(v) && window.Montre) { window.Montre.open(); try { sessionStorage.setItem('mt.go', '1'); } catch (x) {} location.reload(); return; } if (!v) { imp = { open: true, msg: 'Colle d\'abord le lien.' }; render(); return; }
 importShared(readShared(v)); return; }
 if (d.wk != null) { weekIdx = Number(d.wk); render(); return; }
 if (d.mo != null) { monthIdx = Number(d.mo); render(); return; }
@@ -2248,11 +2370,11 @@ if (d.pc) { const P = plans[cur], x = P.pain[d.pc]; painUndo(P, d.pc); P.swap = 
 if (d.swundo) { const P = plans[cur], f = P.swap[d.swundo].from; delete P.swap[d.swundo]; if (P.pain && P.pain[f]) delete P.pain[f].c; save(); render(); return; }
 if (d.painok) { plans[cur].painOk = key(today); save(); render(); return; }
 if (d.ck) { const P = plans[cur]; P.check = P.check || {}; const x = P.check[d.ck] || (P.check[d.ck] = [-1, -1, -1]); x[+d.i] = +d.k; save(); render(); return; }
-if (d.ease) { const P = plans[cur]; P.ease = P.ease || {}; const w = PL.weeks.find((x) => key(x.monday) === d.m); if (d.ease === 'undo') { const left = P.ease[d.m].filter((id) => P.fb[id]); if (left.length) P.ease[d.m] = left; else delete P.ease[d.m]; } else P.ease[d.m] = d.ease === 'yes' ? w.sessions.filter((s) => s.type !== 'long' && s.type !== 'race' && !s.rw && !P.fb[s.id] && s.date >= today).map((s) => s.id) : 0; save(); render(); return; }
+if (d.ease) { const P = plans[cur]; P.ease = P.ease || {}; const w = PL.weeks.find((x) => key(x.monday) === d.m); if (d.ease === 'undo') { const left = P.ease[d.m].filter((id) => P.fb[id]); if (left.length) P.ease[d.m] = left; else delete P.ease[d.m]; } else P.ease[d.m] = d.ease === 'yes' ? w.sessions.filter((s) => s.type !== 'long' && s.type !== 'race' && !s.rw && !noted(P, s) && s.date >= today).map((s) => s.id) : 0; save(); render(); return; }
 if (d.kt === 'share') { if (recapW) Kit.shareRecap(recapW, 'Prépa Builder', t); return; }
-if (d.fb) { const P = plans[cur], off = P.fb[d.fb] === d.v, pt = ptOf(e, t); off ? delete P.fb[d.fb] : (P.fb[d.fb] = d.v); hcAsk = null; save(); renderAt(`[data-fb="${d.fb}"]`); if (!off && d.v !== 'ratee') fete(pt); return; }
+if (d.fb) { const P = plans[cur], off = P.fb[d.fb] === d.v, pt = ptOf(e, t); off ? delete P.fb[d.fb] : (P.fb[d.fb] = d.v); hcAsk = null; if (!off) mtFast(P, planOf(P)); save(); renderAt(`[data-fb="${d.fb}"]`); if (!off && d.v !== 'ratee') fete(pt); return; }
 if (d.hcask) { hcAsk = d.hcask; render(); const b = app.querySelector('[data-hcfb]'); if (b && !e.detail) b.focus(); return; }
-if (d.hcfb) { const pt = ptOf(e, t); plans[cur].fb[d.hcfb] = d.v; hcAsk = null; save(); render(); fete(pt); return; }
+if (d.hcfb) { const pt = ptOf(e, t); plans[cur].fb[d.hcfb] = d.v; hcAsk = null; mtFast(plans[cur], planOf(plans[cur])); save(); render(); fete(pt); return; }
 if (d.rfon || d.rfmat != null || d.rfdraw || d.rfdone) { const P = plans[cur], R = P.renfo || (P.renfo = { on: false, mat: 1 }), pt = ptOf(e, t); let ok = false;
 if (d.rfon) { R.on = !R.on; if (R.on) R.from = key(today); } else if (d.rfmat != null) R.mat = Number(d.rfmat); else if (d.rfdraw) rfSet(R, d.rfdraw, true);
 else { R.done = R.done || {}; if (R.done[d.rfdone]) delete R.done[d.rfdone]; else { rfSet(R, d.rfdone); R.done[d.rfdone] = 1; ok = true; } }
@@ -2262,6 +2384,17 @@ if (d.go === 'new') { goTo('new'); return; }
 if (d.go === 'edit') { goTo('edit'); return; }
 if (d.go === 'plan') { view = 'plan'; render(); return; }
 if (d.go === 'tuto') { openTuto(); return; }
+if (d.mtq) { const P = plans[cur]; if (!(P.mtq || []).length) return; mtAnswer(P, d.mtq); save(); renderAt('.seg'); mtSync(true); return; }
+if (d.mtfix) { mtFix(plans[cur], d.mtfix); save(); render(); const q = document.getElementById('mtask'); if (q) { q.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); q.querySelector('button').focus({ preventScroll: true }); } return; }
+if (d.mtauto) { mtSwitch(plans[cur], d.mtauto === '1'); save(); renderAt('#mtal'); return; }
+if (d.mtoff) { if (d.mtoff === '1') mtOff = !mtOff; else { mtOff = false; if (d.mtoff !== '0') { if (d.mtoff === 'wipe') { mtWipe(); save(); } MT.logout().then(render); return; } } render(); return; }
+if (d.mtb) { MT.setInfo({ b: d.mtb, n: 0 }); mtMsg = ''; render(); const x = app.querySelector(`[data-mtb="${d.mtb}"]`); if (x) x.focus(); return; }
+if (d.mtn) { MT.setInfo({ n: Number(d.mtn) }); setTimeout(render, 0); return; }
+if (d.mtkey) { const i = document.getElementById('mtK'); mtMsg = ''; t.disabled = true; MT.key(i.value).then(() => { render(); return mtSync(true); }, (x) => { mtMsg = MT_ERR[x.k] || MT_ERR.echange; render(); }); return; }
+if (d.mtgo) { mtMsg = ''; t.disabled = true; MT.login().catch((x) => { mtMsg = MT_ERR[x.k] || MT_ERR.echange; render(); }); return; }
+if (d.go === 'montre') { mtMsg = ''; goTo('montre'); return; }
+if (d.go === 'montre-x') { goTo('settings'); return; }
+if (d.go === 'montre-ok') { goTo(plans[cur] ? 'plan' : 'home'); return; }
 if (d.go === 'back') { sheet = null; goTo(setFrom === 'plan' && plans[cur] ? 'plan' : 'home'); return; }
 if (d.color) { store.set('pb.color', d.color); paintAccent(); render(); return; }
 if (d.instx) { const n = store.get('pb.instX', 0) + 1; store.set('pb.instX', n); instHidden = true; render(); return; }
@@ -2275,14 +2408,20 @@ const ow = e.target.dataset && e.target.dataset.own; if (ow && own) { own[ow] = 
 // Ressenti écrit : enregistré au fil de la frappe, sans redessiner la page (le curseur reste en place).
 const n = e.target.dataset && e.target.dataset.note; if (n && plans[cur]) { const P = plans[cur]; P.notes = P.notes || {}; const t = e.target.value.trim(); if (t) P.notes[n] = e.target.value.slice(0, 500); else delete P.notes[n]; save(); } });
 app.addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; const g = e.target.dataset && e.target.dataset;
-if (e.target.id === 'impL') { e.preventDefault(); app.querySelector('[data-imp="go"]').click(); } else if (g && g.blkv) { e.preventDefault(); blkSave(g.blkv); } else if (g && g.own) { e.preventDefault(); app.querySelector('[data-ownstep="1"]').click(); } });
+if (e.target.id === 'mtK') { e.preventDefault(); app.querySelector('[data-mtkey]').click(); } else if (e.target.id === 'impL') { e.preventDefault(); app.querySelector('[data-imp="go"]').click(); } else if (g && g.blkv) { e.preventDefault(); blkSave(g.blkv); } else if (g && g.own) { e.preventDefault(); app.querySelector('[data-ownstep="1"]').click(); } });
 app.addEventListener('change', (e) => { if (e.target.closest('#sheet')) sheetUi(); });
 document.getElementById('homeBtn').addEventListener('click', () => { goTo('home'); });
 document.getElementById('newBtn').addEventListener('click', () => { goTo('new'); });
 document.getElementById('setBtn').addEventListener('click', () => { sheet = null; if (view !== 'settings') setFrom = view; goTo('settings'); });
 document.getElementById('newsBtn').addEventListener('click', () => Kit.openNews(NEWS));
-const known = mine().length > 0;
+const known = mine().length > 0, mtBack = MT && MT.back();
+if (mtBack) view = 'montre';
+try { if (MT && sessionStorage.getItem('mt.go')) { sessionStorage.removeItem('mt.go'); view = 'montre'; } } catch (x) {}
 render();
+// Montre : retour d'Intervals.icu, puis lecture à l'ouverture et à chaque retour dans l'app.
+if (mtBack) mtBack.then(() => { render(); return mtSync(true); }, (x) => { mtMsg = MT_ERR[x.k] || MT_ERR.echange; render(); });
+else mtSync();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) mtSync(); });
 // Pas de message par-dessus un plan reçu ou un transfert : il s'affichera à la prochaine ouverture.
 if (!/^#[pt]=/.test(location.hash)) Kit.autoNews(NEWS, { seen: store.get('pb.seenVer', ''), setSeen: (v) => store.set('pb.seenVer', v), known, base: '1.24' });
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
