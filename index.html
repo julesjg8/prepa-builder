@@ -17,8 +17,7 @@
 .gt-car{display:flex;flex-direction:column;gap:10px}.gt-car-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.gt-car-top b{color:var(--text)}.gt-prog{height:4px;background:var(--track, rgba(127,127,127,.2));border-radius:6px;overflow:hidden}.gt-prog i{display:block;height:100%;background:var(--accent);transition:width .25s}.gt-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.gt-track::-webkit-scrollbar{display:none}.gt-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}.gt-slide p{margin:0;font-size:14px;text-align:center;max-width:36ch;color:var(--text-2)}.gt-slide p b{color:var(--text)}
 .gt-shot{position:relative;width:min(72%,260px);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#111214;border:1px solid var(--border);isolation:isolate}.gt-shot img{display:block;width:100%}.gt-hl{position:absolute;border-radius:10px;border:2.5px solid var(--accent-b);box-shadow:0 0 0 999px rgba(0,0,0,.25),0 0 14px 2px color-mix(in srgb,var(--accent-b) 70%,transparent);pointer-events:none;animation:gtglow 1.8s ease-in-out infinite}.gt-hl span{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:var(--accent-b);color:#14171a;font-weight:700;font-size:11px;line-height:1;padding:5px 8px;border-radius:999px}.gt-hl.r span{left:auto;right:0;transform:none}.gt-hl.l span{left:0;transform:none}.gt-hl.up span{top:auto;bottom:calc(100% + 6px)}@keyframes gtglow{50%{box-shadow:0 0 0 999px rgba(0,0,0,.25),0 0 22px 5px color-mix(in srgb,var(--accent-b) 90%,transparent)}}
 .gt-car-nav{display:flex;gap:8px}.gt-car-nav .btn{flex:1;margin:0}.gt-car-nav .btn[disabled]{opacity:.4}.gt-hint{font-size:13px;background:var(--surface-2);border-radius:10px;padding:9px 11px}.gt-hint summary{cursor:pointer;font-weight:600;color:var(--text)}.gt-hint>div{margin-top:6px;display:flex;flex-direction:column;gap:5px}.gt-hint b{color:var(--text)}
-.gt-draw{display:grid;place-items:center}.gt-dessin{position:absolute;left:8px;bottom:8px;font-size:9px;font-weight:700;color:#fff;background:rgba(255,255,255,.18);border-radius:6px;padding:2px 6px}
-.gt-wt{position:relative;width:150px;height:150px;border-radius:50%;border:9px solid #2a2a28;background:#0b0b0c;display:grid;place-items:center}.gt-wt-face{display:flex;flex-direction:column;align-items:center;gap:4px;color:#e9e9e6;font-size:10px;text-align:center}.gt-wt-face b{font-size:12px}.gt-wt-k{color:#8f8f8a;font-size:9px}.gt-wt-o{color:#fff;background:#1f6fd1;border-radius:10px;padding:2px 8px;font-size:9px}.gt-wt-b{position:absolute;font-size:9px;font-weight:700;color:#a8a8a3}.gt-wt-b.up{left:-46px;top:30px}.gt-wt-b.st{right:-52px;top:30px;color:#14171a;background:var(--accent-b);border-radius:999px;padding:3px 7px;box-shadow:0 0 12px color-mix(in srgb,var(--accent-b) 80%,transparent)}@media (prefers-reduced-motion:reduce){.gt-hl{animation:none}}
+@media (prefers-reduced-motion:reduce){.gt-hl{animation:none}}
 .cal-s[data-calmv]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.picking .cal-d:not(.drop):not(.out){opacity:.45}.cal-d.drop{outline:2px dashed var(--accent);outline-offset:-2px;cursor:pointer}.cal-s.picked{box-shadow:0 0 0 2px var(--accent)}.cal-pick{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:var(--accent-soft);font-size:13px}.cal-pick b{color:var(--text)}
 </style>
 <title>Prépa Builder</title>
@@ -1537,7 +1536,7 @@ return `<div class="session ${isToday ? 'today' : ''}" style="--c:${typeVar(s.ty
 <span class="s-title">${esc(s.title)}${vmaPill(s, P)}</span></div></div>${s.rw ? rwBar(s.rw) : ''}
 ${s.own ? '' : `<p class="s-desc">${esc(s.desc)}</p>${vtWhy(s, P)}
 <button type="button" class="s-toggle" data-steps="${s.id}" aria-expanded="${open}">${open ? 'Masquer les étapes ▴' : 'Voir les étapes ▾'}</button>`}
-${open && !s.own ? `<ul class="steps">${stepsHtml(s.steps)}</ul><button type="button" class="s-toggle" data-sub="plus" data-watch="1">La créer sur ma montre</button>` : ''}
+${open && !s.own ? `<ul class="steps">${stepsHtml(s.steps)}</ul>` : ''}
 ${P.cfg.nutri && !s.own ? fuelTxt(s) : ''}
 ${vmaBox(s, P)}${midBox(s, P)}
 ${moveHtml(s, P)}${blkBox(s, P)}${s.own ? `<button type="button" class="s-toggle" style="color:var(--muted)" data-owndel="${s.id}">Supprimer cette séance</button>` : ''}</div>
@@ -1687,7 +1686,6 @@ save(); sub = 'week'; weekIdx = monthIdx = null; goTo('plan');
 }
 
 // ---------- onglet Plus : calendrier, partage, nutrition, montre, parcours, records ----------
-let watchOpen = false;
 const icsEsc = (x) => String(x).replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n');
 const icsFold = (l) => { const out = []; while (l.length > 70) { out.push(l.slice(0, 70)); l = ' ' + l.slice(70); } out.push(l); return out.join('\r\n'); };
 const icsDay = (d) => key(d).replace(/-/g, '');
@@ -1742,25 +1740,9 @@ ${rows ? `<div class="tm h"><span></span><span>Record</span><span>Récent</span>
 <button type="button" class="btn" style="width:100%;margin-top:12px" data-recopen="1" aria-expanded="${recOpen}">${recOpen ? 'Fermer' : 'Noter un temps'}</button>
 ${recOpen ? `<div class="rec-add" style="margin-top:12px"><select id="recK" aria-label="Distance">${REC.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><input id="recT" type="text" inputmode="decimal" placeholder="45:30" autocomplete="off" aria-label="Temps"><input id="recD" type="date" value="${key(today)}" max="${key(today)}" aria-label="Date"><button type="button" class="btn primary" data-recadd="1">Noter</button></div><p class="note rec-msg" role="status"></p>${lst ? `<div class="tm-l">${lst}</div>` : ''}` : ''}
 ${Math.abs(df) >= 0.01 ? `<div class="tm-r"><p>Ton ${cand.l === 'Semi' || cand.l === 'Marathon' ? cand.l.toLowerCase() : cand.l} récent est plus ${df > 0 ? 'lent' : 'rapide'} que ${refReal(c) && !c.ref0 ? 'ton chrono du plan' : 'le niveau de ton plan'}.</p><button type="button" class="btn sm" data-recal="${cand.k}" data-t="${cand.t}">Recaler mes allures dessus</button></div>` : ''}</section>`; };
-// Tuto montre Garmin : [image, cadrage ('top' = décalage de l'image, 'pos' = partie visible), en %, place de la bulle, zone à toucher (gauche, haut, largeur, hauteur en %), texte], ou une étape déjà dessinée.
-const GARMIN = [
-['g1-accueil.jpg?v=2', 'top', '85.1', 'up r', ['82.1', '85.7', '15.5', '9.0'], 'Ouvre l\'app <b>Garmin Connect</b>. Touche <b>Plus</b>, en bas à droite.'],
-['g2-plus.jpg', 'top', '5.7', '', ['1.0', '62.9', '98.1', '9.7'], 'Touche <b>Entraînement et planification</b>.'],
-['g3-planif.jpg', 'top', '32.7', '', ['1.0', '35.7', '98.1', '9.5'], 'Touche <b>Entraînements</b>.'],
-['g4-entrainements.jpg', 'top', '32.3', '', ['1.0', '44.7', '98.1', '9.5'], 'Touche <b>Créer un entraînement</b>.'],
-['g5-activite.jpg?v=2', 'top', '20', '', ['1.0', '20.4', '98.1', '9.5'], 'Choisis <b>Course à pied</b>.'],
-['g6-editeur.jpg?v=2', 'pos', '43.8', '', ['3.8', '45.0', '92.4', '9.9'], 'Touche une étape. Règle sa <b>durée</b> (par exemple 15 min, au lieu de « Appui sur touche Lap ») et sa <b>cible</b> : <b>Zone de fréquence cardiaque › Zone 2</b> pour l\'échauffement et le retour au calme, <b>Allure</b> avec la fourchette de la séance pour les blocs.'],
-['g6-editeur.jpg?v=2', 'pos', '100.0', 'up r', ['51.9', '85.0', '44.3', '5.9'], 'Fractionné ? Touche <b>Ajouter répét.</b> Mets dedans l\'effort (8 min) et la récup (2 min), puis le nombre de fois.'],
-['g6-editeur.jpg?v=2', 'pos', '0.0', '', ['21.0', '0.6', '56.2', '10'], 'Touche le nom en haut (« Entraînement course à pied (2) ») et remplace-le par celui de la séance, par exemple <b>S2 E1 3x9\' @4:40</b>. Puis touche <b>Enregistrer</b>, en haut à droite.'],
-['g7-envoi.jpg?v=2', 'top', '10', 'r', ['75.2', '11.3', '10.5', '8.4'], 'Ouvre la séance enregistrée. Touche l\'<b>icône d\'envoi</b>, en haut à droite, puis choisis ta montre.'],
-['g8-synchro.jpg?v=2', 'top', '40', 'r', ['68.1', '41.5', '12.9', '9.5'], 'Reviens sur l\'accueil et touche le bouton de <b>synchronisation</b>, à côté de ta montre. La séance arrive sur la montre.'],
-'<div class="gt-slide"><div class="gt-shot gt-draw"><div class="gt-wt"><div class="gt-wt-face"><span class="gt-wt-k">Entraînements</span><b>Seuil 3 × 8 min</b><span class="gt-wt-o">Faire l\'entraînement</span></div><span class="gt-wt-b up">MENU</span><span class="gt-wt-b st">START</span></div><span class="gt-dessin">Dessin</span></div><p>Sur la montre : <b>START</b> › <b>Course</b> › maintiens <b>MENU</b> › <b>Entraînements</b> › ta séance › <b>Faire l\'entraînement</b>. <b>START</b> pour partir : la montre te guide.</p></div>'];
-const garminHtml = () => GARMIN.map((x) => { if (typeof x === 'string') return x; const [img, k, y, side, [l, t, w, h], txt] = x;
-return `<div class="gt-slide"><div class="gt-shot"><img src="tuto-img/${img}" alt="" loading="lazy" decoding="async" style="${k === 'top' ? `position:absolute;left:0;top:${y}%;width:100%;height:auto` : `height:auto;object-fit:cover;object-position:50% ${y}%;aspect-ratio:4/5`}"><i class="gt-hl${side && ` ${side}`}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"><span>Touche ici</span></i></div><p>${txt}</p></div>`; }).join('');
 const plusHtml = (P, plan, all) => { const c = P.cfg, D = plan.D;
 return `<section class="card plus">
 <div class="gt-grp">Mettre mes séances…</div>
-<details class="gt-guide" id="watchTuto"><summary class="gt-gh"><span class="gt-gi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 6l1-3h4l1 3M9 18l1 3h4l1-3"/></svg></span><span class="gt-gt"><b>Sur ma montre, depuis le téléphone</b><small>11 étapes · sans ordinateur</small></span></summary><div class="gt-gb"><div class="gt-seg" role="tablist"><button type="button" class="on" data-gtos="g">Garmin</button><button type="button" data-gtos="a">Apple Watch</button></div><div class="gt-os" data-os="g"><div class="gt-car"><div class="gt-car-top"><span>Étape <b class="gt-cn">1</b> / 11</span><span>glisse ou touche Suivant</span></div><div class="gt-prog"><i class="gt-pg" style="width:9%"></i></div><div class="gt-track">${garminHtml()}</div><div class="gt-car-nav"><button type="button" class="btn gt-prev" disabled>‹ Précédent</button><button type="button" class="btn primary gt-next">Suivant ›</button></div></div><details class="gt-hint"><summary>Ça ne marche pas ?</summary><div><span><b>La séance n'arrive pas</b> : ouvre Garmin Connect, la montre à côté, et attends la synchro (ou tire l'écran vers le bas).</span><span><b>Les noms changent un peu</b> selon l'app et la montre : parfois <b>Mes entraînements</b>.</span><span><b>Pas de bouton START</b> : sur certaines montres, c'est <b>GPS</b>.</span></div></details></div><div class="gt-os" data-os="a" hidden><ol class="gt-stp"><li>Sur la montre : app <b>Exercice</b> › <b>Course extérieure</b> › <b>•••</b> › <b>Créer un entraînement</b> › <b>Personnalisé</b>.</li><li>Ajoute l'échauffement, puis les blocs <b>Travail</b> et <b>Récupération</b> avec une alerte d'allure, puis le retour au calme.</li><li>Il faut watchOS 9 ou plus.</li></ol></div></div></details>
 <details class="gt-guide"><summary class="gt-gh"><span class="gt-gi">${CAL_IC}</span><span class="gt-gt"><b>Dans le calendrier de l'iPhone</b><small>3 étapes · toutes les séances à venir</small></span></summary><div class="gt-gb"><ol class="gt-stp"><li>Une seule fois : app Calendrier › Calendriers › <b>Ajouter un calendrier</b>, nomme-le <b>Prépa</b>.</li><li>Télécharge les séances, puis touche <b>Tout ajouter</b> et choisis <b>Prépa</b>.<button type="button" class="btn primary" data-ics="1">Télécharger le calendrier</button></li><li>Séance déplacée ? Supprime le calendrier <b>Prépa</b> (toutes ses séances partent d'un coup), recrée-le, puis télécharge à nouveau.</li></ol></div></details>
 <div class="tool"><div><b>Partager le plan</b><p class="note">Envoie un lien : la personne retrouve le même plan (sans tes ressentis).</p></div><button type="button" class="btn sm" data-share="1">Partager</button></div>
 </section>
@@ -1994,7 +1976,6 @@ rxRun();
 sheetUi();
 if (sub === 'plus') shoeBox.bind(document.getElementById('shoes'));
 if (sub === 'plus' && window.Course) window.Course.mount(document.getElementById('course'), { key: 'pb.course.' + cur, raceKm: D.km, raceName: c.name });
-if (sub === 'plus' && watchOpen) { const w = document.getElementById('watchTuto'); if (w) { w.open = true; w.scrollIntoView(); } watchOpen = false; }
 }
 
 const SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
@@ -2177,7 +2158,7 @@ app.addEventListener('click', (e) => {
 const t = e.target.closest('button');
 if (!t) return;
 const d = t.dataset;
-if (d.sub) { sub = d.sub; if (d.watch) watchOpen = true; render(); return; }
+if (d.sub) { sub = d.sub; render(); return; }
 if (d.mv || d.mvreset || d.mvnext || d.mvdel || d.mvundo || d.mvact) { const P = plans[cur]; P.moves = P.moves || {};
 if (d.mvundo) { delete P.moves[d.mvundo]; save(); render(); return; }
 if (d.mvact) { const p = pendingMove; if (!p) return; const box = t.closest('.mv-out');
@@ -2307,7 +2288,7 @@ if (!/^#[pt]=/.test(location.hash)) Kit.autoNews(NEWS, { seen: store.get('pb.see
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (/^#p=/.test(location.hash)) { const c = readShared(location.hash); history.replaceState(null, '', location.pathname + location.search); setTimeout(() => importShared(c), 300); }
 })();
-// Tuto montre : carrousel (Précédent / Suivant, glisser) et choix Garmin / Apple Watch.
+// Carrousel des tutos : Précédent / Suivant, glisser.
 (function () {
 const upd = (c) => { const tr = c.querySelector('.gt-track'), n = tr.children.length, i = Math.round(tr.scrollLeft / tr.clientWidth);
 c.querySelector('.gt-cn').textContent = i + 1; c.querySelector('.gt-pg').style.width = ((i + 1) / n * 100) + '%';
@@ -2315,8 +2296,7 @@ c.querySelector('.gt-prev').disabled = i <= 0; c.querySelector('.gt-next').disab
 document.addEventListener('click', (e) => { const b = e.target.closest('.gt-prev, .gt-next');
 if (b) { const c = b.closest('.gt-car'), tr = c.querySelector('.gt-track'), i = Math.round(tr.scrollLeft / tr.clientWidth) + (b.classList.contains('gt-next') ? 1 : -1);
 tr.scrollTo({ left: i * tr.clientWidth, behavior: 'smooth' }); return; }
-const o = e.target.closest('[data-gtos]'); if (o) { const g = o.closest('.gt-gb'); g.querySelectorAll('[data-gtos]').forEach((x) => x.classList.toggle('on', x === o));
-g.querySelectorAll('.gt-os').forEach((x) => { x.hidden = x.dataset.os !== o.dataset.gtos; }); } });
+});
 document.addEventListener('scroll', (e) => { const t = e.target; if (t.classList && t.classList.contains('gt-track')) requestAnimationFrame(() => upd(t.closest('.gt-car'))); }, true);
 })();
 </script>
